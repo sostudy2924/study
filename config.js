@@ -3,14 +3,13 @@
 // ===============================================================
 
 // 1) Firebase — 친구들 기록을 함께, 오래 저장하는 곳
-//    비워 두면 "체험 모드" (내 브라우저에만 저장)
 window.FIREBASE_CONFIG = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  storageBucket: "",
-  messagingSenderId: "",
-  appId: ""
+  apiKey: "AIzaSyARbV97vj0C5z6MeqNs1qtMkQ3ES2qgdQM",
+  authDomain: "study-ccafe.firebaseapp.com",
+  projectId: "study-ccafe",
+  storageBucket: "study-ccafe.firebasestorage.app",
+  messagingSenderId: "952582252514",
+  appId: "1:952582252514:web:ecde4685752ffed5327bbb"
 };
 
 // 2) 디스코드 로그인 — 디스코드 개발자 페이지의 Application ID (숫자)
