@@ -248,7 +248,7 @@ function celebrate(text) {
     return `<svg style="--x:${Math.cos(a) * d}px;--y:${Math.sin(a) * d}px;--r:${Math.round(a * 57 + 90)}deg;fill:${cols[i % 2]}"><use href="#paw"/></svg>`;
   }).join("");
   p.hidden = false; p.classList.remove("go"); void p.offsetWidth; p.classList.add("go");
-  setTimeout(() => { document.querySelector(".wrap").classList.add("thud"); }, 760);
+  setTimeout(() => { document.querySelector(".wrap").classList.add("thud"); }, 780);
   setTimeout(() => document.querySelector(".wrap").classList.remove("thud"), 1150);
   clearTimeout(celebrate.t); celebrate.t = setTimeout(() => { p.hidden = true; p.classList.remove("go"); }, 2500);
 }
@@ -272,7 +272,7 @@ function renderCal() {
   for (let i = 0; i < first; i++) h += `<button class="blank" tabindex="-1" aria-hidden="true"></button>`;
   for (let d = 1; d <= last; d++) {
     const ds = `${view}-${String(d).padStart(2, "0")}`, l = byDay[ds] || [], my = l.some(r => r.uid === me.id);
-    h += `<button data-day="${ds}" class="${ds === today ? "today" : ""} ${ds === sel ? "sel" : ""}" aria-label="${m}월 ${d}일 ${l.length}명">${d}${l.length ? `<span class="stamp${my ? " me" : ""}${ds === justStamped ? " new" : ""}">${l.length}</span>` : ""}</button>`;
+    h += `<button data-day="${ds}" class="${ds === today ? "today" : ""} ${ds === sel ? "sel" : ""}" aria-label="${m}월 ${d}일 ${l.length}명">${d}${l.length ? `<span class="stamp${my ? " me" : ""}${ds === justStamped ? " new" : ""}">${l.length > 1 ? `<i>${l.length}</i>` : ""}</span>` : ""}</button>`;
   }
   $("cal").innerHTML = h; justStamped = "";
   const dl = (byDay[sel] || []).sort((a, b) => a.time.localeCompare(b.time));

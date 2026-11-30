@@ -7,31 +7,33 @@
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Gowun+Batang:wght@400;700&display=swap" rel="stylesheet">
 <style>
 /*
 VOICE: 조용한 독서실 공부 플래너. 꾸밈보다 기록이 먼저
-IDEA: 하얀 강아지 같은 플래너 한 장. 괘선, 칸, 혓바닥색 출석 도장
+IDEA: 흐린 날 맑은 수영장 바닥 위에 놓인 회중시계 하나
 PICTURE: 잉크로 찍힌 큰 스톱워치 숫자 / 선으로 나뉜 달력 위 도장
-COLOUR and TYPE: 하얀 털 바탕, 까만 코 잉크, 연갈색 귀 한 가지, 핑크 혓바닥은 도장·공부 중·오늘에만 / IBM Plex Sans KR 하나를 굵기로만 나눔
+PICTURE: 생성한 하얀 강아지·발바닥 도장·회중시계
+COLOUR and TYPE: 고운바탕 한 가지(굵기 2단계). 필름 사진 같은 옅은 물빛 바탕, 깊은 청록 잉크, 청록 한 가지, 푸른 장미색은 도장·공부 중·오늘에만. 빛 번짐·그림자·반짝이 없음
 LAYOUT: 왼쪽 정렬, 카드 없이 괘선으로 구역 나누기, 오른쪽 좁은 열에 친구들
 */
 :root{color-scheme:light dark;
-  --paper:light-dark(#fdf9f4,#221a17);--ink:light-dark(#3b2b24,#f6ece4);--sub:light-dark(#8a7365,#b9a497);
-  --rule:light-dark(#eedfd0,#3b2f29);--faint:light-dark(#f6ece1,#2c231f);
-  --green:light-dark(#9c6b3e,#e3b98d);--on-green:light-dark(#fffaf5,#221a17);--stamp:light-dark(#d9546f,#f292a6)}
+  --paper:light-dark(#f1f7f9,#08141a);--ink:light-dark(#1b3540,#e2f1f5);--sub:light-dark(#587480,#9cb8c2);
+  --rule:light-dark(#c9dde3,#1f3640);--faint:light-dark(#e2eff3,#0f2129);
+  --green:light-dark(#2f8c9c,#7dcfdb);--on-green:light-dark(#f6fcfd,#06141a);--stamp:light-dark(#4f86cf,#9cc4f6);
+  --veil:light-dark(rgba(246,251,251,.58),rgba(6,17,22,.86))}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
-body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+body{margin:0;background:linear-gradient(var(--veil),var(--veil)),url(bg.webp) center/cover fixed,var(--paper);color:var(--ink);font:16px/1.6 "Gowun Batang","Nanum Myeongjo",serif;overflow-x:clip}
 button,input,select{font:inherit;color:inherit}
 .wrap{max-width:1160px;margin:0 auto;padding:clamp(20px,3vw,44px) max(4vw,16px) 72px}
 header{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 24px;padding-bottom:14px;border-bottom:2px solid var(--ink)}
 h1{font-size:clamp(22px,3vw,28px);font-weight:700;letter-spacing:-.01em;margin:0;margin-right:auto}
 .who{font-size:14px;color:var(--sub)}
-.who b{color:var(--ink);font-weight:500}
-.link{border:0;background:none;padding:0;color:var(--green);font-weight:500;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.who b{color:var(--ink);font-weight:700}
+.link{border:0;background:none;padding:0;color:var(--green);font-weight:700;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 nav{display:flex;gap:28px;margin:0 0 clamp(24px,4vw,40px);border-bottom:1px solid var(--rule)}
-nav a{padding:12px 0;text-decoration:none;color:var(--sub);font-weight:500;border-bottom:2px solid transparent;margin-bottom:-1px}
+nav a{padding:12px 0;text-decoration:none;color:var(--sub);font-weight:700;border-bottom:2px solid transparent;margin-bottom:-1px}
 nav a.on{color:var(--ink);border-color:var(--ink)}
 .cols{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,340px);gap:clamp(28px,5vw,72px);align-items:start}
 .side{border-left:1px solid var(--rule);padding-left:clamp(20px,3vw,36px)}
@@ -40,12 +42,14 @@ section+section,.block+.block{margin-top:clamp(32px,4vw,48px)}
 .label{font-size:14px;color:var(--sub)}
 .num{font-variant-numeric:tabular-nums;white-space:nowrap}
 /* 타이머 */
-.clock{font-size:clamp(64px,13vw,132px);font-weight:500;line-height:.95;letter-spacing:-.035em;font-variant-numeric:tabular-nums;margin:6px 0 4px;color:var(--ink)}
+.watchrow{display:flex;align-items:center;gap:clamp(12px,3vw,28px)}
+.watch{width:clamp(110px,18vw,190px);height:auto;flex:none;transform-origin:50% 4%}
+.clock{font-size:clamp(48px,10vw,116px);font-weight:400;line-height:.95;letter-spacing:-.01em;font-variant-numeric:tabular-nums;margin:6px 0 4px;color:var(--ink)}
 .clock.run{color:var(--green)}
 .status{font-size:15px;color:var(--sub);min-height:26px}
 .controls{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:center;margin-top:22px}
-select,input[type=text],input[type=number]{min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:var(--paper);font-size:16px}
-.btn{min-height:44px;padding:8px 22px;border-radius:6px;border:1px solid var(--ink);background:transparent;font-weight:500;cursor:pointer}
+select,input[type=text],input[type=number]{min-height:44px;padding:8px 12px;border:1px solid var(--rule);border-radius:6px;background:color-mix(in srgb,var(--paper) 85%,transparent);font-size:16px}
+.btn{min-height:44px;padding:8px 22px;border-radius:6px;border:1px solid var(--ink);background:transparent;font-weight:700;cursor:pointer}
 .btn.primary{background:var(--green);border-color:var(--green);color:var(--on-green)}
 .btn:disabled{opacity:.35;cursor:default}
 .btn:focus-visible,select:focus-visible,input:focus-visible,nav a:focus-visible,.link:focus-visible,.cal button:focus-visible{outline:2px solid var(--green);outline-offset:2px}
@@ -56,7 +60,7 @@ select,input[type=text],input[type=number]{min-height:44px;padding:8px 12px;bord
 .addrow input{flex:1}
 /* 오늘 */
 .today{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 28px;align-items:end}
-.total{font-size:clamp(34px,5vw,44px);font-weight:700;line-height:1;letter-spacing:-.02em}
+.total{font-size:clamp(34px,5vw,44px);font-weight:400;line-height:1}
 .meter{grid-column:1/-1;height:6px;background:var(--faint);margin-top:12px;overflow:hidden}
 .meter i{display:block;height:100%;background:var(--green);transform-origin:left;transform:scaleX(0);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
 .goalset{display:inline-flex;align-items:center;gap:6px}
@@ -79,17 +83,18 @@ ol .sm{display:block;font-size:13px;color:var(--sub)}
 .dot{display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--stamp);margin-right:6px;vertical-align:middle}
 /* 달력 */
 .calhead{display:flex;align-items:baseline;gap:16px;margin-bottom:14px}
-.calhead b{font-size:clamp(24px,3.4vw,32px);font-weight:700;letter-spacing:-.02em;margin-right:auto}
+.calhead b{font-size:clamp(24px,3.4vw,32px);font-weight:400;margin-right:auto}
 .cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:2px solid var(--ink);border-left:1px solid var(--rule)}
 .cal .w{font-size:13px;color:var(--sub);padding:6px 8px;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule)}
 .cal button{position:relative;aspect-ratio:1/.9;border:0;border-right:1px solid var(--rule);border-bottom:1px solid var(--rule);background:transparent;text-align:left;padding:6px 8px;cursor:pointer;font-size:14px;display:flex;align-items:flex-start}
 .cal button.blank{cursor:default}
 .cal button.today{font-weight:700;color:var(--stamp)}
 .cal button.sel{background:var(--faint)}
-.stamp{position:absolute;right:10%;bottom:10%;width:clamp(22px,46%,40px);aspect-ratio:1;border-radius:50%;border:2px solid var(--stamp);color:var(--stamp);display:grid;place-items:center;font-size:clamp(11px,1.8vw,14px);font-weight:700;transform:rotate(-14deg)}
-.stamp.me{background:var(--stamp);color:var(--paper)}
+.stamp{position:absolute;right:6%;bottom:6%;width:clamp(26px,58%,52px);aspect-ratio:1;background:url(stamp.webp) center/contain no-repeat;opacity:.38;transform:rotate(-12deg)}
+.stamp.me{opacity:1}
+.stamp i{position:absolute;right:-4px;top:-4px;min-width:18px;height:18px;padding:0 4px;border-radius:9px;background:var(--stamp);color:var(--paper);font:700 11px/18px "Gowun Batang",serif;font-style:normal;text-align:center;transform:rotate(12deg)}
 .stamp.new{animation:press .45s cubic-bezier(.2,.7,.2,1)}
-@keyframes press{from{transform:rotate(-14deg) scale(1.6);opacity:0}}
+@keyframes press{from{transform:rotate(-12deg) scale(1.7);opacity:0}}
 .note{font-size:14px;color:var(--sub);margin-top:12px}
 .checkrow{display:flex;flex-wrap:wrap;gap:8px}
 .checkrow input{flex:1 1 100%}.checkrow .btn{flex:1 1 auto}
@@ -108,7 +113,7 @@ ol .av{width:20px;height:20px;vertical-align:-5px}
 /* 기록 */
 .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:2px solid var(--ink)}
 .stats div{padding:14px 14px 14px 0;border-bottom:1px solid var(--rule)}
-.stats b{display:block;font-size:clamp(22px,3vw,30px);font-weight:700;letter-spacing:-.02em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.stats b{display:block;font-size:clamp(22px,3vw,30px);font-weight:400;font-variant-numeric:tabular-nums;white-space:nowrap}
 .heat{overflow-x:auto;padding-bottom:6px}
 .heat svg{display:block}
 .months{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:6px;height:150px;align-items:end;border-bottom:1px solid var(--ink)}
@@ -121,31 +126,30 @@ ol .av{width:20px;height:20px;vertical-align:-5px}
 .toast.show{opacity:1;transform:none}
 /* 강아지 */
 h1{display:flex;align-items:center;gap:10px}
-.logo{width:40px;height:auto;margin:-6px 0 -4px;transform-origin:50% 90%}
-h1:hover .logo{animation:tilt .6s ease-in-out}
-@keyframes tilt{30%{transform:rotate(-10deg)}70%{transform:rotate(8deg)}}
-.duo{display:flex;align-items:flex-end;gap:4px;margin-bottom:18px}
-.duo img{width:clamp(96px,22vw,132px);height:auto;transform-origin:50% 100%;animation:bob 2.6s ease-in-out infinite}
-.duo img+img{animation-delay:-1.3s}
-@keyframes bob{50%{transform:translateY(-6px) rotate(-2deg)}}
+.logo{width:38px;height:auto;margin:-6px 0 -4px;transform-origin:50% 10%}
+.lamp{width:clamp(140px,26vw,200px);margin-bottom:20px}
+.lamp img{display:block;width:100%;height:auto}
+.intro{display:grid;grid-template-columns:auto minmax(0,1fr);gap:0 36px;align-items:center;max-width:720px}
+.intro .lamp{grid-row:span 3;margin:0}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr)}.intro .lamp{grid-row:auto;margin-bottom:20px}}
 /* 출석 축하 */
 .party{position:fixed;inset:0;z-index:20;pointer-events:none;display:grid;place-items:center;overflow:hidden}
-.party .jumper{position:absolute;z-index:1;bottom:-10px;width:min(42vw,220px);height:auto;transform:translateY(110%);transform-origin:50% 100%}
+.party .jumper{position:absolute;z-index:1;bottom:-10px;width:min(44vw,230px);height:auto;transform:translateY(110%);transform-origin:50% 100%}
 .party.go .jumper{animation:jump 2.4s cubic-bezier(.3,.7,.3,1) forwards}
 @keyframes jump{
-  0%{transform:translateY(110%) scale(1,1)}
-  14%{transform:translateY(10%) scale(1.1,.88)}
-  26%{transform:translateY(-12vh) scale(.94,1.08)}
-  32%{transform:translateY(-6vh) scale(1.06,.94)}
-  44%{transform:translateY(-8vh) rotate(-7deg)}
-  56%{transform:translateY(-9vh) rotate(7deg)}
-  68%{transform:translateY(-8vh) rotate(0)}
-  84%{transform:translateY(-8vh)}
+  0%{transform:translateY(110%)}
+  16%{transform:translateY(6%) scale(1.06,.92)}
+  28%{transform:translateY(-14vh) scale(.95,1.06)}
+  36%{transform:translateY(-10vh)}
+  46%{transform:translateY(-12vh) rotate(-5deg)}
+  58%{transform:translateY(-11vh) rotate(5deg)}
+  70%{transform:translateY(-11vh) rotate(0)}
+  84%{transform:translateY(-11vh)}
   100%{transform:translateY(110%)}}
-.bigstamp{position:relative;width:min(46vw,200px);aspect-ratio:1;border-radius:50%;border:6px solid var(--stamp);color:var(--stamp);display:grid;place-content:center;text-align:center;background:color-mix(in srgb,var(--paper) 88%,transparent);opacity:0;margin-top:-34vh;z-index:2;box-shadow:0 0 0 999px transparent}
-.bigstamp b{font-size:clamp(36px,9vw,52px);font-weight:700;letter-spacing:.02em;line-height:1}
-.bigstamp small{font-size:15px;font-weight:700;margin-top:6px}
-.bigstamp::after{content:"";position:absolute;inset:8px;border-radius:50%;border:2px solid var(--stamp);opacity:.6}
+.bigstamp{position:relative;width:min(56vw,240px);display:grid;justify-items:center;text-align:center;color:var(--stamp);opacity:0;margin-top:-26vh;z-index:2}
+.bigstamp img{width:100%;height:auto;display:block}
+.bigstamp b{font-size:clamp(26px,6vw,34px);font-weight:700;margin-top:10px;line-height:1}
+.bigstamp small{font-size:15px;font-weight:700;margin-top:4px}
 .party.go .bigstamp{animation:slam 2.4s cubic-bezier(.2,.8,.2,1) forwards}
 @keyframes slam{
   0%,22%{opacity:0;transform:scale(2.6) rotate(-30deg)}
@@ -154,26 +158,26 @@ h1:hover .logo{animation:tilt .6s ease-in-out}
   44%,84%{opacity:1;transform:scale(1) rotate(-14deg)}
   100%{opacity:0;transform:scale(1) rotate(-14deg)}}
 .paws{position:absolute;left:50%;top:50%;margin-top:-34vh;z-index:3}
-.paws svg{position:absolute;width:26px;height:26px;left:-13px;top:-13px;opacity:0}
+.paws svg{position:absolute;width:24px;height:24px;left:-12px;top:-12px;opacity:0}
 .party.go .paws svg{animation:burst 1.5s cubic-bezier(.15,.7,.3,1) .78s forwards}
 @keyframes burst{0%{opacity:0;transform:translate(0,0) rotate(var(--r)) scale(.4)}15%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--r)) scale(1)}}
 .wrap.thud{animation:thud .35s ease-out}
 @keyframes thud{25%{transform:translateY(5px)}55%{transform:translateY(-2px)}}
 [hidden]{display:none!important}
 @media(max-width:860px){.cols{grid-template-columns:minmax(0,1fr)}.side{border-left:0;padding-left:0;border-top:2px solid var(--ink);padding-top:20px}}
-@media(prefers-reduced-motion:reduce){.meter i,.toast{transition:none}.stamp.new,.duo img,.wrap.thud,h1:hover .logo{animation:none}.party{display:none!important}}
+@media(prefers-reduced-motion:reduce){.meter i,.toast{transition:none}.stamp.new,.lamp img,.watch.run,.wrap.thud,h1:hover .logo{animation:none}.party{display:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <header>
-    <h1><img class="logo" src="pup1.webp" alt=""><span id="title">공부방</span></h1>
+    <h1><img class="logo" src="watch.webp" alt=""><span id="title">공부방</span></h1>
     <span class="who" id="whoLine" hidden><img class="av" id="meAv" alt="" hidden><b id="me"></b> · <button class="link" id="rename">로그아웃</button></span>
     <span class="who" id="mode">연결 중</span>
   </header>
 
   <div class="intro" id="intro" hidden>
-    <div class="duo" aria-hidden="true"><img src="pup1.webp" alt=""><img src="pup2.webp" alt=""></div>
+    <div class="lamp" aria-hidden="true"><img src="puppy.webp" alt=""></div>
     <h2>로그인</h2>
     <a class="btn discord" id="discordLogin" hidden>디스코드로 로그인</a>
     <form id="nameForm" hidden><input type="text" id="nameInput" maxlength="20" placeholder="이름" required aria-label="이름"><button class="btn primary" type="submit">시작</button></form>
@@ -189,8 +193,10 @@ h1:hover .logo{animation:tilt .6s ease-in-out}
   <div id="view-timer" class="cols">
     <div>
       <section>
-        <div class="status" id="status">대기</div>
-        <div class="clock" id="clock">00:00:00</div>
+        <div class="watchrow">
+          <img class="watch" id="watch" src="watch.webp" alt="">
+          <div><div class="status" id="status">대기</div><div class="clock" id="clock">00:00:00</div></div>
+        </div>
         <div class="controls">
           <select id="subject" aria-label="과목"></select>
           <button class="btn primary" id="start">시작</button>
@@ -284,12 +290,12 @@ h1:hover .logo{animation:tilt .6s ease-in-out}
 <div class="toast" id="toast" role="status"></div>
 <div class="party" id="party" hidden aria-hidden="true">
   <div class="paws" id="paws"></div>
-  <div class="bigstamp"><b>출석</b><small id="partyText"></small></div>
-  <img class="jumper" src="pup2.webp" alt="">
+  <div class="bigstamp"><img src="stamp.webp" alt=""><b>출석</b><small id="partyText"></small></div>
+  <img class="jumper" src="puppy.webp" alt="">
 </div>
-<svg width="0" height="0" style="position:absolute"><symbol id="paw" viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="10" ry="8.5"/><ellipse cx="8" cy="16" rx="4.2" ry="5.5" transform="rotate(-20 8 16)"/><ellipse cx="16" cy="9" rx="4.2" ry="5.8"/><ellipse cx="25" cy="9" rx="4.2" ry="5.8"/><ellipse cx="33" cy="16" rx="4.2" ry="5.5" transform="rotate(20 33 16)"/></symbol></svg>
+<svg width="0" height="0" style="position:absolute"><symbol id="paw" viewBox="0 0 40 40"><path d="M20 0C21.5 13 27 18.5 40 20C27 21.5 21.5 27 20 40C18.5 27 13 21.5 0 20C13 18.5 18.5 13 20 0Z"/></symbol></svg>
 
-<script src="config.js"></script>
+<script>document.write('<script src="config.js?v='+Date.now()+'"><\/script>')</script>
 <script type="module" src="app.js"></script>
 </body>
 </html>
