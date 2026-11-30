@@ -14,7 +14,7 @@ window.FIREBASE_CONFIG = {
 
 // 2) 디스코드 로그인 — 디스코드 개발자 페이지의 Application ID (숫자)
 //    비워 두면 이름을 직접 입력하는 방식으로 동작
-window.DISCORD_CLIENT_ID = "";
+window.DISCORD_CLIENT_ID = "1576928944572203061";
 
 // 3) 디스코드 알림 — 채널 웹후크 주소 (비워 두면 알림 없음)
 window.DISCORD_WEBHOOK = "";
