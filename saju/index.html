@@ -137,7 +137,7 @@ button,input,select{font:inherit;color:inherit}
 </style>
 <main id="result" hidden>
 <div class="book">
-<div class="who"><div><h2>답서 <span class="han">答書</span></h2><p id="who"></p></div><button class="btn" type="button" id="again">단자 다시 적기</button></div>
+<div class="who"><div><h2>답서 <span class="han">答書</span></h2><p id="who"></p></div><div class="whoB"><button class="btn" type="button" id="share">결과지 공유</button><button class="btn" type="button" id="again">단자 다시 적기</button></div></div>
 <nav class="toc scroll" aria-label="답서 차례"><a href="#s-pil">명식</a><a href="#s-me">일간</a><a href="#s-sum">풀이</a><a href="#s-luck">대운</a><a href="#s-match">궁합</a><a href="#s-hist">조선 인물</a><a href="#s-study">공부</a></nav>
 <div class="cols">
 
@@ -182,6 +182,19 @@ button,input,select{font:inherit;color:inherit}
 <div class="good" id="good"></div>
 </section>
 
+<style>
+.whoB{display:flex;gap:8px;flex-wrap:wrap}
+@media(max-width:520px){.whoB{width:100%}.whoB .btn{flex:1;padding:0 10px}}
+.shr{position:fixed;inset:0;z-index:60;background:rgba(27,26,24,.72);display:grid;place-items:center;padding:14px;overflow:auto}
+.shr>div{background:#fbf8f0;color:#1b1a18;width:min(520px,100%);padding:20px 20px 22px;max-height:calc(100dvh - 28px);overflow:auto}
+.shr h3{font:700 19px "Noto Serif KR",serif;margin:0 0 12px}
+.shr img{display:block;width:100%;height:auto;border:1px solid rgba(27,26,24,.2)}
+.shr .rw2{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.shr .rw2 .btn{flex:1;min-width:120px}
+.shr input{width:100%;min-height:44px;border:0;border-bottom:1.5px solid #1b1a18;background:transparent;font:15px "Noto Sans KR",sans-serif;color:#1b1a18;margin-top:16px}
+.shr p{font:14px/1.7 "Noto Sans KR",sans-serif;color:#3f3a34;margin:8px 0 0}
+.shr .x{float:right;border:0;background:none;font-size:22px;cursor:pointer;color:#1b1a18;min-height:44px;min-width:44px}
+</style>
 <style>
 .pilg{display:grid;grid-template-columns:minmax(0,560px) minmax(0,1fr);gap:20px 56px;align-items:center}
 @media(max-width:899px){.pilg{grid-template-columns:minmax(0,1fr)}}
@@ -785,7 +798,7 @@ async function foldLetter(){
 $('f1').addEventListener('submit',e=>{e.preventDefault();const r=readForm();if(r.e){$('err').textContent=r.e;return;}$('err').textContent='';
   const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
   $('f1').querySelector('.stamp').classList.add('done');
-  const go=()=>{render(r.o);$('wrapL').hidden=true;$('result').hidden=false;const bk=document.querySelector('.book');bk.classList.remove('unroll');if(!rm){void bk.offsetWidth;bk.classList.add('unroll');}
+  LAST=formState();const go=()=>{render(r.o);$('wrapL').hidden=true;$('result').hidden=false;const bk=document.querySelector('.book');bk.classList.remove('unroll');if(!rm){void bk.offsetWidth;bk.classList.add('unroll');}
     document.querySelector('.who').scrollIntoView({behavior:rm?'auto':'smooth',block:'start'});};
   if(rm)go();else setTimeout(()=>foldLetter().then(go,go),220);});
 $('again').addEventListener('click',()=>{$('result').hidden=true;const w=$('wrapL');w.hidden=false;w.querySelectorAll('.fold3').forEach(x=>x.remove());document.querySelectorAll('.bloom3').forEach(x=>x.remove());$('f1').style.visibility='';$('f1').querySelector('.stamp').classList.remove('done');document.querySelector('.sign').scrollIntoView({block:'start'});});
@@ -805,6 +818,76 @@ const msg={x:'시를 모르면 세 기둥으로 풀어 보겠네.',t:'아래에 
 sel.before(box);box.after(cap);sel.setAttribute('aria-hidden','true');sel.tabIndex=-1;
 const sync=()=>{box.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.v===sel.value)));cap.textContent=info[sel.value]||msg[sel.value]||msg[''];};
 sel.addEventListener('change',sync);sync();})();
+
+/* ---- 공유: 링크 · 사진 ---- */
+const SITE='https://sostudy2924.github.io/study/saju/';
+let LAST=null;
+function formState(){return [document.querySelector('input[name=cal]:checked').value,$('by').value,$('bm').value,$('bdd').value,$('hr').value,$('bt').value||'',$('pl').value,$('yaja').checked?1:0,$('sexM').checked?'M':'F'].join('|');}
+function shareUrl(){const base=/github\.io$/.test(location.hostname)?location.origin+location.pathname:SITE;return base+'#r='+encodeURIComponent(LAST||formState());}
+function loadHash(){
+  const m=location.hash.match(/^#r=(.+)$/);if(!m)return;
+  let v;try{v=decodeURIComponent(m[1]).split('|');}catch(e){return;}if(v.length<9)return;
+  const rad=document.querySelector(`input[name=cal][value="${v[0]}"]`);if(rad)rad.checked=true;
+  $('by').value=v[1];$('bm').value=v[2];$('bdd').value=v[3];$('hr').value=v[4];$('hr').dispatchEvent(new Event('change'));$('bt').value=v[5];if([...$('pl').options].some(o=>o.value===v[6]))$('pl').value=v[6];$('yaja').checked=v[7]==='1';$('sexM').checked=v[8]==='M';$('sexF').checked=v[8]!=='M';
+  const r=readForm();if(r.e)return;LAST=formState();render(r.o);$('wrapL').hidden=true;$('result').hidden=false;
+}
+function wrapT(c,t,x,y,w,lh){let line='';for(const ch of t){const n=line+ch;if(c.measureText(n).width>w&&line){c.fillText(line,x,y);y+=lh;line=ch.trim()?ch:'';}else line=n;}if(line)c.fillText(line,x,y);return y;}
+async function makeCard(){
+  const W=1080,H=1440,cv=document.createElement('canvas');cv.width=W;cv.height=H;const c=cv.getContext('2d');
+  try{await Promise.all(['900 120px "Noto Serif KR"','600 40px "Noto Serif KR"','400 30px "Noto Sans KR"'].map(f=>document.fonts.load(f,'丁己未亥答書謹封가나다')));}catch(e){}
+  const SER='"Noto Serif KR","Gowun Batang",serif',SAN='"Noto Sans KR","Gowun Dodum",sans-serif',INK='#1b1a18',RED='#b0281c',MUTE='#3f3a34';
+  c.fillStyle='#fbf8f0';c.fillRect(0,0,W,H);
+  c.strokeStyle='rgba(27,26,24,.5)';c.lineWidth=2;c.strokeRect(36,36,W-72,H-72);
+  c.fillStyle=MUTE;c.font=`500 30px ${SAN}`;c.textAlign='left';c.fillText('사 주 단 자',96,120);
+  c.fillStyle=INK;c.font=`900 150px ${SER}`;c.fillText('答書',92,276);
+  c.fillStyle=MUTE;c.font=`400 34px ${SAN}`;c.fillText($('who').textContent,96,340);
+  // 명식
+  const x0=96,wc=222,y0=392,lab=['시주','일주','월주','연주'];
+  c.strokeStyle=INK;c.lineWidth=3;c.strokeRect(x0,y0,wc*4,560);
+  c.lineWidth=1.5;c.strokeStyle='rgba(27,26,24,.3)';
+  for(let i=1;i<4;i++){c.beginPath();c.moveTo(x0+wc*i,y0);c.lineTo(x0+wc*i,y0+560);c.stroke();}
+  [66,486].forEach(dy=>{c.beginPath();c.moveTo(x0,y0+dy);c.lineTo(x0+wc*4,y0+dy);c.stroke();});
+  c.textAlign='center';
+  R.pil.forEach((p,i)=>{const cx=x0+wc*i+wc/2;
+    c.fillStyle=MUTE;c.font=`400 28px ${SAN}`;c.fillText(lab[i],cx,y0+44);
+    if(p==null){c.fillStyle='rgba(27,26,24,.25)';c.font=`900 110px ${SER}`;c.fillText('空',cx,y0+260);c.font=`400 26px ${SAN}`;c.fillText('시 모름',cx,y0+330);return;}
+    const s=p%10,b=p%12;
+    c.fillStyle=i===1?RED:INK;c.font=`900 128px ${SER}`;c.fillText(G[s],cx,y0+215);
+    c.fillStyle=MUTE;c.font=`400 28px ${SAN}`;c.fillText(i===1?'나':tenGod(R.ds,s),cx,y0+262);
+    c.fillStyle=INK;c.font=`900 128px ${SER}`;c.fillText(J[b],cx,y0+410);
+    c.fillStyle=MUTE;c.font=`400 28px ${SAN}`;c.fillText(tenGod(R.ds,JM[b]),cx,y0+457);
+    c.fillStyle=INK;c.font=`700 30px ${SAN}`;c.fillText(gzk(p),cx,y0+530);
+  });
+  // 요약
+  c.textAlign='left';c.fillStyle=INK;c.font=`600 46px ${SER}`;
+  const yy=wrapT(c,$('sumL').textContent,96,y0+560+110,W-96*2,74);
+  // 일간
+  c.fillStyle=MUTE;c.font=`400 32px ${SAN}`;c.fillText($('meH').textContent,96,yy+84);
+  // 도장
+  c.save();c.translate(W-190,H-190);c.rotate(-.07);c.fillStyle=RED;c.fillRect(-72,-72,144,144);c.strokeStyle='#fbf8f0';c.lineWidth=3;c.strokeRect(-62,-62,124,124);
+  c.fillStyle='#fbf8f0';c.textAlign='center';c.font=`900 54px ${SER}`;c.fillText('謹',0,-6);c.fillText('封',0,50);c.restore();
+  c.fillStyle=MUTE;c.font=`400 26px ${SAN}`;c.textAlign='left';c.fillText('사주단자에서 받은 답서',96,H-92);
+  return cv;
+}
+async function openShare(){
+  if(!R)return;LAST=formState();
+  const url=shareUrl();let cv;try{cv=await makeCard();}catch(e){cv=null;}
+  const png=cv?cv.toDataURL('image/png'):'';
+  const o=document.createElement('div');o.className='shr';o.setAttribute('role','dialog');o.setAttribute('aria-label','결과지 공유');
+  o.innerHTML=`<div><button class="x" type="button" aria-label="닫기">×</button><h3>결과지 공유</h3>${png?`<img alt="답서 결과 이미지" src="${png}">`:''}<div class="rw2">${png?'<button class="btn" type="button" id="shS">사진 저장</button><button class="btn" type="button" id="shP">공유하기</button>':''}</div><input id="shU" readonly aria-label="공유 링크" value="${url.replace(/"/g,'&quot;')}"><div class="rw2"><button class="btn" type="button" id="shC">링크 복사</button></div><p id="shM">링크에는 태어난 날과 시가 들어 있네. 받는 사람도 같은 답서를 보게 되네.</p></div>`;
+  document.body.appendChild(o);
+  const msg=t=>{$('shM').textContent=t;};const close=()=>o.remove();
+  o.querySelector('.x').onclick=close;o.addEventListener('click',e=>{if(e.target===o)close();});
+  document.addEventListener('keydown',function k(e){if(e.key==='Escape'){close();document.removeEventListener('keydown',k);}});
+  $('shC').onclick=async()=>{try{await navigator.clipboard.writeText(url);msg('링크를 복사했네.');}catch(e){$('shU').select();try{document.execCommand('copy');msg('링크를 복사했네.');}catch(_){msg('링크를 길게 눌러 직접 복사하게.');}}};
+  if(png){
+    const blob=await new Promise(r=>cv.toBlob(r,'image/png'));
+    $('shS').onclick=()=>{try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='사주단자-답서.png';document.body.appendChild(a);a.click();a.remove();msg('저장을 눌렀네. 안 되면 사진을 길게 눌러 저장하게.');}catch(e){msg('사진을 길게 눌러 저장하게.');}};
+    $('shP').onclick=async()=>{try{const f=new File([blob],'사주단자-답서.png',{type:'image/png'});if(navigator.canShare&&navigator.canShare({files:[f]}))await navigator.share({files:[f],title:'사주단자 답서',url});else if(navigator.share)await navigator.share({title:'사주단자 답서',url});else msg('이 기기에서는 공유 창이 열리지 않네. 사진 저장이나 링크 복사를 쓰게.');}catch(e){}};
+  }
+}
+$('share').addEventListener('click',openShare);
+loadHash();
 
 }
 </script>
