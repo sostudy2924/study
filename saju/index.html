@@ -199,6 +199,7 @@ button,input,select{font:inherit;color:inherit}
 <dt>공부·도움</dt><dd>인성. 배움, 자격, 도와주는 사람.</dd>
 <dt>10년 운</dt><dd>대운. 10년마다 바뀌는 큰 흐름이네.</dd></dl></details>
 <section class="sec" id="s-me"><h2 id="meH">일간</h2>
+<div class="stampBox" id="stampBox"></div>
 <div class="me"><div class="big" id="bigc"></div><div class="note" id="meN"></div></div>
 <div class="counts" id="counts"></div>
 <div class="note" id="bodyN"></div>
@@ -766,6 +767,7 @@ footer strong{color:var(--ink)}
 .sbh{font:700 14px "Noto Sans KR",sans-serif;letter-spacing:.08em;color:var(--red);margin:20px 0 4px}
 </style>
 <style>.gp{margin:10px 0;border-top:1px solid var(--rule)}.gp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 2px;font:700 19px/1.4 "Noto Serif KR",serif}.gp>summary::-webkit-details-marker{display:none}.gp>summary::after{content:"+";font:400 24px "Noto Sans KR",sans-serif;color:var(--red);flex:none}.gp[open]>summary::after{content:"\2212"}.gp>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}.gpb{padding:4px 0 16px}.gth{margin:26px 0 0}.th{font:700 14px "Noto Sans KR",sans-serif!important;letter-spacing:.12em;color:var(--red);margin:0 0 2px!important;padding-bottom:6px;border-bottom:2px solid var(--ink)}.gpWrap{max-width:980px}</style>
+<style>.stampBox{display:flex;gap:18px;align-items:center;margin:6px 0 22px;padding:16px;border:1px solid var(--rule);border-radius:10px}.stI{flex:none;line-height:0}.stI svg{display:block}.stT h3{font:700 19px "Noto Serif KR",serif;margin:0 0 6px}.stT p{margin:3px 0;font-size:15px;line-height:1.7}.stT small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.6}@media(max-width:560px){.stampBox{flex-direction:column;text-align:left;align-items:flex-start}.stI svg{width:120px;height:120px}}.eband{max-width:420px;margin:30px auto 6px;opacity:.9}.eband svg{display:block}@media(prefers-reduced-motion:no-preference){.eband{animation:none}}</style>
 <script>
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
@@ -2824,6 +2826,79 @@ function toonCard(A,pool,title,salt){
   return `<div class="rk"><h4>${title}</h4>${pick.map((x,r)=>{const p=pool[x.i],e=x.e,k=e===d?0:e===A.good?1:A.el[e]>=mx*0.7?2:3,t=TOON_R[k][(h+x.i+r)%3].replace('{e}',ELN[e]);
     return `<div class="rr"><i>${r+1}위</i><span><b>${esc(p[0])}</b><small>${esc(p[2])}</small><p>${esc(t)}</p></span></div>`}).join('')}</div>`;}
 
+/* 도장 그림: 일간 캐릭터 10종 + 오행 구분 띠 5종 (직접 그린 SVG) */
+const ST_C=['#4f7a56','#b5402c','#a47a3f','#7b8791','#3f6a8a'],ST_H='甲乙丙丁戊己庚辛壬癸',ST_EH='木火土金水';
+const ST_N=['큰 나무','덩굴풀','해','촛불','큰 산','밭','원석','보석','바다','이슬'];
+const ST_F=[
+ ['곧은 눈썹에 또렷한 눈, 입은 작게 야무지게 다물었네.','한번 마음먹으면 곧게 자라는 우직한 얼굴이네.'],
+ ['눈을 살짝 감고 웃는 낯이네.','부드럽게 휘어도 끝내 뻗어 가는 얼굴이네.'],
+ ['반달눈으로 활짝 웃는 얼굴이네.','있는 것만으로 주변이 환해지는 얼굴이네.'],
+ ['작은 눈동자에 볼이 조금 붉네.','말수는 적어도 곁을 데우는 얼굴이네.'],
+ ['눈은 작고 멀찍이 떨어졌고 입은 일자이네.','쉽게 흔들리지 않는 묵직한 얼굴이네.'],
+ ['눈웃음에 입꼬리가 살짝 올라갔네.','누구든 품어 주는 포근한 얼굴이네.'],
+ ['눈썹이 강하고 눈이 날카로우며 입은 굳게 다물었네.','한번 정하면 베어 내듯 가는 단호한 얼굴이네.'],
+ ['눈에 반짝임이 맺혔고 입꼬리가 한쪽만 올라갔네.','쉽게 곁을 안 주는 도도한 얼굴이네.'],
+ ['졸린 듯 가느다란 눈에 입은 물결처럼 굽었네.','깊이를 알 수 없이 유유한 얼굴이네.'],
+ ['크고 맑은 눈에 입은 아주 작네.','조용하지만 속이 다 비치는 맑은 얼굴이네.']];
+const ST_T=['어깨동무하는 두 동그라미(자기 힘이 센 사주)','붓(표현이 센 사주)','엽전(재물 감각이 센 사주)','갓(규칙과 책임이 센 사주)','책(배움이 센 사주)'];
+function stFace(x,y,k){
+  const E=(t)=>{const L=x-9,Rr=x+9;
+    if(t==='dot')return `<circle cx="${L}" cy="${y}" r="2.4"/><circle cx="${Rr}" cy="${y}" r="2.4"/>`;
+    if(t==='arc')return `<path d="M${L-4},${y+1}Q${L},${y-4} ${L+4},${y+1}M${Rr-4},${y+1}Q${Rr},${y-4} ${Rr+4},${y+1}" fill="none" stroke-width="2"/>`;
+    if(t==='half')return `<path d="M${L-4},${y}Q${L},${y+6} ${L+4},${y}M${Rr-4},${y}Q${Rr},${y+6} ${Rr+4},${y}" fill="none" stroke-width="2"/>`;
+    if(t==='slant')return `<path d="M${L-5},${y-3}L${L+4},${y+1}M${Rr+5},${y-3}L${Rr-4},${y+1}" fill="none" stroke-width="2.6"/>`;
+    if(t==='glint')return `<circle cx="${L}" cy="${y}" r="3"/><circle cx="${Rr}" cy="${y}" r="3"/><circle cx="${L+1}" cy="${y-1}" r=".9" fill="#fff" stroke="none"/><circle cx="${Rr+1}" cy="${y-1}" r=".9" fill="#fff" stroke="none"/>`;
+    if(t==='sleepy')return `<path d="M${L-4},${y}L${L+4},${y}M${Rr-4},${y}L${Rr+4},${y}" fill="none" stroke-width="2"/>`;
+    return `<circle cx="${L}" cy="${y}" r="3.6"/><circle cx="${Rr}" cy="${y}" r="3.6"/><circle cx="${L+1.2}" cy="${y-1.2}" r="1.1" fill="#fff" stroke="none"/><circle cx="${Rr+1.2}" cy="${y-1.2}" r="1.1" fill="#fff" stroke="none"/>`;};
+  const M=(t)=>{const m=y+10;
+    if(t==='flat')return `<path d="M${x-5},${m}L${x+5},${m}" fill="none" stroke-width="2.4"/>`;
+    if(t==='tight')return `<path d="M${x-4},${m}Q${x},${m+2} ${x+4},${m}" fill="none" stroke-width="2.2"/>`;
+    if(t==='smile')return `<path d="M${x-5},${m-1}Q${x},${m+5} ${x+5},${m-1}" fill="none" stroke-width="2"/>`;
+    if(t==='big')return `<path d="M${x-7},${m-2}Q${x},${m+9} ${x+7},${m-2}Z" fill="#2b2620" stroke-width="1.4"/>`;
+    if(t==='o')return `<circle cx="${x}" cy="${m+1}" r="2" fill="none" stroke-width="1.6"/>`;
+    if(t==='wave')return `<path d="M${x-7},${m}q3.5,-4 7,0t7,0" fill="none" stroke-width="2"/>`;
+    return `<path d="M${x-5},${m+1}Q${x+1},${m+2} ${x+6},${m-3}" fill="none" stroke-width="2"/>`;};
+  const brow=(k===0||k===6)?`<path d="M${x-14},${y-9}L${x-4},${y-7}M${x+14},${y-9}L${x+4},${y-7}" fill="none" stroke-width="2.4"/>`:'';
+  const blush=(k===3||k===5)?`<circle cx="${x-14}" cy="${y+6}" r="3" fill="#c4543f" stroke="none" opacity=".5"/><circle cx="${x+14}" cy="${y+6}" r="3" fill="#c4543f" stroke="none" opacity=".5"/>`:'';
+  const ES=['dot','arc','half','dot','dot','arc','slant','glint','sleepy','round'],MS=['tight','smile','big','smile','flat','smile','flat','smirk','wave','o'];
+  return `<g stroke="#2b2620" fill="#2b2620" stroke-linecap="round" stroke-linejoin="round">${blush}${brow}${E(ES[k])}${M(MS[k])}</g>`;}
+function stBody(k,c){
+  const K='stroke="#2b2620" stroke-width="2.6" stroke-linejoin="round"';
+  const B=[
+   `<rect x="43" y="64" width="14" height="26" fill="#9a7a56" ${K}/><circle cx="50" cy="42" r="26" fill="${c}" ${K}/>`,
+   `<path d="M50,90C40,76 62,66 52,58" fill="none" ${K}/><path d="M52,74C64,70 70,62 74,56C62,56 56,62 52,74Z" fill="${c}" ${K}/><circle cx="50" cy="44" r="19" fill="${c}" ${K}/>`,
+   `<g stroke="#2b2620" stroke-width="3" stroke-linecap="round">${[0,1,2,3,4,5,6,7].map(i=>{const a=i*Math.PI/4;return `<line x1="${50+Math.cos(a)*27}" y1="${52+Math.sin(a)*27}" x2="${50+Math.cos(a)*35}" y2="${52+Math.sin(a)*35}"/>`}).join('')}</g><circle cx="50" cy="52" r="24" fill="${c}" ${K}/>`,
+   `<path d="M50,12C42,22 40,30 44,36C47,40 53,40 56,36C60,30 58,22 50,12Z" fill="${c}" ${K}/><rect x="38" y="42" width="24" height="46" rx="4" fill="#f4ead0" ${K}/>`,
+   `<path d="M10,88L50,18L90,88Z" fill="${c}" ${K}/><path d="M38,40L50,50L62,40" fill="none" stroke="#fbf8f0" stroke-width="2.4" stroke-linejoin="round"/>`,
+   `<path d="M52,44C52,34 58,30 64,32C62,40 58,44 52,46Z" fill="#6d9a58" ${K}/><rect x="12" y="46" width="76" height="42" rx="10" fill="${c}" ${K}/><path d="M20,58H80M20,70H80" stroke="#fbf8f0" stroke-width="2" opacity=".7"/>`,
+   `<path d="M22,84L16,54L36,28L64,24L84,48L80,84Z" fill="${c}" ${K}/><path d="M36,28L44,52M64,24L58,48" fill="none" stroke="#fbf8f0" stroke-width="2" opacity=".7"/>`,
+   `<path d="M50,14L80,40L66,88L34,88L20,40Z" fill="${c}" ${K}/><path d="M20,40H80M50,14L40,40L50,88L60,40Z" fill="none" stroke="#fbf8f0" stroke-width="1.8" opacity=".7"/>`,
+   `<circle cx="50" cy="58" r="30" fill="${c}" ${K}/><path d="M22,48q7,-7 14,0t14,0t14,0t14,0" fill="none" stroke="#fbf8f0" stroke-width="2.4" stroke-linecap="round"/>`,
+   `<path d="M50,12C50,12 24,44 24,64A26,26 0 0 0 76,64C76,44 50,12 50,12Z" fill="${c}" ${K}/><path d="M38,72Q40,80 48,82" fill="none" stroke="#fbf8f0" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>`];
+  return B[k];}
+const ST_FC=[[50,44],[50,46],[50,52],[50,66],[50,64],[50,68],[50,56],[50,52],[50,60],[50,62]];
+function stTool(t){const K='stroke="#2b2620" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+  const I=[`<circle cx="-5" cy="0" r="5" ${K}/><circle cx="5" cy="0" r="5" ${K}/>`,`<path d="M-7,7L5,-7" ${K}/><path d="M5,-7L8,-10" stroke="#b0281c" stroke-width="3.4" stroke-linecap="round"/>`,`<circle r="8" ${K}/><rect x="-2.6" y="-2.6" width="5.2" height="5.2" ${K}/>`,`<ellipse rx="10" ry="3" ${K}/><path d="M-4,-1V-7Q0,-11 4,-7V-1" ${K}/>`,`<path d="M-8,-6H0V7H-8ZM0,-6H8V7H0Z" ${K}/>`];
+  return I[t];}
+function stampSVG(k,tgI,goodE,sz){
+  const c=ST_C[GE[k]];
+  return `<svg viewBox="0 0 100 100" width="${sz||132}" height="${sz||132}" role="img" aria-label="${ST_N[k]} 도장 그림"><defs><filter id="stw${k}${sz||0}" x="-5%" y="-5%" width="110%" height="110%"><feTurbulence type="fractalNoise" baseFrequency=".035" numOctaves="2" seed="${k+3}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="2.2"/></filter></defs>
+  <g filter="url(#stw${k}${sz||0})"><rect x="4" y="4" width="92" height="92" rx="9" fill="#fbf3df" stroke="#b0281c" stroke-width="3.2"/>${stBody(k,c)}${stFace(ST_FC[k][0],ST_FC[k][1],k)}</g>
+  <g transform="translate(79,80)"><circle r="13" fill="#fbf3df" stroke="${ST_C[goodE]}" stroke-width="3"/><g transform="scale(.9)">${stTool(tgI)}</g></g>
+  <text x="14" y="25" font-family="Noto Serif KR,serif" font-weight="900" font-size="17" fill="#b0281c">${ST_H[k]}</text></svg>`;}
+function elBand(e,w){
+  const c=ST_C[e];
+  return `<svg viewBox="0 0 320 44" width="100%" height="44" role="img" aria-label="${ST_EH[e]} 구분 띠" preserveAspectRatio="xMidYMid meet"><defs><filter id="eb${e}"><feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="2" seed="${e+5}" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="1.8"/></filter></defs>
+  <g filter="url(#eb${e})"><path d="M8,22H128M192,22H312" stroke="${c}" stroke-width="2" stroke-linecap="round"/><rect x="144" y="4" width="32" height="36" rx="5" fill="${c}"/><text x="160" y="31" text-anchor="middle" font-family="Noto Serif KR,serif" font-weight="900" font-size="24" fill="#fbf3df">${ST_EH[e]}</text><circle cx="134" cy="22" r="2.4" fill="${c}"/><circle cx="186" cy="22" r="2.4" fill="${c}"/></g></svg>`;}
+function renderStamp(A){
+  const k=R.ds,tt=A.tg.indexOf(Math.max(...A.tg)),box=$('stampBox');if(!box)return;
+  const h=hH();
+  box.innerHTML=`<div class="stI">${stampSVG(k,tt,A.good,140)}</div><div class="stT"><h3>${ST_H[k]} · ${esc(ST_N[k])} 도장</h3><p><b>얼굴</b> ${esc(ST_F[k][0])}</p><p><b>느낌</b> ${esc(ST_F[k][1])}</p><p><b>곁에 둔 것</b> ${esc(ST_T[tt])}</p><p><b>테두리 색</b> 나에게 보탬이 되는 ${esc(ELN[A.good])} 기운의 색이네.</p><small>일간 10종 × 센 기운 5종 × 보탬 기운 5색을 맞춰 그려, 친구와 견주면 다른 도장이 나오기 쉽네. 놀이풀이이네.</small></div>`;}
+function renderBands(A){
+  document.querySelectorAll('.eband').forEach(x=>x.remove());
+  const ids=['s-sum','s-deep','s-money','s-love','s-match'];
+  ids.forEach((id,i)=>{const s=document.getElementById(id);if(!s)return;const e=(A.good+i)%5;const d=document.createElement('div');d.className='eband';d.setAttribute('aria-hidden','true');d.innerHTML=elBand(e);s.parentNode.insertBefore(d,s);});}
+
 
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
@@ -2945,7 +3020,7 @@ function render(o){
   $('tdL').textContent=`오늘은 ${gzk(td)}일, 자네에게는 ${tg}의 날이네.`;
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
-  renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);renderLook(A);renderSong(A);renderHome(A);renderLoveX(A);renderCharm(A);renderGuard(A);renderRein(A);renderCrown(A);renderAuthor(A);renderFaith(A);renderStream(A);renderFamily(A);plainify();
+  renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);renderStamp(A);renderBands(A);renderLook(A);renderSong(A);renderHome(A);renderLoveX(A);renderCharm(A);renderGuard(A);renderRein(A);renderCrown(A);renderAuthor(A);renderFaith(A);renderStream(A);renderFamily(A);plainify();
   $('mres').innerHTML='';if($('frRes'))$('frRes').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
