@@ -140,7 +140,7 @@ button,input,select{font:inherit;color:inherit}
 <main id="result" hidden>
 <div class="book">
 <div class="who"><div><h2>답서 <span class="han">答書</span></h2><p id="who"></p></div><div class="whoB"><button class="btn" type="button" id="share">결과지 공유</button><button class="btn" type="button" id="again">단자 다시 적기</button></div></div>
-<nav class="toc scroll" aria-label="답서 차례"><a href="#s-pil">명식</a><a href="#s-me">일간</a><a href="#s-sum">풀이</a><a href="#s-deep">깊이</a><a href="#s-luck">대운</a><a href="#s-money">돈과 일</a><a href="#s-love">인연과 때</a><a href="#s-match">궁합</a><a href="#s-hist">위인</a><a href="#s-study">공부</a></nav>
+<nav class="toc scroll" aria-label="답서 차례"><a href="#s-pil">명식</a><a href="#s-me">일간</a><a href="#s-sum">풀이</a><a href="#s-deep">깊이</a><a href="#s-luck">대운</a><a href="#s-money">돈과 일</a><a href="#s-look">관상·손금</a><a href="#s-love">인연과 때</a><a href="#s-match">궁합</a><a href="#s-hist">위인</a><a href="#s-study">공부</a></nav>
 <div class="cols">
 
 <style>
@@ -330,7 +330,7 @@ button,input,select{font:inherit;color:inherit}
 .nmF{display:flex;flex-wrap:wrap;gap:12px 14px;align-items:end;margin:6px 0 10px}
 .nm4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;max-width:560px;margin:10px 0}.nm4 div{border-top:1.5px solid var(--ink);padding:6px 0}.nm4 small{display:block;font:13px "Noto Sans KR",sans-serif;color:var(--mute)}.nm4 b{font:900 22px "Noto Serif KR",serif}.nm4 em{font:600 13px "Noto Sans KR",sans-serif;font-style:normal;color:var(--red)}
 @media(max-width:640px){.tl12{grid-template-columns:repeat(3,minmax(0,1fr))}.ul div{grid-template-columns:minmax(0,1fr)}.nm4{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.mres{margin-top:28px;max-width:980px}#s-match,#s-deep,#s-love,#s-money{column-span:all}
+.mres{margin-top:28px;max-width:980px}#s-match,#s-deep,#s-love,#s-money,#s-look{column-span:all}
 .mscore{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 28px;align-items:center;max-width:720px}.mscore .mnum b{font-size:84px}.mscore .mbar{margin:0}.mscale{grid-column:2;display:flex;justify-content:space-between;font:13px "Noto Sans KR",sans-serif;color:var(--mute);margin-top:6px}.mscore .mtier{grid-column:1/-1;margin-top:8px}
 @media(max-width:520px){.mscore{grid-template-columns:minmax(0,1fr)}.mscale{grid-column:1}}
 .mgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0 44px;margin-top:22px}@media(max-width:760px){.mgrid{grid-template-columns:minmax(0,1fr)}}
@@ -348,6 +348,11 @@ button,input,select{font:inherit;color:inherit}
 <h3 class="sub">어떻게 벌면 좋을까</h3><div class="ul" id="jobs"></div>
 <h3 class="sub">연인은 몇 명쯤 만날까</h3><div class="ul" id="lovers"></div>
 <h3 class="sub">배우자는 몇 살에 만날까</h3><div class="ul" id="mateA"></div>
+</section>
+<section class="sec" id="s-look"><h2>관상과 손금</h2>
+<p class="exp" id="lkE"></p>
+<h3 class="sub" id="fcT">관상 — 어떻게 생겼을까</h3><p class="exp" id="fcS"></p><div class="ul" id="face"></div>
+<h3 class="sub">손금 — 손에 어떤 선이 있을까</h3><p class="exp" id="hdS"></p><div class="ul" id="hand"></div>
 </section>
 <section class="sec" id="s-love"><h2>인연과 때</h2>
 <p class="lead2">운세와 연애운, 잘 풀리는 해, 곁에 두면 좋은 사람의 결을 모았네.</p>
@@ -548,6 +553,62 @@ footer strong{color:var(--ink)}
 </style>
 <style>
 .ani .rr{border-top:1px solid var(--rule);padding:9px 0}.ani .rr:first-of-type{border-top:0}.ani .rk{padding:10px 0 4px}
+</style>
+<style>
+/* 시각 정리: 검은 테두리 대신 은은한 면과 포인트 색 */
+.book{--card:#f4eee1;--card2:#efe7d6;--line:rgba(27,26,24,.10);--soft:rgba(176,40,28,.07);--gold:#8a6a2c}
+.board{border:0;background:var(--card);border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line)}
+.board .pos{background:var(--card2);border-bottom:0}
+.col{border-right:1px solid var(--line)}
+.dt{border:0;border-radius:10px;overflow:hidden;box-shadow:0 0 0 1px var(--line);background:var(--card)}
+.dt th,.dt td{border:0;border-bottom:1px solid var(--line)}
+.dt tbody tr:last-child th,.dt tbody tr:last-child td{border-bottom:0}
+.dt thead th{background:var(--card2)}
+.dt tbody tr:nth-child(even){background:rgba(255,255,255,.45)}
+.dt thead th:nth-child(3),.dt tbody td:nth-child(3){background:var(--soft)}
+.rx,.glos{border:0;border-radius:10px;background:var(--card);box-shadow:0 0 0 1px var(--line)}
+.rx dt,.rx dd,.glos dt,.glos dd{border-top:1px solid var(--line)}
+.rx h4{color:var(--red)}
+.rk,.mc,.ani>div{border-top:0;background:var(--card);border-radius:10px;padding:14px 16px 8px;box-shadow:0 0 0 1px var(--line)}
+.ani{gap:14px}
+.mgrid{gap:14px}
+.mc h4,.rk h4{color:var(--red)}
+.rr{border-top:1px solid var(--line)}
+.good{border:0;background:var(--soft);border-radius:10px;padding:16px 18px}
+.todo{border:0;background:var(--card);border-radius:10px;padding:16px 18px}
+.dae{border:0;background:var(--card);border-radius:10px;padding:4px}
+.sim{border-top:0;border-radius:10px;background:var(--card);padding:14px 16px}
+.ul div{border-top:1px solid var(--line)}
+.ul{background:transparent}
+.btn{border:1.5px solid var(--red);color:var(--red);border-radius:8px}
+.btn:hover,.btn:focus-visible{background:var(--red);color:#fff}
+.monY button{border:1.5px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
+.monY button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
+.bch{border-bottom:1px solid var(--line)}
+.bch .bc i{background:#6a6258;border-radius:4px 4px 0 0}
+.bch .bc.now i{background:var(--red)}.bch .bc.top i{background:#2f6f4f}.bch .bc.low i{background:#b7ad9d}
+.sub{color:var(--ink)}
+.sec h2{border-bottom:2px solid var(--red);display:inline-block;padding-bottom:3px}
+.exp{color:#4a453e}
+.mform input,.mform select,.vform input{border-bottom:1.5px solid var(--line)}
+</style>
+<style>
+/* 글자 위계: 큰제목(명조) > 소제목(명조 중간) > 항목명(고딕 작게, 붉은색) > 본문(고딕) > 참고(작고 흐리게) */
+.sec h2{font:900 clamp(28px,4.4vw,36px)/1.25 "Noto Serif KR",serif;letter-spacing:.01em}
+.sub{font:700 clamp(19px,2.6vw,22px)/1.4 "Noto Serif KR",serif!important;color:var(--ink);margin:30px 0 8px!important}
+.ul b,.ul div>b{font:700 14.5px/1.4 "Noto Sans KR",sans-serif!important;letter-spacing:.04em;color:var(--red)!important}
+.ul b small{color:var(--mute)!important;letter-spacing:0}
+.ul p{font:400 17.5px/1.9 "Noto Sans KR",sans-serif;color:var(--ink)}
+.exp,.lead2{font:400 15.5px/1.8 "Noto Sans KR",sans-serif!important;color:#6a645b!important}
+.ul .sm p,.ul .sm b{font-size:13.5px!important;color:var(--mute)!important;line-height:1.7}
+.ul .sm b{color:var(--mute)!important}
+.rx dt,.glos dt{font:700 14.5px "Noto Sans KR",sans-serif;color:var(--red)}
+.rx dd,.glos dd{font:400 17px/1.85 "Noto Sans KR",sans-serif}
+.rx h4{font:900 19px/1.4 "Noto Serif KR",serif}
+.rk h4,.mc h4,.ani h4{font:700 14.5px "Noto Sans KR",sans-serif;letter-spacing:.06em}
+.rr b{font:900 20px "Noto Serif KR",serif}
+.rr small,.ani small{font:400 13.5px "Noto Sans KR",sans-serif;color:var(--mute)}
+@media(max-width:640px){.ul div{grid-template-columns:minmax(0,1fr);gap:2px}.ul b{margin-bottom:1px}}
 </style>
 <script>
 /*!
@@ -1068,6 +1129,44 @@ const RK_SONG=[
 ['바람이 불어오는 곳','김광석','넓고 깊게 흘러가는 마음을 닮은 노래네.'],
 ['눈의 꽃','박효신','조용히 스며들어 오래 남는 노래네.']];
 
+const M_FEEL={
+비견:'나와 닮은 사람으로 느껴지네. 편하고 말이 통하지만, 닮은 만큼 서로 양보하기 어려울 때가 있네.',
+겁재:'친구처럼 가깝지만 은근히 겨루고 싶은 사람으로 느껴지네. 마음은 통하나 샘이나 승부욕이 올라올 수 있네.',
+식신:'곁에 있으면 내가 푸근해지고 챙겨 주고 싶은 사람으로 느껴지네.',
+상관:'곁에 있으면 말이 많아지고 내 속을 다 꺼내 놓게 되는 사람으로 느껴지네. 가끔 직설적으로 부딪힐 수 있네.',
+편재:'활동적이고 마음이 넓어 이끌어 주고 싶은 사람으로 느껴지네. 함께 움직일 때 신나네.',
+정재:'성실하고 믿음이 가서 오래 함께하고 싶은 사람으로 느껴지네.',
+편관:'긴장되고 의식이 되는 사람으로 느껴지네. 끌리면서도 눈치가 보이는 결이네.',
+정관:'단정하고 존중하고 싶은 사람으로 느껴지네. 함부로 대하지 못하고 예의를 차리게 되네.',
+편인:'조용히 기대고 싶고 속이 깊어 보이는 사람으로 느껴지네. 거리를 두는 듯해도 마음 깊이 챙겨 주네.',
+정인:'따뜻하게 보살펴 주는 사람으로 느껴지네. 곁에 있으면 마음이 놓이네.'};
+const M_FIRST=['곧고 믿음직하지만 조금 고집스러워 보이네','부드럽고 상냥해서 말 붙이기 편해 보이네','환하고 눈에 띄어 분위기를 밝히는 사람으로 보이네','차분하고 따뜻해 보이네','듬직하고 말수가 적어 믿음이 가 보이네','편안하고 알뜰살뜰 챙길 것 같아 보이네','단정하고 말이 또렷해 조금 날카롭게 보이네','깔끔하고 세련돼 말 걸기 조심스러워 보이네','넓고 여유로워 속을 알기 어려워 보이네','조용하고 섬세해 낯을 가려 보이네'];
+const M_PAST={
+비견:'같은 마을에서 나란히 자란 벗이나 형제자매 같은 사이였을 듯하네.',
+겁재:'서로 앞서려 겨루면서도 가장 아끼던 벗이었을 듯하네.',
+식신:'한쪽이 먹이고 돌보던 아랫사람, 제자, 식구 같은 사이였을 듯하네.',
+상관:'가르치고 이끌며 티격태격하던 제자나 동생 같은 사이였을 듯하네.',
+편재:'장터를 함께 누비던 동업자나 이웃이었을 듯하네.',
+정재:'살림을 함께 꾸리던 식구나 부부 같은 사이였을 듯하네.',
+편관:'한쪽이 엄하게 이끌던 스승이나 윗사람 같은 사이였을 듯하네.',
+정관:'한쪽이 존경하며 따르던 어른이나 은인 같은 사이였을 듯하네.',
+편인:'한쪽을 몰래 도와주던 후견인이나 이모·삼촌 같은 어른이었을 듯하네.',
+정인:'한쪽을 길러 주던 어머니나 스승 같은 사이였을 듯하네.'};
+
+const FACE=[
+{n:'나무형 얼굴',rows:[['전체 인상','길쭉하고 곧은 인상이네. 키가 크거나 목이 길어 보이고, 서 있는 자세가 반듯하네.'],['얼굴형','계란형보다 약간 길쭉한 타원이고, 턱선이 갸름하게 떨어지네.'],['이마','넓고 시원하며 이마선이 곧게 올라가네. 머리숱이 풍성한 편이네.'],['눈','눈매가 길고 맑으며 눈동자가 또렷하네. 쌍꺼풀이 얇거나 속쌍꺼풀인 경우가 많네.'],['눈썹','길고 곧은 편이고 눈썹 끝이 가지런하네.'],['코','콧대가 곧고 길며 코끝이 날렵하네.'],['입','입술이 얇은 편이고 입꼬리가 올라가 단정하네.'],['귀와 턱','귀는 얇고 길쭉하며 턱은 갸름하네.'],['피부와 혈색','푸른빛이 도는 맑고 하얀 피부이고, 힘줄이 비칠 만큼 얇을 수 있네.'],['목소리','맑고 곧은 소리이며 말투가 또박또박하네.']],good:'곧은 마음과 성장하려는 힘이 얼굴에 드러나네. 처음 보는 사람에게 믿음을 주는 관상이네.',care:'이마와 눈썹 사이가 굳으면 고집으로 보이니 자주 웃으면 인상이 부드러워지네.'},
+{n:'불형 얼굴',rows:[['전체 인상','뾰족하고 화사한 인상이네. 표정이 풍부하고 웃으면 분위기가 확 밝아지네.'],['얼굴형','턱이 약간 뾰족한 역삼각형이나 마름모 느낌이네.'],['이마','이마가 좁거나 중앙이 볼록하고, 머리카락이 가늘고 윤기가 나네.'],['눈','눈이 반짝이고 눈동자가 빛나네. 눈꼬리가 살짝 올라간 경우가 많네.'],['눈썹','숱이 짙지 않고 눈썹 끝이 위로 향하는 편이네.'],['코','코끝이 뾰족하거나 오뚝하며 콧방울이 작네.'],['입','입술이 붉고 얇으며 말할 때 표정이 크게 움직이네.'],['귀와 턱','귀가 작고 뾰족하며 턱 끝이 날카롭네.'],['피부와 혈색','붉은 기가 도는 밝은 피부이고, 흥분하면 볼과 귀가 쉽게 붉어지네.'],['목소리','밝고 높은 톤이며 말이 빠르고 활기차네.']],good:'사람을 끄는 매력과 열정이 얼굴에 드러나네. 한눈에 기억에 남는 관상이네.',care:'감정이 얼굴에 바로 나오니 중요한 자리에서는 표정을 한 번 다스리게.'},
+{n:'흙형 얼굴',rows:[['전체 인상','둥글고 두툼하며 믿음직한 인상이네. 서 있는 모습이 안정적이네.'],['얼굴형','둥근 사각형처럼 넓고 두툼하며, 볼살이 있는 편이네.'],['이마','넓고 평평하며 이마 중앙이 도톰하네.'],['눈','눈이 크지 않고 느긋한 눈매이며, 눈빛이 차분하네.'],['눈썹','굵고 짧으며 숱이 짙은 편이네.'],['코','코가 크고 콧방울이 둥글며 코끝이 도톰하네.'],['입','입이 크고 입술이 도톰하며 말이 느긋하네.'],['귀와 턱','귀가 두툼하고 귓불이 크며, 턱이 넓고 든든하네.'],['피부와 혈색','누르스름하거나 따뜻한 베이지 빛 피부이고 윤기가 있네.'],['목소리','낮고 묵직하며 말투가 느리고 믿음이 가네.']],good:'귓불과 코에 복이 있어 재물과 인복이 따른다고 보는 관상이네. 사람이 모이는 얼굴이네.',care:'표정이 무뚝뚝해 보이기 쉬우니 눈웃음을 자주 지으면 복이 더 붙네.'},
+{n:'쇠형 얼굴',rows:[['전체 인상','단정하고 윤곽이 또렷한 인상이네. 깔끔하고 야무져 보이네.'],['얼굴형','네모지거나 각이 살아 있는 계란형이고, 광대와 턱선이 뚜렷하네.'],['이마','이마가 반듯하고 평평하며 머리선이 깔끔하네.'],['눈','눈매가 또렷하고 눈동자가 맑으며 흰자위가 깨끗하네.'],['눈썹','가늘고 선명하며 눈썹 끝이 단정하네.'],['코','콧대가 높고 곧으며 콧날이 선명하네.'],['입','입술이 야무지게 다물려 있고 입꼬리가 단정하네.'],['귀와 턱','귀가 단단하고 선이 분명하며 턱이 각지네.'],['피부와 혈색','희고 맑으며 건조한 편이네. 피부가 깨끗하다는 말을 자주 듣네.'],['목소리','맑고 또렷하며 말이 간결해 끝이 분명하네.']],good:'결단력과 깔끔함이 드러나는 관상이네. 믿고 맡기고 싶은 인상이네.',care:'표정이 차갑게 보이기 쉬우니 말끝을 부드럽게 하면 사람이 더 모이네.'},
+{n:'물형 얼굴',rows:[['전체 인상','부드럽고 둥글며 촉촉한 인상이네. 눈빛이 깊고 분위기가 차분하네.'],['얼굴형','둥글고 통통한 편이거나 턱이 둥그스름하며 볼이 말랑하네.'],['이마','이마가 둥글고 넓으며 머리카락이 풍성하고 부드럽네.'],['눈','눈이 크고 촉촉하며 눈동자가 깊고 검네. 눈웃음이 매력이네.'],['눈썹','부드러운 곡선이고 눈썹 끝이 살짝 내려오네.'],['코','코가 작고 둥글며 콧방울이 부드럽네.'],['입','입술이 도톰하고 촉촉하며 입꼬리가 부드럽네.'],['귀와 턱','귀가 둥글고 말랑하며 턱이 둥글게 마무리되네.'],['피부와 혈색','검거나 뽀얀 촉촉한 피부이고, 피곤하면 눈 밑이 어두워지기 쉬우네.'],['목소리','부드럽고 낮은 소리이며 듣는 사람 마음이 편해지네.']],good:'깊은 눈빛과 부드러움에 마음을 여는 사람이 많은 관상이네. 속이 깊어 보이는 매력이 있네.',care:'생각이 많아 보여 낯을 가린다는 오해를 받으니, 먼저 인사를 건네면 훨씬 좋네.'}];
+const FACE_SUB=['여기에 나무 기운이 섞여 얼굴선이 길고 곧은 느낌이 더해지네.','여기에 불 기운이 섞여 눈빛이 반짝이고 표정이 밝은 느낌이 더해지네.','여기에 흙 기운이 섞여 인상이 푸근하고 귓불·코가 도톰한 느낌이 더해지네.','여기에 쇠 기운이 섞여 윤곽이 또렷하고 피부가 맑은 느낌이 더해지네.','여기에 물 기운이 섞여 눈이 촉촉하고 분위기가 부드러운 느낌이 더해지네.'];
+const HAND_SH=[
+['손가락이 길고 가늘며 손바닥은 길쭉한 직사각형이네. 손톱이 길고 곧네.','마디가 곧아 정리 정돈과 계획에 강한 손이네.'],
+['손바닥이 따뜻하고 붉은 기가 돌며, 손가락 끝이 뾰족하네.','마음이 바로 손끝으로 나오는 표현이 풍부한 손이네.'],
+['손바닥이 두툼하고 손가락이 짧고 굵으며 손에 살이 있네.','무엇이든 쥐고 오래 버티는 꾸준한 손이네.'],
+['손바닥이 단단하고 네모지며 손가락이 곧고 마디가 선명하네.','결단과 정확성이 있는 단단한 손이네.'],
+['손바닥이 부드럽고 통통하며 손가락이 둥글고 매끈하네.','감각이 섬세하고 유연한 손이네. 손이 차가운 편이네.']];
+
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
 const $=i=>document.getElementById(i);
@@ -1188,7 +1287,7 @@ function render(o){
   $('tdL').textContent=`오늘은 ${gzk(td)}일, 자네 일간에는 ${tg}의 날이네.`;
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
-  renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);plainify();
+  renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);renderLook(A);plainify();
   $('mres').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
@@ -1336,9 +1435,25 @@ function renderMatch(){
   const ta2=DM[da].t,tb2=DM[db].t;
   const names=[`${ta2}${pj(ta2,'과/와')} ${tb2}`,`${WRD[lack[0]][0]} 곁의 ${tb2}`,`${GK[da]}${GK[db]} 클럽`,`${WRD[lack[lack.length-1]][1]} 위의 ${ta2}`];
   const lst=x=>x.length?`<p>${x.map(esc).join(' ')}</p>`:'';
+
+  // 채워 주기, 느낌, 첫인상, 전생
+  const fill=(x,y,nm1,nm2)=>{const n=y.el[x.good],g=ELN[x.good];return `${nm1}에게 모자란 ${g} 기운은 ${nm2}에게 ${n}개 있네. ${n>=2?'크게 채워 주는 편이네.':n===1?'조금 채워 주는 편이네.':'채워 주지는 못하니 생활에서 따로 챙기게.'}`;};
+  const lackA=za.filter(i=>i!==a.good).slice(0,2),lackB=zb.filter(i=>i!==bb2.good).slice(0,2);
+  const gx=(who,lk,oth)=>lk.length?`${who}에게 아예 없는 ${lk.map(i=>ELN[i]).join('·')} 기운은 ${oth.el[lk[0]]?'상대에게 있어 서로 기대기 좋네.':'상대에게도 없어 함께 채워야 하네.'}`:'';
+  const gA=a.el[bb2.good],gB=bb2.el[a.good];
+  const who=gB>gA?'자네가 상대의 부족한 곳을 더 채워 주는 쪽':gA>gB?'상대가 자네의 부족한 곳을 더 채워 주는 쪽':'서로 비슷하게 채워 주는 사이';
+  const fillC=[fill(a,bb2,'자네','상대'),fill(bb2,a,'상대','자네'),gx('자네',lackA,bb2),gx('상대',lackB,a),`그래서 ${who}이네.`].filter(Boolean);
+  const g1=tenGod(R.ds,B.ds),g2=tenGod(B.ds,R.ds);
+  const feelC=[`자네 눈에 상대는: ${M_FEEL[g1]}`,`상대 눈에 자네는: ${M_FEEL[g2]}`];
+  const ea=GE[da],eb=GE[db],dd=(eb-ea+5)%5;
+  const first=dd===0?'같은 기운이라 낯설지 않고 금방 친해지는 첫 만남이 되겠네.':(dd===1||dd===4)?'서로 기운을 북돋우는 사이라 처음부터 대화가 술술 이어지겠네.':'기운이 서로 부딪히는 사이라 처음엔 낯설고 거리감이 있다가 시간이 지나며 풀리겠네.';
+  const firstC=[`상대가 본 자네의 첫인상: ${M_FIRST[da]}.`,`자네가 본 상대의 첫인상: ${M_FIRST[db]}.`,first];
+  const pastC=[`자네에게 상대는: ${M_PAST[g1]}`,`상대에게 자네는: ${M_PAST[g2]}`,ba===bb?'일지가 같아 먼 옛날에도 한마을에서 만난 듯한 익숙함이 있네.':(ba+bb)%12===1?'일지가 서로 합하는 사이라 오래 이어진 인연의 냄새가 나네.':''].filter(Boolean);
+  const XC=`<div class="mc"><h4>누가 무엇을 채워 줄까</h4>${fillC.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="mc"><h4>서로에게 받는 느낌</h4>${feelC.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="mc"><h4>첫인상 예측</h4>${firstC.map(x=>`<p>${esc(x)}</p>`).join('')}</div><div class="mc"><h4>전생에는 어떤 사이였을까</h4>${pastC.map(x=>`<p>${esc(x)}</p>`).join('')}<p style="color:var(--mute);font-size:15px">전생은 정식 명리 풀이가 아니라 두 일간의 관계로 지어 본 놀이풀이이네.</p></div>`;
   $('mres').innerHTML=`<div class="mscore"><div class="mnum"><b>${pts}</b><small>/ 100</small></div><div class="mbar" role="img" aria-label="${pts}점"><i style="left:${pts}%"></i></div><div class="mscale"><span>下</span><span>中下</span><span>中</span><span>中上</span><span>上</span></div><div class="mtier"><b>${T[0]}</b><span>같은 방식으로 견준 100명 중 상위 ${top}%</span></div></div><div class="note mx"><p class="lead">${T[1]}</p>${why.map(x=>`<p>${esc(x)}</p>`).join('')}
 <div class="mgrid"><div class="mc"><h4>같은 점</h4>${lst(same.length?same:['겹치는 곳이 크지 않네. 그래서 서로 새롭게 느껴지지.'])}</div>
 <div class="mc"><h4>다른 점</h4>${lst(diff.length?diff:['크게 갈리는 곳이 없네.'])}</div>
+${XC}
 <div class="mc"><h4>같이 가면 좋은 곳</h4><p>두 사람을 합쳐 보면 ${lack.map(i=>ELN[i]).join('·')} 기운이 얇네. ${esc(goodP.join(', '))} 같은 곳이 기운을 채워 주지.</p></div>
 <div class="mc"><h4>피하면 좋은 곳</h4><p>${ELN[over[0]]} 기운이 이미 넘치네. ${esc(badP.join(', '))}처럼 그 기운을 더 키우는 곳은 지치기 쉽지.</p></div>
 <div class="mc"><h4>어울리는 숫자</h4><p>${nums.join(' · ')}. 비밀번호나 약속 날짜, 좌석 번호에 슬쩍 써 보게.</p></div>
@@ -1543,6 +1658,11 @@ function renderMoney(A){
    ['돈을 모으는 방식',A.str==='강'?'혼자 크게 벌려 하기보다 믿을 만한 동료와 나누면 더 불어나네.':A.str==='약'?'도와주는 사람, 자격, 안정된 소속 아래서 모으는 방식이 맞네. 홀로 큰 투자는 피하게.':'월급이나 본업을 기둥으로 두고 작은 수입을 얹는 방식이 맞네.'],
    ['조심할 돈 습관',(A.tg[0]>=3?'친구나 동료에게 돈을 빌려주거나 같이 투자하는 일을 조심하게. ':'')+(wk===0?'돈을 챙기는 감각이 덜 쓰였으니 가계부나 자동이체 같은 장치를 하나 두게.':wk>=3?'돈 걱정이 지나치면 쉴 틈을 놓치니, 저축 목표를 정하고 나머지는 편히 쓰게.':'큰돈이 오갈 때는 하룻밤 자고 결정하게.')]
   ];
+  const pk=Math.max(...dv),av=dv.reduce((x,y)=>x+y,0)/dv.length;
+  const bsc=.5*pk+.3*av+4*Math.min(A.tg[2],3)+2*Math.min(A.tg[1],3);
+  const BW=bsc>=88?['아주 큰 그릇','본업 하나로 끝나지 않고 사업·투자·전문성이 겹칠 때 크게 불어나는 그릇이네.']:bsc>=76?['큰 그릇','전문성이나 자기 일이 자리 잡으면 또래보다 크게 모을 수 있는 그릇이네.']:bsc>=64?['알찬 그릇','꾸준히 모으면 안정적으로 차오르는 그릇이네. 큰 욕심보다 습관이 크기를 키우네.']:bsc>=52?['아담한 그릇','한 번에 크게 담기보다 작게 자주 담아 채우는 그릇이네. 지출 관리가 곧 실력이네.']:['소박하지만 단단한 그릇','크기는 작아도 새지 않게 지키면 오래가는 그릇이네. 큰 모험보다 안정이 맞네.'];
+  const pkI=dv.indexOf(pk);
+  rows.unshift(['돈을 최대 얼마나 모을 수 있을까',`금액은 사주로 알 수 없어 그릇의 크기로 읽었네. 자네의 그릇은 「${BW[0]}」이네. ${BW[1]} 가장 많이 모이는 시기는 ${R.dae[pkI].age}~${R.dae[pkI].age+9}세이니, 이때 벌이를 늘리기보다 새는 곳을 막고 모으는 데 힘을 쓰게.`]);
   $('jobs').innerHTML=rows.map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
   // 연인 수, 배우자 나이
   if(age0<19){$('lovers').innerHTML='<div><b>알림</b><p>어른이 된 뒤에 풀어 보는 이야기라 지금은 접어 두네.</p></div>';$('mateA').innerHTML='';return;}
@@ -1550,12 +1670,18 @@ function renderMoney(A){
   const bs=[R.pil[0],R.pil[1],R.pil[2],R.pil[3]].filter(x=>x!=null).map(x=>x%12);
   const doh=bs.filter(b=>[0,3,6,9].includes(b)).length;
   const n=Math.max(1,Math.min(7,1+Math.min(sc,3)+Math.min(doh,2)+(A.tg[1]>=2?1:0)));
+  const dj2=R.pil[1]%12,dT2=tenGod(R.ds,JM[dj2]),M2=MATE10[dT2],L2=MATEL[GE[JM[dj2]]],gt2=A.tg.indexOf(Math.max(...A.tg));
+  const FIRSTL=['친구로 시작해 어느새 가까워진 사람','설렘이 크고 표현이 많은 사람','현실적이고 성실해서 믿음이 간 사람','반듯하고 책임감 있어 보여 끌린 사람','나를 챙겨 주고 이해해 주는 연상 같은 사람'];
+  const PASSL=['경쟁하다 친해졌다 멀어지는 인연','말이 앞서 부딪히다 끝나는 인연','현실 사정에 밀려 끝나는 인연','부담과 눈치로 지치는 인연','생각이 많아 타이밍을 놓치는 인연'];
   $('lovers').innerHTML=[
    ['진지하게 만날 사람',`대체로 ${n}~${n+1}명쯤으로 읽히네. 짧게 스친 인연은 빼고, 마음을 주고 사귄 사람을 기준으로 했네.`],
-   ['이렇게 읽었네',`배우자별(${male?'돈·현실':'직장·책임'}) ${sc}개와 매력과 인기를 뜻하는 글자(도화) ${doh}개${A.tg[1]>=2?', 표현이 풍부한 기운이 많아 인연이 쉽게 생김':''}을 합쳐 셌네.`],
-   ['어떤 인연이 많을까',LOVEX[A.tg.indexOf(Math.max(...A.tg))]],
-   ['참고',`사람 수를 정확히 맞히는 방법은 없네. 인연이 많고 적은 경향만 읽은 것이니 재미 삼아 보게.`]
-  ].map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
+   ['그 사람들의 공통점',`${L2[0]} ${M2[0].split('.')[0]}. 이런 결의 사람에게 마음이 편해지는 경향이 늘 같네.`],
+   ['차별점 ① 첫 연애',`${FIRSTL[gt2]}에게 마음이 열리기 쉽네. 설렘이 크고 서툴러서 기억에 오래 남네.`],
+   ['차별점 ② 오래 가는 사람',`${M2[0].split('.')[0]}. ${M2[2]}`],
+   ['차별점 ③ 스쳐 가는 사람',`${PASSL[gt2]}이 한두 번 있을 수 있네. 이 인연이 있어야 진짜 인연이 더 또렷해지네.`],
+   ['어디서 시작될까',`${L2[4]}에서 시작되기 쉽네. 처음엔 친구 같은 자리에서 서서히 마음이 깊어지네.`],
+   ['참고','사람 수를 정확히 맞히는 방법은 없네. 인연이 많고 적은 경향만 읽은 것이니 재미 삼아 보게.']
+  ].map(r=>`<div${/^(참고|읽은 방법|확인하는 법)$/.test(r[0])?' class="sm"':''}><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
   const dj=R.pil[1]%12,sb=male?['정재','편재']:['정관','편관'],ages=[];
   for(let k=0;k<40;k++){const q=md(T0.pil[3]+k,60),g=tenGod(R.ds,q%10),hit=sb.includes(g),he=(dj+(q%12))%12===1;const ag=y0+k-by+1;if(ag<20)continue;if(hit||he)ages.push({ag,y:y0+k,both:hit&&he});}
   const best=ages.find(a=>a.both)||ages[0];
@@ -1563,7 +1689,32 @@ function renderMoney(A){
    ['가장 유력한 나이',`${best.ag}세(${best.y}년)${best.both?'. 배우자별이 오고 배우자 자리와도 합하는 해라 특히 좋네.':'.'}`],
    ['그 밖에 인연이 닿기 쉬운 나이',ages.filter(a=>a!==best).slice(0,5).map(a=>`${a.ag}세`).join(', ')||'뚜렷한 다른 해는 보이지 않네.'],
    ['읽은 방법','배우자별이 들어오는 해, 또는 배우자 자리(앉은 자리)와 합하는 해를 앞으로 40년 안에서 찾았네. 이미 만났다면 인연이 깊어지는 때로 읽게.']
-  ].map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join(''):'<div><b>알림</b><p>앞으로 40년 안에는 뚜렷한 해가 보이지 않네. 곁에 이미 있는 사람일 수 있네.</p></div>';
+  ].map(r=>`<div${r[0]==='읽은 방법'?' class="sm"':''}><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join(''):'<div><b>알림</b><p>앞으로 40년 안에는 뚜렷한 해가 보이지 않네. 곁에 이미 있는 사람일 수 있네.</p></div>';
+}
+
+function renderLook(A){
+  const mx=Math.max(...A.el),ord=[0,1,2,3,4].sort((a,b)=>A.el[b]-A.el[a]||a-b),e1=ord[0],e2=ord[1];
+  const F=FACE[e1];
+  $('lkE').textContent='얼굴과 손은 직접 봐야 가장 정확하네. 여기서는 사주의 오행을 옛 관상·손금 이론에 빗대어 “이럴 가능성이 높다”고 예측한 것이니, 거울을 보고 손바닥을 펴서 맞춰 보게. 실제와 다르면 그쪽이 맞네.';
+  $('fcS').textContent=`자네는 ${ELN[e1]} 기운이 가장 많아 ‘${F.n}’에 가깝게 읽히네. ${FACE_SUB[e2]}`;
+  const sw={강:'선이 뚜렷하고 존재감이 있는 편이네.',중:'선이 고르고 무난한 편이네.',약:'선이 부드럽고 섬세한 편이네.'}[A.str];
+  const fr=[...F.rows,['전체 느낌',sw],['관상이 말하는 좋은 점',F.good],['조심할 점',F.care]];
+  $('face').innerHTML=fr.map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
+  // 손금
+  const H=HAND_SH[e1],tg=A.tg,gtop=tg.indexOf(Math.max(...tg));
+  $('hdS').textContent='손금은 보통 쓰는 손(오른손잡이는 오른손)과 반대 손을 함께 보네. 밝은 곳에서 손바닥을 활짝 펴고 아래 설명의 위치를 찾아보게.';
+  const male=R.o?R.o.male:$('sexM').checked;const ss=male?tg[2]:tg[3];
+  const doh=[R.pil[0],R.pil[1],R.pil[2],R.pil[3]].filter(x=>x!=null).map(x=>x%12).filter(b=>[0,3,6,9].includes(b)).length;
+  const life={강:'엄지 아래를 크게 감싸며 손목 쪽으로 깊고 길게 이어지는 선이네. 체력과 회복력이 좋다는 뜻이네.',중:'엄지 아래를 따라 적당한 길이로 이어지는 선이네. 무난한 체력을 뜻하네.',약:'가늘거나 중간에 끊긴 듯 보일 수 있네. 약하다는 뜻이 아니라 체력과 휴식 관리가 중요하다는 신호네.'}[A.str];
+  const brain=gtop===4?'엄지와 검지 사이에서 시작해 손바닥을 완만하게 휘어 가로지르는 선이네. 길고 곡선이 부드러우면 생각이 깊고 공부에 강하다는 뜻이네.':gtop===1?'끝이 위쪽이나 아래쪽으로 휘거나 갈라지는 모양이 쉬우네. 상상력과 창의력이 풍부하다는 뜻이네.':gtop===0?'곧고 또렷하게 뻗는 선이네. 자기 주관이 뚜렷하다는 뜻이네.':gtop===2?'짧고 곧아 현실적인 판단이 빠르다는 뜻이네.':'직선에 가깝고 단정하며 규칙을 잘 지킨다는 뜻이네.';
+  const heart=[['검지 아래까지 길게 올라가는 선이네. 마음이 다정하고 인연을 오래 아끼는 사람이네.'],['끝이 갈라지거나 위로 크게 올라가는 선이네. 감정 표현이 풍부하고 정이 깊네.'],['곧고 길게 뻗은 선이네. 한 번 마음을 주면 깊고 안정적인 사랑이네.'],['짧고 또렷한 선이네. 맺고 끊음이 분명한 사랑이네.'],['물결치듯 부드러운 곡선이네. 섬세하고 감성이 깊은 사랑이네.']][e1][0];
+  const fate=tg[3]>=2?'가운데 손가락 아래로 손목 쪽에서 올라오는 세로선이 뚜렷하게 나타나기 쉽네. 한 길을 정하고 걷는 책임감이 강하다는 뜻이네.':tg[3]===0?'세로선이 희미하거나 없을 수 있네. 틀에 매이지 않고 자유롭게 길을 만드는 사람이 많네.':'세로선이 중간에서 시작하거나 군데군데 끊겨 있을 수 있네. 길을 바꾸며 자기 길을 찾아가는 모양이네.';
+  const sun=tg[1]>=2||R.ds===2||R.ds===3?'약지 아래로 올라가는 짧은 세로선(태양선)이 보이기 쉽네. 재능으로 이름을 얻고 인정받는 선이네.':'태양선은 뚜렷하지 않을 수 있네. 이름보다 실속과 꾸준함으로 인정받는 모양이네.';
+  const wealth=tg[2]>=2?'새끼손가락 아래 손날에서 약지로 향하는 가는 선이나 손바닥이 도톰한 모양이 있기 쉽네. 돈 감각이 좋다는 뜻이네.':'재물선은 가늘게 나타나기 쉽네. 한 번에 크게 버는 것보다 꾸준히 쌓는 모양이네.';
+  const marr=Math.max(1,Math.min(3,1+(ss>=2?1:0)+(doh>=2?1:0)));
+  const mline=`새끼손가락 아래 손날 쪽 가로줄이네. ${marr}개쯤 보이기 쉽고, 줄이 길고 또렷할수록 깊은 인연이네. 높이가 새끼손가락 쪽에 가까울수록 늦은 인연이라고 보네.`;
+  const hr=[['손 모양',H[0]],['손의 성격',H[1]],['생명선 (엄지 아래 둥근 선)',life],['두뇌선 (엄지·검지 사이에서 가로지르는 선)',brain],['감정선 (새끼손가락 아래에서 검지 쪽으로 가는 선)',heart],['운명선 (손바닥 가운데 세로선)',fate],['태양선 (약지 아래 세로선)',sun],['재물 모양',wealth],['결혼선',mline],['확인하는 법','내 손에서 위 선들을 찾아 본 뒤 맞는 것만 가져가게. 손금은 살면서 조금씩 변하네.']];
+  $('hand').innerHTML=hr.map(r=>`<div${r[0]==='확인하는 법'?' class="sm"':''}><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
 }
 function renderLove(A){
   const now=new Date();
