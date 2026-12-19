@@ -2113,7 +2113,7 @@ function renderGuard(A){
    <div><b>생김새</b><p>${esc(GLOOK[e])}</p></div>
    <div><b>곁에서 지키는 동물 · 일지 ${J[gi]}</b><p>${esc(GUARD12[gi])}</p></div>
    <div><b>이렇게 지켜 주고 있네</b><p>${esc(GUARDW[tg])} ${has?`네 기둥에 귀인 글자가 ${has}개 있어, 어려울 때 도와주는 사람이 실제로 나타나는 편이네.`:'귀인 글자는 없으나, 그만큼 스스로 만든 인연이 수호신의 손이 되네.'}</p></div>
-   <div><b>이럴 때 도와주네</b><ul class="gs"><li><b>가장 많이 쓰는 힘(${tn[tg]})이 막힐 때</b> ${esc(GSIT[0][tg])}</li><li><b>가장 비어 있는 힘(${tn[lack]})쪽</b> ${esc(GSIT[1][lack])}</li><li><b>${J[gi]}(${GUARD12[gi].split(' ')[0].replace(/\(.*/,'')})의 몫</b> ${esc(GS12[gi])}</li></ul></div>
+   <div><b>이럴 때 도와주네</b><ul class="gs"><li><b>가장 많이 쓰는 힘(${tn[tg]})이 막힐 때</b> ${esc(GSIT[0][tg])}</li><li><b>가장 비어 있는 힘(${tn[lack]})쪽</b> ${esc(GSIT[1][lack])}</li><li><b>일지 ${J[gi]}의 몫</b> ${esc(GS12[gi])}</li></ul></div>
    <div><b>도움이 오는 자리</b><p>${hit.length?`귀인 글자가 ${hit.join(', ')} 자리에 있네. ${hit.includes(pn[0])?'어릴 때나 집안 어른 쪽에서 ':''}${hit.includes(pn[1])?'직장이나 사회에서 만나는 윗사람 쪽에서 ':''}${hit.includes(pn[2])?'가까이 지내는 사람 쪽에서 ':''}${hit.includes(pn[3])?'나이 들어서나 아랫사람 쪽에서 ':''}도움이 오기 쉽네.`:'네 기둥에 귀인 글자가 없으니, 정해진 자리보다 자네가 먼저 손을 내민 곳에서 도움이 돌아오네.'} ${strN}</p></div>
    ${nowTxt?`<div><b>지금의 흐름</b><p>${nowTxt}</p></div>`:''}
    <div><b>특히 힘을 보태는 해</b><p>${yrs.length?`앞으로 10년 중 ${yrs.map(y=>y+'년').join(', ')}에 보탬이 되는 ${ELN[A.good]} 기운이 들어와 수호신의 힘이 커지네. 이 해에 미뤄 둔 일을 시작해 보게.`:`앞으로 10년 사이에는 보탬 기운이 뚜렷이 들어오는 해가 적네. 이때는 큰 판을 벌이기보다 사람 곁을 단단히 하는 쪽이 낫네.`}</p></div>
