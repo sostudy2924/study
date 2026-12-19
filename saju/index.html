@@ -30,6 +30,7 @@ button,input,select{font:inherit;color:inherit}
 .svc button:hover{background:#efe7d6}
 .saved small{display:block;margin-top:8px;font-size:12.5px;line-height:1.55;color:#5a554d}
 .pinL{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;max-width:520px;margin:0 auto 12px;font:600 14.5px "Noto Sans KR",sans-serif;cursor:pointer}.pinL input{width:20px;height:20px;accent-color:#2d2a25}.pinL small{flex-basis:100%;font:400 12.5px "Noto Sans KR",sans-serif;color:#5a554d;padding-left:28px}
+.pinF{margin:14px 0 6px;max-width:none}
 </style>
 </head>
 <body>
@@ -118,7 +119,7 @@ button,input,select{font:inherit;color:inherit}
 <label class="sub" style="display:flex;gap:8px;align-items:center;margin-top:8px"><input type="checkbox" id="yaja"> 밤 11시~자정은 그날로 보기 (야자시)</label>
 </div>
 </div></div>
-<div class="foot"><p>시를 모르면 ‘모름’을 고르게. 세 기둥만으로도 볼 건 보네. 다 적었으면 도장을 눌러 봉하게.</p><button class="stamp" type="submit" aria-label="봉하여 보내기">謹<br>封</button></div>
+<label class="pinL pinF"><input type="checkbox" class="pinC"> 이 사주로 고정<small>체크하고 봉하면 새로고침해도 다시 적지 않고 바로 열리네</small></label><div class="foot"><p>시를 모르면 ‘모름’을 고르게. 세 기둥만으로도 볼 건 보네. 다 적었으면 도장을 눌러 봉하게.</p><button class="stamp" type="submit" aria-label="봉하여 보내기">謹<br>封</button></div>
 <p class="err" id="err" role="alert"></p>
 </div><div class="vt" aria-hidden="true">四柱單子<small>사주단자</small></div></div></form></div>
 </div>
@@ -1980,8 +1981,9 @@ function renderDeep(A){
       if(md(mb-dbr,12)===6)ex.push(`배우자 자리(일지)와 부딪히는 달이네. 이사·이직·가까운 사람과의 다툼이 생기기 쉬우니 큰 결정은 한 번 더 확인하게.`);
       else if(HP6[dbr]===mb)ex.push(`배우자 자리와 합이 드는 달이네. 사람 인연이 붙으니 만남과 협력에 좋네.`);
       const sr=A0.str;
-      if(grp===0||grp===4)ex.push(sr==='강'?'이미 힘이 센 사주라 이 기운이 더해지면 넘치기 쉬우니, 덜어 내는 쪽으로 쓰게.':sr==='약'?'힘이 모자란 사주에는 도움이 되는 달이네. 몸과 마음을 채우게.':'힘이 알맞은 사주라 무난히 받아들이네.');
-      else ex.push(sr==='강'?'넘치는 힘을 덜어 쓰기 좋은 달이네. 움직일수록 이득이네.':sr==='약'?'힘이 드는 달이네. 일을 줄이고 쉬는 시간을 먼저 정하게.':'힘이 알맞아 해 볼 만한 달이네.');
+      const MV={a:{강:['이미 힘이 센 사주라 이 달은 넘치기 쉽네. 새로 벌이기보다 덜어 내는 쪽으로 쓰게.','힘이 꽉 찬 사주에 같은 기운이 더해지네. 고집이 세지는 달이니 남의 말을 한 번 더 듣게.','기운이 한쪽으로 쏠리기 쉬운 달이네. 약속을 줄이고 혼자 정리할 시간을 갖게.'],약:['힘이 모자란 사주에는 든든한 달이네. 몸과 마음을 채우고, 도움 청할 일은 이 달에 하게.','쉬어 가도 괜찮은 달이네. 주변이 도와주니 무리하지 말고 컨디션부터 챙기게.','기댈 곳이 생기는 달이네. 혼자 끙끙 앓던 일이 있으면 털어놓게.'],중:['힘이 알맞은 사주라 무난히 받아들이네. 평소 하던 일을 꾸준히 하면 되네.','균형이 잡힌 달이네. 새로운 사람을 만나기에도 부담이 적네.','큰 변화 없이 안정적이네. 정리와 점검을 하기 좋네.']},
+        b:{강:['넘치는 힘을 덜어 쓰기 좋은 달이네. 움직일수록 이득이네.','힘을 밖으로 쓰기 알맞은 달이네. 미뤄 둔 일을 몸으로 해결하게.','에너지가 남는 달이네. 운동이나 새 일처럼 쓸 곳을 정해 두게.'],약:['힘이 드는 달이네. 일을 줄이고 쉬는 시간을 먼저 정하게.','부담이 몰리기 쉬운 달이네. 거절할 건 거절하고 잠을 지키게.','기운이 쉽게 빠지는 달이네. 큰 약속은 미루고 작은 일부터 하게.'],중:['힘이 알맞아 해 볼 만한 달이네.','무리가 없는 달이네. 해 보고 싶던 일에 한 걸음 내딛게.','손에 잡히는 일을 하나씩 끝내기 좋은 달이네.']}};
+      ex.push(MV[(grp===0||grp===4)?'a':'b'][sr][k%3]);
       return `<div class="${cur?'g':''}"><b>${k+1}월${cur?' · 이번 달':''}<span>${gzk(q)} · ${g}</span></b><p class="mh">${esc(MOM[g])}</p><p>${esc(X[0])}</p><p class="mfix"><i>이렇게 해 보게</i> ${esc(X[1])}</p>${ex.map(x=>`<p class="msm">${esc(x)}</p>`).join('')}</div>`}).join('');
     [...$('monY').children].forEach((x,i)=>x.setAttribute('aria-pressed',String(Y===now.getFullYear()+i)));};
   [...$('monY').children].forEach((x,i)=>{x.onclick=()=>drawMon(now.getFullYear()+i);});
@@ -2375,11 +2377,11 @@ function renderHist(A){
   $('hT').textContent=exact?`역사 속의 ${DM[R.ds].t}`:'닮은 위인';
   $('histN').innerHTML=`<p>${esc(list.length?`역사 속 인물 ${PEOPLE.length}명과 견주었다네.${near?' 많이 겹치는 사람은 없어서, 가장 가까운 세 사람을 골랐네.':''} 이들은 태어난 시각이 전해지지 않아 연·월·일 세 기둥만 놓고, 일간(30)·월간(20)·일지(20)·힘의 세기(15)·계절(15) 점수로 겹치는 정도를 백분율로 냈네. 일간이 달라도 같은 오행이면 15점을 더했네. 높은 사람부터 세 명을 적었네. 결이 비슷하다는 말이지 같은 운명이라는 뜻은 아니고, 삶의 사실은 기록을 따랐다네.`:'인물 가운데 자네와 겹치는 곳이 둘 이상인 사람은 없었다네. 억지로 짝을 짓진 않겠네.')}</p>`;
   const pc=(r,i)=>`<span style="color:${COL[GE[r.pil[i]%10]]}">${gzk(r.pil[i])}</span>`;
-  $('hist').innerHTML=list.map(p=>{const M=PM[p.n]||{};const why=[];
-    if(p.f.includes('일간'))why.push(['일간',`둘 다 ${DM[R.ds].n}(${G[R.ds]}) 일간일세. 일간은 사주에서 ‘나’를 뜻하는 글자라 기질의 뿌리가 같다는 말이지. ${M.일간||''}`]);
+  $('hist').innerHTML=list.map((p,i0)=>{const M=PM[p.n]||{};const why=[];
+    if(p.f.includes('일간'))why.push(['일간',`둘 다 ${DM[R.ds].n}(${G[R.ds]}) 일간일세.${i0===0?' 일간은 사주에서 ‘나’를 뜻하는 글자라 기질의 뿌리가 같다는 말이지.':' 기질의 뿌리가 같네.'} ${M.일간||''}`]);
     else if(p.el)why.push(['오행',`일간은 ${DM[p.r.ds].n}과 ${DM[R.ds].n}으로 다르지만 같은 ${ELN[GE[R.ds]]} 기운일세. ${M.일간||''}`]);
-    if(p.f.includes('월간'))why.push(['월간',`월간의 십성이 둘 다 ${mine.m}일세. 자네는 ${gzk(R.pil[2])}월, 그는 ${gzk(p.r.pil[2])}월에 났네. 월간은 사회에 나가 맡는 역할을 보는 자리일세. ${M.월간||''}`]);
-    if(p.f.includes('일지'))why.push(['일지',`일지의 십성이 둘 다 ${mine.d}일세. 자네 일지는 ${J[R.pil[1]%12]}, 그의 일지는 ${J[p.r.pil[1]%12]}일세. 일지는 가까운 사람 곁에서의 나를 보는 자리일세. ${M.일지||''}`]);
+    if(p.f.includes('월간'))why.push(['월간',`월간의 십성이 둘 다 ${mine.m}일세. 자네는 ${gzk(R.pil[2])}월, 그는 ${gzk(p.r.pil[2])}월에 났네. ${i0===0?'월간은 사회에 나가 맡는 역할을 보는 자리일세. ':''}${M.월간||''}`]);
+    if(p.f.includes('일지'))why.push(['일지',`일지의 십성이 둘 다 ${mine.d}일세. 자네 일지는 ${J[R.pil[1]%12]}, 그의 일지는 ${J[p.r.pil[1]%12]}일세. ${i0===0?'일지는 가까운 사람 곁에서의 나를 보는 자리일세. ':''}${M.일지||''}`]);
     if(p.f.includes('강약'))why.push(['힘',`일간의 힘이 둘 다 ${A.str}일세. ${M.강약||''}`]);
     if(p.f.includes('계절'))why.push(['계절',`둘 다 ${SEA[A.season]}에 났네. ${M.계절||''}`]);
     const tp=Math.max(...p.pa.el),ti=p.pa.el.indexOf(tp),mp=Math.max(...A.el),mi=A.el.indexOf(mp);
@@ -2390,7 +2392,7 @@ function renderHist(A){
     const same=[];if(R.pil[1]%12===p.r.pil[1]%12)same.push('일지 글자('+J[R.pil[1]%12]+')');if(R.pil[2]%12===p.r.pil[2]%12)same.push('월지 글자('+J[R.pil[2]%12]+')');if(R.pil[3]%10===p.r.pil[3]%10)same.push('연간 글자('+G[R.pil[3]%10]+')');
     const head=why[0]?why[0][0]:'';
     const sim=`<div class="sim"><p class="sim1"><b>자네와 겹치는 정도</b><span>${pct}%</span></p><div class="pctB" role="img" aria-label="${pct}퍼센트"><i style="width:${pct}%"></i></div><p class="sim2">${p.f.length?esc('겹치는 곳은 '+p.f.map(x=>({일간:'일간',월간:'월간',일지:'일지',강약:'힘의 세기',계절:'태어난 계절'})[x]).join(' · ')+'일세.'):(p.el?esc('일간은 다르지만 같은 '+ELN[GE[R.ds]]+' 기운일세.'):'')}${same.length?esc(' 같은 글자도 있네: '+same.join(', ')+'.'):''}</p></div>`;
-    return `<div class="hp"><div class="hh"><h3>${p.n}<small>${p.y}</small></h3><p class="cmp"><span><i>자네</i>${[3,2,1].map(i=>pc(R,i)).join(' ')}</span><span><i>${esc(p.n)}</i>${[3,2,1].map(i=>pc(p.r,i)).join(' ')}</span></p><p class="cap2">연·월·일 기둥</p>${FL[p.n]?`<img class="fimg" src="${FL[p.n]}" alt="${esc(p.n)}과 이어진 꽃 그림">`:''}</div><div class="hb">${sim}<ul class="why">${why.map(w=>`<li><b>${w[0]}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>${diff.length?`<p class="diff"><b>다른 점</b> ${esc(diff.join('. '))}. 같은 글자도 어느 때를 만나느냐에 따라 갈리네.</p>`:''}${FUN[p.n]?`<p class="fun"><b>이런 사람이네</b> ${esc(FUN[p.n])}</p>`:''}<p class="fate"><b>그의 삶</b> ${esc(p.fate)}</p><p class="take"><b>가져갈 것</b> ${esc(PL[p.n]||'')}</p></div></div>`;}).join('');
+    return `<div class="hp"><div class="hh"><h3>${p.n}<small>${p.y}</small></h3><p class="cmp"><span><i>자네</i>${[3,2,1].map(i=>pc(R,i)).join(' ')}</span><span><i>${esc(p.n)}</i>${[3,2,1].map(i=>pc(p.r,i)).join(' ')}</span></p><p class="cap2">연·월·일 기둥</p>${FL[p.n]?`<img class="fimg" src="${FL[p.n]}" alt="${esc(p.n)}과 이어진 꽃 그림">`:''}</div><div class="hb">${sim}<ul class="why">${why.map(w=>`<li><b>${w[0]}</b><span>${esc(w[1])}</span></li>`).join('')}</ul>${diff.length?`<p class="diff"><b>다른 점</b> ${esc(diff.join('. '))}.${i0===0?' 같은 글자도 어느 때를 만나느냐에 따라 갈리네.':''}</p>`:''}${FUN[p.n]?`<p class="fun"><b>이런 사람이네</b> ${esc(FUN[p.n])}</p>`:''}<p class="fate"><b>그의 삶</b> ${esc(p.fate)}</p><p class="take"><b>가져갈 것</b> ${esc(PL[p.n]||'')}</p></div></div>`;}).join('');
 }
 
 const SWD={강:'센 편',중:'알맞은 편',약:'약한 편'};
