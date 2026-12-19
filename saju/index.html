@@ -769,6 +769,7 @@ footer strong{color:var(--ink)}
 </style>
 <style>.gp{margin:10px 0;border-top:1px solid var(--rule)}.gp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 2px;font:700 19px/1.4 "Noto Serif KR",serif}.gp>summary::-webkit-details-marker{display:none}.gp>summary::after{content:"+";font:400 24px "Noto Sans KR",sans-serif;color:var(--red);flex:none}.gp[open]>summary::after{content:"\2212"}.gp>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}.gpb{padding:4px 0 16px}.gth{margin:26px 0 0}.th{font:700 14px "Noto Sans KR",sans-serif!important;letter-spacing:.12em;color:var(--red);margin:0 0 2px!important;padding-bottom:6px;border-bottom:2px solid var(--ink)}.gpWrap{max-width:980px}</style>
 <style>.stampBox{display:flex;gap:18px;align-items:center;margin:6px 0 22px;padding:16px;border:1px solid var(--rule);border-radius:10px}.stI{flex:none;line-height:0}.stI svg{display:block}.stT h3{font:700 19px "Noto Serif KR",serif;margin:0 0 6px}.stT p{margin:3px 0;font-size:15px;line-height:1.7}.stT small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.6}@media(max-width:560px){.stampBox{flex-direction:column;text-align:left;align-items:flex-start}.stI svg{width:120px;height:120px}}.eband{max-width:420px;margin:30px auto 6px;opacity:.9}.eband svg{display:block}@media(prefers-reduced-motion:no-preference){.eband{animation:none}}</style>
+<style>.plBox{max-width:760px}.plBox small{font-weight:400;color:#6b6258;font-size:.8em;margin-left:6px}.plHd{display:flex;gap:12px;align-items:center;margin:4px 0 10px}.plHd p{margin:0}.plCmp{width:46px;height:46px;flex:none}.plSvg{display:block;width:100%;max-width:640px;height:auto;margin:6px auto;font-family:inherit}.plLg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:6px 0 10px;color:#3d372f}.plLg span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}.lg1::before{border:1.5px dashed #b5402c}.lg2::before{background:#fbefc2;border:1px solid #3d372f}.lg3::before{height:3px!important;background:#7fa7c0;vertical-align:3px!important}.pl3{margin:8px 0;padding-left:1.1em}.pl3 li{margin:6px 0;line-height:1.7}</style>
 <script>
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
@@ -2931,6 +2932,96 @@ function bcxCard(A){
   return `<div class="rk"><h4>지금 방송하는 사람 1~5위</h4>${pick.map((x,r)=>{const p=BCX[x.i],e=x.e,k=e===d?0:e===A.good?1:A.el[e]>=mx*.7?2:3,t=BCX_R[0][k][(h+x.i+r)%3].replace(/\{n:은\}/g,jo2(p[0])).replace(/\{n:을\}/g,bxUl(p[0])).replace(/\{n\}/g,p[0]).replace(/\{e\}/g,ELN[e])+' '+BCX_B[p[2]][(h+x.i*3+r)%3]+' '+BCX_C[tt];
     return `<div class="rr"><i>${r+1}위</i><span><b>${esc(p[0])}</b><small>${esc(BCX_G[p[2]])} · ${esc(p[3])}</small><p>${esc(t)}</p></span></div>`}).join('')}<p class="exp" style="margin-top:8px">요즘 활동 중인 것으로 알려진 100명 가운데 골랐고, 기운은 대중 앞의 이미지에 빗댄 놀이풀이이네. 그 사람의 실제 성격을 말하는 것이 아니네.</p></div>`;}
 
+/* 사는 곳 평면도: 사주마다 다른 도면, 내 방, 가장 오래 머물 곳 (놀이풀이) */
+const PLN_T={
+ A:{n:'판상형 3룸 아파트',c:'apt',H:56,r:[['bed',0,0,30,26],['rm',30,0,22,26],['bath',52,0,12,14],['ent',52,14,12,12],['rm',64,0,36,26],['kit',0,26,28,20],['liv',28,26,72,20],['ver',0,46,100,10]]},
+ D:{n:'넓은 4룸 아파트',c:'apt',H:62,r:[['bed',0,0,32,28],['dr',32,0,14,14],['bath',32,14,14,14],['rm',46,0,26,28],['rm',72,0,28,28],['liv',0,28,56,24],['kit',56,28,30,24],['ent',86,28,14,24],['ver',0,52,100,10]]},
+ E:{n:'복도형 2룸 아파트',c:'apt',H:58,r:[['rm',0,0,34,26],['bath',34,0,14,14],['ent',34,14,14,12],['bed',48,0,52,26],['kit',0,26,34,22],['liv',34,26,66,22],['ut',0,48,34,10],['ver',34,48,66,10]]},
+ B:{n:'서재가 있는 재택 겸용 집',c:'wfh',H:56,r:[['stu',0,0,28,24],['bed',28,0,32,24],['bath',60,0,14,12],['ent',60,12,14,12],['rm',74,0,26,24],['liv',0,24,60,22],['kit',60,24,40,22],['ver',0,46,60,10],['ut',60,46,40,10]]},
+ G:{n:'작업실이 큰 재택 집',c:'wfh',H:48,r:[['stu',0,0,34,28],['bed',34,0,30,28],['bath',64,0,14,14],['ent',64,14,14,14],['kit',78,0,22,28],['liv',0,28,64,20],['ver',64,28,36,20]]},
+ F:{n:'마당이 있는 단독주택',c:'vil',H:54,r:[['liv',0,0,38,40],['kit',38,0,24,18],['bath',38,18,24,12],['ent',38,30,24,10],['bed',62,0,38,20],['rm',62,20,38,20],['yd',0,40,100,14]]},
+ H:{n:'ㄱ자 베란다 빌라',c:'vil',H:48,r:[['liv',0,0,50,30],['bed',50,0,30,30],['bath',80,0,20,14],['ent',80,14,20,16],['kit',0,30,40,18],['ver',40,30,60,18]]},
+ C:{n:'원룸 오피스텔',c:'one',H:50,r:[['one',0,0,60,40],['kit',60,0,40,20],['bath',60,20,20,20],['ent',80,20,20,20],['ver',0,40,60,10]]}
+};
+const PLN_NM={bed:'안방',rm:'작은방',bath:'욕실',ent:'현관',liv:'거실',kit:'부엌',ver:'베란다',dr:'옷방',ut:'다용도',yd:'마당',stu:'서재',one:'원룸'};
+const PLN_FILL={ver:'#e3ecdf',yd:'#d9e5cb',bath:'#e4ebee',ent:'#efe7d8',ut:'#ece4d4',kit:'#f6ecd9'};
+const PLN_POOL=['서재','취미방','옷방','손님방','작업실','침실','운동방','음악방'];
+const PLN_STAY={
+ my:['침대에 걸터앉아 하루를 곱씹고, 영상 하나만 보려다 한 시간이 가는 곳이네.','책상과 침대 사이를 오가며 이것저것 벌여 놓고 치우지 않는 곳이라, 어질러져도 편하네.','문을 닫으면 비로소 숨이 쉬어지는 곳이라, 쉬는 날엔 하루 종일 이 방에 있네.','좋아하는 물건을 쌓아 두고 혼자 정리하고 구경하느라 시간이 훌쩍 가네.'],
+ ver:['창가에 서서 바깥을 보며 차를 마시느라 오래 머무네. 바람이 닿는 곳이 마음을 풀어 주네.','화분에 물을 주고 잎을 닦고, 빨래가 마르는 걸 보느라 서 있는 시간이 길어지네.','전화가 오면 슬그머니 베란다로 나가 한참 통화를 하는 편이네.','해가 드는 자리에 의자를 놓고 책을 읽거나 졸며 하루의 절반을 보내네.'],
+ kit:['무얼 만들지 고민하며 냉장고를 열었다 닫았다 하느라 부엌에 오래 서 있네.','국을 끓이고 반찬을 만들며 음악을 틀어 두는 곳이라, 손이 바쁠수록 마음이 가라앉네.','차를 우리고 간식을 챙기다 식탁에 앉아 폰을 보느라 발이 묶이네.','설거지와 정리를 하다 보면 머릿속이 정리되어, 일부러 부엌에서 시간을 보내기도 하네.'],
+ liv:['소파에 몸을 묻고 드라마와 웹툰을 번갈아 보느라 하루가 가네.','오가는 사람 소리가 들리는 곳이라, 거실에 자리를 잡아야 마음이 놓이네.','바닥에 앉아 노트북을 펴 놓고 일도 하고 영상도 보며 한 곳에서 다 해결하네.','불을 켜 둔 채 이 일 저 일 하다 그대로 거실에서 잠드는 날이 많네.'],
+ stu:['책상에 앉아 공부와 정리를 하다 보면 해가 지는 줄 모르네.','모니터와 메모지 사이에서 일을 벌이고 끝내느라 가장 오래 머무는 곳이네.','필요한 물건이 손 닿는 곳에 모여 있어, 한번 앉으면 일어나기 싫은 자리이네.','밤에 스탠드만 켜고 조용히 파고드는 시간이 길어, 이 방의 불이 가장 늦게 꺼지네.'],
+ bath:['따뜻한 물에 오래 몸을 담그고 생각을 정리하느라 욕실에 오래 머무네.','세안과 팩, 향초까지 챙기며 나를 돌보는 시간이 길어 욕실에서 시간이 가네.','조용히 혼자 있을 수 있는 곳이라, 문을 잠그고 한참 있다 나오네.','노래를 흥얼거리며 씻다 보면 한 시간이 훌쩍 가네.'],
+ yd:['마당에 나가 흙을 만지고 화분을 돌보느라 하루의 반이 가네.','의자를 내놓고 햇볕과 바람을 쬐며 멍하니 있는 시간이 길어지네.','고양이나 새가 오가는 걸 구경하다 시간이 가는 곳이네.','바깥일을 하듯 이것저것 손보느라 마당에서 지내는 날이 많네.']
+};
+const PLN_TAIL=[
+ ['남의 눈치 없이 내 속도를 지킬 수 있는 곳이라 더 그렇네.','내 뜻대로 할 수 있는 자리를 먼저 찾는 성미 때문이네.'],
+ ['입이든 손이든 무언가 만들어 내야 마음이 풀리는 성미 때문이네.','하고 싶은 말과 재주를 풀어 놓는 곳이어야 편한 성미 때문이네.'],
+ ['손에 잡히는 실속 있는 일을 해야 마음이 놓이는 성미 때문이네.','쓸모 있는 일로 하루를 채워야 안심이 되는 성미 때문이네.'],
+ ['해야 할 일을 정리해 두어야 쉬어지는 성미 때문이네.','흐트러짐 없이 질서가 잡힌 곳이어야 마음이 놓이는 성미 때문이네.'],
+ ['조용히 읽고 생각하는 시간이 있어야 기운이 차는 성미 때문이네.','홀로 곱씹을 틈이 있어야 마음이 정리되는 성미 때문이네.']];
+function planHTML(A){
+  const rn=(k,m)=>((Math.imul(hH()^(k*40503+7),2654435761)>>>0)>>>5)%m;
+  const g=A.good,tg=A.tg,T=tg.indexOf(Math.max(...tg));
+  const apt=Math.max(20,Math.min(90,50+5*(tg[3]+tg[4]+tg[2])-5*(tg[1]+tg[0]))),wfh=Math.max(15,Math.min(90,40+6*(tg[4]+tg[1])-4*(tg[3]+tg[0]))),vil=Math.max(20,Math.min(90,50+5*(tg[1]+tg[0])-4*(tg[3]+tg[2])));
+  const cat=[['apt',apt],['wfh',wfh],['vil',vil],['one',30+rn(1,16)]].map((x,i)=>[x[0],x[1]+rn(2+i,26)]).sort((a,b)=>b[1]-a[1])[0][0];
+  const ks=Object.keys(PLN_T).filter(k=>PLN_T[k].c===cat),tk=ks[rn(6,ks.length)],tp=PLN_T[tk];
+  const W=100,H=tp.H,mir=rn(7,2)===1;
+  /* 방 이름 */
+  const pool=PLN_POOL.slice();for(let i=pool.length-1;i>0;i--){const j=rn(20+i,i+1);[pool[i],pool[j]]=[pool[j],pool[i]];}
+  let rmN=0,forced=(cat==='apt'&&T>=2&&rn(8,2)===1);
+  const rooms=tp.r.map(q=>{let [k,x,y,w,h]=q;if(mir)x=W-x-w;let nm=PLN_NM[k];
+    if(k==='stu')nm=rn(9,2)?'서재':'작업실';
+    if(k==='rm'){nm=(forced&&rmN===0)?'서재':pool[rmN%pool.length];rmN++;}
+    const kind=(nm==='서재'||nm==='작업실')?'stu':k;
+    return {k:kind,b:k,x,y,w,h,nm,cx:x+w/2,cy:y+h/2};});
+  /* 북쪽 방향: 베란다가 남쪽을 보게 하는 쪽이 많음 */
+  const NV=[[0,-1],[1,0],[0,1],[-1,0]],EV=NV.map(v=>[-v[1],v[0]]);
+  const dv=(q,r)=>{const dx=(q.cx-W/2)/(W/2),dy=(q.cy-H/2)/(H/2);return {n:dx*NV[r][0]+dy*NV[r][1],e:dx*EV[r][0]+dy*EV[r][1]};};
+  let rot=rn(10,4);const vr=rooms.find(q=>q.k==='ver'||q.k==='yd');
+  if(vr&&rn(11,10)<7){for(let r=0;r<4;r++){const d=dv(vr,r);if(d.n<-0.2&&Math.abs(d.n)>=Math.abs(d.e)*.8){rot=r;break;}}}
+  const dirR=(q,r)=>{const d=dv(q,r);if(Math.hypot(d.e,d.n)<.28)return '가운데';return Math.abs(d.e)>Math.abs(d.n)?(d.e>0?'동쪽':'서쪽'):(d.n>0?'북쪽':'남쪽');};
+  const sc=(q,r)=>{const d=dv(q,r);return g===0?d.e:g===1?-d.n:g===3?-d.e:g===4?d.n:-Math.hypot(d.e,d.n);};
+  const cand=rooms.filter(q=>['bed','rm','stu','one'].includes(q.k)||q.b==='rm');
+  const DN=['동쪽','남쪽','가운데','서쪽','북쪽'];
+  if(g!==2){const ord=[rot,0,1,2,3].filter((r,i,a)=>a.indexOf(r)===i);for(const r of ord){if(cand.some(q=>dirR(q,r)===DN[g])){rot=r;break;}}}
+  const ok=cand.filter(q=>dirR(q,rot)===DN[g]);
+  const mine=(ok.length?ok:cand).map(q=>[q,sc(q,rot)+rn(30+Math.round(q.cx),10)/100]).sort((a,b)=>b[1]-a[1])[0][0];
+  /* 가장 오래 머물 곳 */
+  const PF=[['my','ver','liv'],['kit','liv','ver','my'],['kit','stu','liv','my'],['stu','my','bath','liv'],['stu','ver','my','bath']][T];
+  const has=k=>k==='my'?mine:rooms.find(q=>q.k===k||(k==='ver'&&q.k==='yd'));
+  const av=PF.filter(k=>has(k));const first=av[rn(12,Math.min(2,av.length))]||'my';
+  const second=(av.filter(k=>k!==first)[rn(13,2)%Math.max(1,av.length-1)])||(first==='my'?'liv':'my');
+  const kindOf=k=>k==='ver'&&has('ver').k==='yd'?'yd':k;
+  const why=(k,i)=>{const kk=kindOf(k);return PLN_STAY[kk][(rn(14+i,4))]+(i?'':' '+PLN_TAIL[T][rn(16,2)]);};
+  const r1=has(first),r2=has(second);
+  const dn=['동쪽','남쪽','중앙','서쪽','북쪽'];
+  const dirOf=q=>dirR(q,rot);
+  /* 그리기 */
+  let s=`<svg class="plSvg" viewBox="-2 -2 ${W+4} ${H+4}" role="img" aria-label="${esc(tp.n)} 평면도. 내 방은 ${esc(mine.nm)}, 가장 오래 머물 곳은 ${esc(r1.nm)}">`;
+  rooms.forEach(q=>{const my=q===mine,st1=q===r1,st2=q===r2&&q!==r1;let f=PLN_FILL[q.b]||PLN_FILL[q.k]||'#f7efe1';if(st1)f='#fbefc2';
+    s+=`<rect x="${q.x}" y="${q.y}" width="${q.w}" height="${q.h}" fill="${f}" stroke="#3d372f" stroke-width=".7"/>`;
+    if(my)s+=`<rect x="${q.x+1}" y="${q.y+1}" width="${q.w-2}" height="${q.h-2}" fill="none" stroke="#b5402c" stroke-width="1" stroke-dasharray="2.4 1.6"/>`;
+    [[q.x<=0,q.x,q.y+q.h/2,0,1],[q.x+q.w>=W,q.x+q.w,q.y+q.h/2,0,1],[q.y<=0,q.x+q.w/2,q.y,1,0],[q.y+q.h>=H,q.x+q.w/2,q.y+q.h,1,0]].forEach(e=>{if(e[0]&&!['ent','bath'].includes(q.b)){const L=Math.min(9,(e[3]?q.w:q.h)*.45);s+=`<line x1="${e[1]-(e[3]?L/2:0)}" y1="${e[2]-(e[4]?L/2:0)}" x2="${e[1]+(e[3]?L/2:0)}" y2="${e[2]+(e[4]?L/2:0)}" stroke="#7fa7c0" stroke-width="1.6"/>`;}});
+    const small=q.w<16||q.h<13,fs=small?3:3.5;
+    const lines=[q.nm];if(my)lines.push('내 방');if(st1)lines.push('★ 1위');else if(st2)lines.push('☆ 2위');
+    const y0=q.cy-(lines.length-1)*2.1+1.2;
+    lines.forEach((t,i)=>{const c=t==='내 방'?'#b5402c':t[0]==='★'||t[0]==='☆'?'#8a5a00':'#3d372f';s+=`<text x="${q.cx}" y="${y0+i*4.2}" text-anchor="middle" font-size="${i?fs-.4:fs}" font-weight="${i?700:500}" fill="${c}">${t}</text>`;});
+  });
+  s+='</svg>';
+  const ira=w=>{const c=w.charCodeAt(w.length-1);return (c-0xAC00)%28?w+'이라':w+'라';};
+  const mineWhy=g===2?`도움 기운이 흙이라 집의 가운데에 가까운 방을 내 방으로 잡았네.`:`도움 기운이 ${ira(ELN[g])} ${dn[g]}에 놓인 방을 내 방으로 잡았네.`;
+  const compass=`<svg class="plCmp" viewBox="-12 -12 24 24" aria-label="북쪽 표시"><circle r="10.5" fill="none" stroke="#3d372f" stroke-width=".7"/><g transform="rotate(${rot*90})"><path d="M0-9 L3 1 L0-1.5 L-3 1Z" fill="#b5402c"/></g><text x="${NV[rot][0]*6.6}" y="${NV[rot][1]*6.6+1.4}" text-anchor="middle" font-size="4.2" font-weight="700" fill="#fff">북</text></svg>`;
+  const cl={apt:'아파트',wfh:'재택에 맞는 집',vil:'내 공간이 분명한 집',one:'작은 원룸'}[cat];
+  return `<div class="bx plBox"><h4>자네의 집 도면 <small>${esc(tp.n)}</small></h4><div class="plHd">${compass}<p class="exp">사주에서 가까운 쪽으로 ${esc(cl)}를 골라 그려 본 도면이네. 위의 화살표가 북쪽일세. 사람마다 다른 도면이 나오네.</p></div>${s}
+<div class="plLg"><span class="lg1">내 방</span><span class="lg2">가장 오래 머물 곳</span><span class="lg3">창</span></div>
+<ul class="pl3"><li><b>내 방은 ${esc(mine.nm)}이네.</b> ${esc(mineWhy)} ${g===2?'이 집에서는 '+esc(dirOf(mine))+(dirOf(mine)==='가운데'?'에':' 쪽에')+' 있네.':''}</li>
+<li><b>가장 오래 머물 곳은 ${esc(r1===mine?'내 방':r1.nm)}${(r1===mine?'':'')}이네.</b> ${esc(why(first,0))}</li>
+<li><b>그다음은 ${esc(r2===mine?'내 방':r2.nm)}이네.</b> ${esc(why(second,1))}</li></ul>
+<p class="exp">놀이풀이일세. 실제 집 구조가 아니라 사주의 흐름을 방에 빗댄 것이네.</p></div>`;
+}
+
 
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
@@ -4164,7 +4255,7 @@ function renderHome(A){
   const apt=Math.max(20,Math.min(90,50+5*(tg[3]+tg[4]+tg[2])-5*(tg[1]+tg[0]))),wfh=Math.max(15,Math.min(90,40+6*(tg[4]+tg[1])-4*(tg[3]+tg[0]))),vil=Math.max(20,Math.min(90,50+5*(tg[1]+tg[0])-4*(tg[3]+tg[2])));
   const bar=(n,p)=>`<div style="margin:8px 0"><div class="sgL"><span>${n}</span><span>${p}%</span></div><div class="vb" style="height:8px;border-radius:4px;background:#eee4d6;overflow:hidden"><i style="display:block;height:100%;width:${p}%;background:var(--red)"></i></div></div>`;
   const avoid=HM_DIR[(g+3)%5];
-  $('home').innerHTML=`<div class="bxg"><div class="bx"><h4>지역과 방향</h4><p>자네를 돕는 기운은 <b>${ELN[g]}</b>이니 집에서 보아 <b>${dn(g)}</b>이 좋은 방향이네. ${dn((g+3)%5)}만 열린 집은 기운이 눌릴 수 있으니 창과 소품으로 달래게.</p>${ulL(pkN(HM_REGION[g],3,11))}</div><div class="bx"><h4>층수</h4>${ulL(pkN(HM_FLOOR[g],3,12))}</div></div><div class="bx" style="max-width:760px"><h4>아파트, 주택, 재택 중 무엇이 맞을까</h4>${bar('아파트 단지가 맞는 정도',apt)}${bar('빌라·주택처럼 내 공간이 분명한 집',vil)}${bar('집에서 일하는 재택이 맞는 정도',wfh)}${ulL(pkN(HM_KIND[T],3,13))}</div>`;
+  $('home').innerHTML=planHTML(A)+`<div class="bxg"><div class="bx"><h4>지역과 방향</h4><p>자네를 돕는 기운은 <b>${ELN[g]}</b>이니 집에서 보아 <b>${dn(g)}</b>이 좋은 방향이네. ${dn((g+3)%5)}만 열린 집은 기운이 눌릴 수 있으니 창과 소품으로 달래게.</p>${ulL(pkN(HM_REGION[g],3,11))}</div><div class="bx"><h4>층수</h4>${ulL(pkN(HM_FLOOR[g],3,12))}</div></div><div class="bx" style="max-width:760px"><h4>아파트, 주택, 재택 중 무엇이 맞을까</h4>${bar('아파트 단지가 맞는 정도',apt)}${bar('빌라·주택처럼 내 공간이 분명한 집',vil)}${bar('집에서 일하는 재택이 맞는 정도',wfh)}${ulL(pkN(HM_KIND[T],3,13))}</div>`;
 }
 const JE=[4,2,0,0,2,1,1,2,3,3,2,4];
 function renderLoveX(A){
