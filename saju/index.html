@@ -2526,8 +2526,13 @@ const PINK='sjdj_pin';
 function pinGet(){try{return localStorage.getItem(PINK)||'';}catch(e){return'';}}
 function pinSet(t){try{if(t)localStorage.setItem(PINK,t);else localStorage.removeItem(PINK);}catch(e){}}
 function pinSync(on){document.querySelectorAll('.pinC').forEach(c=>c.checked=on);}
+function pinOK(){try{localStorage.setItem('sjdj_t','1');localStorage.removeItem('sjdj_t');return true;}catch(e){return false;}}
+function pinMsg(t){document.querySelectorAll('.pinL small').forEach(x=>{if(!x.dataset.o)x.dataset.o=x.textContent;x.textContent=t||x.dataset.o;x.style.color=t?'#a3241a':'';});}
 document.addEventListener('change',e=>{const c=e.target.closest&&e.target.closest('.pinC');if(!c)return;pinSync(c.checked);
-  if(c.checked){const r=readForm();if(r.e){pinSync(false);return;}pinSet(LAST||formState());}else pinSet('');});
+  if(!c.checked){pinSet('');pinMsg('');return;}
+  if(!pinOK()){pinMsg('이 화면에서는 브라우저 저장이 막혀 있어 고정이 안 되네. 주소창에 직접 열면 되는 경우가 있네.');return;}
+  const r=readForm();if(r.e){pinMsg('체크해 두었네. 생년월일을 적고 도장을 누르면 그때 고정되네.');return;}
+  pinMsg('');pinSet(LAST||formState());});
 function pinRefresh(){if($('pin0')===null&&document.querySelector('.pinC:checked'))pinSet(LAST||formState());}
 
 async function capturePages(onStep){
