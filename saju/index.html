@@ -330,6 +330,7 @@ button,input,select{font:inherit;color:inherit}
 <p class="lead2">운세와 연애운, 잘 풀리는 해, 곁에 두면 좋은 사람의 결을 모았네.</p>
 <h3 class="sub">올해와 내년 운세</h3><div id="fort"></div>
 <h3 class="sub">연애·배우자운</h3><div class="love" id="lov"></div>
+<h3 class="sub">배우자는 어떤 사람일까</h3><p class="exp" id="mateE"></p><div class="ul" id="mate"></div>
 <h3 class="sub">앞으로 열 해</h3><p class="note2" id="tlN"></p><div class="tl" id="tl"></div>
 <h3 class="sub">이름 풀이와 닮은 꽃</h3><form class="nmF" id="nmF"><input class="nmI" id="nm2" maxlength="6" placeholder="이름을 적어 보게" aria-label="이름"><button class="btn" type="submit">풀어 보기</button></form><div class="love" id="nmR"></div>
 <h3 class="sub">닮은 캐릭터와 동물</h3><div class="ani" id="ani"></div>
@@ -857,6 +858,26 @@ const ANIMAL=[
  ['수달','영리하고 호기심이 많아 어디서든 즐거움을 찾는 기운이네.']
 ];
 
+const MATE10={
+비견:['친구처럼 대등한 사람이네. 말이 잘 통하고, 서로 지지 않으려는 면도 있네.','편한 친구처럼 다정하네','같은 눈높이에서 취미를 함께 할 때 잘 맞네.','비슷한 또래'],
+겁재:['정이 깊고 승부욕이 큰 사람이네. 마음을 주면 아낌없이 쓰고 샘도 낼 줄 아네.','정은 깊지만 표현이 거센 편이네','같은 목표를 향해 달릴 때 잘 맞네.','비슷하거나 가까운 또래'],
+식신:['부드럽고 느긋하며 먹고 웃는 일을 좋아하는 사람이네.','아주 다정하고 온화하네','함께 먹고 이야기하는 시간에 잘 맞네.','조금 어리거나 어려 보이는 사람'],
+상관:['재치 있고 말이 솔직한 사람이네. 마음은 따뜻해도 말이 세게 나올 때가 있네.','다정하지만 말은 직설적이네','자유로운 분위기와 대화가 많을 때 잘 맞네.','연하 쪽'],
+편재:['통이 크고 사교적인 사람이네. 사람을 넓게 사귀고 베풀기를 좋아하네.','호탕하고 후하게 챙기네','같이 움직이고 새로운 것을 해 볼 때 잘 맞네.','나이 차이가 조금 나는 사람'],
+정재:['성실하고 알뜰하며 약속을 지키는 사람이네.','꾸준하고 믿음직하게 다정하네','생활을 함께 꾸려 가는 일에서 잘 맞네.','비슷한 또래의 안정형'],
+편관:['카리스마 있고 책임감이 강한 사람이네. 겉은 세 보여도 속은 의리가 깊네.','츤데레 같지만 믿으면 깊이 챙기네','서로의 선을 존중할 때 잘 맞네.','연상 쪽'],
+정관:['단정하고 예의 바른 사람이네. 믿음을 주고 맺고 끊음이 분명하네.','점잖고 배려가 깊네','계획을 세워 함께 걸어갈 때 잘 맞네.','연상이거나 어른스러운 사람'],
+편인:['개성이 강하고 생각이 깊은 사람이네. 혼자만의 시간이 꼭 필요하네.','거리를 두는 듯해도 속으로는 깊이 챙기네','서로의 시간을 존중할 때 잘 맞네.','연상 쪽'],
+정인:['따뜻하게 돌봐 주는 사람이네. 이해심이 깊고 배려가 크네.','아주 다정하고 보살펴 주네','나를 이해해 주고 하는 일을 응원해 줄 때 잘 맞네.','연상 쪽']
+};
+const MATEL=[
+ ['키가 큰 편이고 어깨가 곧으며 선이 길쭉한 인상이네. 이마가 시원하고 눈매가 맑네.','또래 평균보다 큰 편','마른 편이고 팔다리가 긴 체격','차분하고 조곤조곤 바른말을 하는 말투','학교·도서관·서점, 공원 숲길, 배우는 모임','오전 7시~11시'],
+ ['눈이 반짝이고 혈색이 좋고 표정이 풍부한 인상이네. 웃음이 환하네.','평균보다 조금 큰 편','탄탄하고 활동적인 체격','말이 빠르고 표현이 크며 목소리가 밝은 말투','공연장·축제·동호회 모임, 노을이 보이는 카페','오전 11시~오후 3시'],
+ ['얼굴이 둥글고 인상이 푸근하며 믿음직한 눈매네.','평균 정도','듬직하고 골격이 단단한 체격','말이 느리고 신중하며 말수가 적은 말투','동네나 고향, 가족·친구 모임, 시장이나 텃밭','오후 1시~5시'],
+ ['윤곽이 또렷하고 피부가 맑으며 단정한 인상이네. 눈매가 깔끔하네.','평균 정도','균형 잡히고 탄탄한 체격','말이 또렷하고 간결하며 결론부터 말하는 말투','직장·학교·세미나·전시장 같은 정돈된 곳','오후 5시~9시'],
+ ['눈이 깊고 부드러운 인상이네. 이목구비가 둥글고 피부가 촉촉하네.','평균이거나 조금 작은 편','부드럽고 유연한 체격','말이 부드럽고 생각을 돌려 말하며 잘 들어 주는 말투','강·바다·호수 같은 물가, 여행지, 조용한 카페, 온라인 모임','밤 9시~12시']
+];
+
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
 const $=i=>document.getElementById(i);
@@ -977,7 +998,7 @@ function render(o){
   $('tdL').textContent=`오늘은 ${gzk(td)}일, 자네 일간에는 ${tg}의 날이네.`;
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
-  renderHist(A);renderLove(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);
+  renderHist(A);renderLove(A);renderMate(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);
   $('mres').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
@@ -1209,6 +1230,31 @@ function renderDeep(A){
   drawMon(now.getFullYear()+1);
 }
 function uns(ds,b){const s=UNS0[ds];return UNS[ds%2===0?md(b-s,12):md(s-b,12)];}
+
+function renderMate(A){
+  const now=new Date(),male=R.o?R.o.male:$('sexM').checked,y0=now.getFullYear(),by=O.y;
+  if(y0-by<19){$('mateE').textContent='어른이 된 뒤에 풀어 보는 이야기라 지금은 접어 두네.';$('mate').innerHTML='';return;}
+  const dj=R.pil[1]%12,el=GE[JM[dj]],dTG=tenGod(R.ds,JM[dj]),M=MATE10[dTG],L=MATEL[el];
+  $('mateE').textContent='사주로는 키를 센티미터로 맞힐 수 없네. 배우자 자리(일지)의 기운으로 경향만 읽은 것이니, 재미 삼아 참고만 하게.';
+  const T=calc({y:y0,m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
+  const star=male?['정재','편재']:['정관','편관'];const ages=[];
+  for(let k=0;k<15&&ages.length<3;k++){const q=md(T.pil[3]+k,60),g=tenGod(R.ds,q%10),sb=q%12;const hit=star.includes(g),he=(dj+sb)%12===1;
+    const age=y0+k-by+1;if(age<20)continue;if(hit||he)ages.push({age,y:y0+k,both:hit&&he});}
+  ages.sort((a,b)=>(b.both-a.both)||a.y-b.y);
+  const ag=ages.length?ages.sort((a,b)=>a.y-b.y).map(x=>`${x.age}세(${x.y}년${x.both?' · 특히 좋음':''})`).join(', '):'앞으로 15년 안에는 두드러지는 해가 보이지 않네. 천천히 오거나 이미 곁에 있는 사람일 수 있네';
+  const rows=[
+   ['만나기 쉬운 나이',`${ag}. 배우자별이 오거나 배우자 자리와 합하는 해를 꼽았네.`],
+   ['나이 차이',`${M[3]}일 가능성이 높네.`],
+   ['생김새',L[0]],
+   ['키와 체격',`${L[1]}이고, ${L[2]}일세.`],
+   ['말투',L[3]+'일세.'],
+   ['성격과 다정함',`${M[0]} ${M[1]}.`],
+   ['잘 맞는 점',M[2]],
+   ['만나기 쉬운 곳',L[4]+'에서 닿기 쉽네.'],
+   ['만나기 좋은 시간',`${L[5]}에 마음이 편하게 열리네.`]
+  ];
+  $('mate').innerHTML=rows.map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
+}
 function renderLove(A){
   const now=new Date();
   const base=now.getFullYear();
