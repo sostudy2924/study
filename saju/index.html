@@ -535,6 +535,20 @@ footer strong{color:var(--ink)}
 .bleg{display:flex;gap:14px;flex-wrap:wrap;font:400 14px "Noto Sans KR",sans-serif;color:var(--mute);margin:4px 0 8px}
 .bleg b{display:inline-block;width:11px;height:11px;margin-right:5px;vertical-align:-1px}
 </style>
+<style>
+.rk{border-top:1.5px solid var(--ink);padding:10px 0 6px}
+.rk h4{margin:0 0 4px;color:var(--red);font:700 15px "Noto Sans KR",sans-serif;letter-spacing:.06em}
+.rr{display:grid;grid-template-columns:3.2em minmax(0,1fr);gap:0 8px;padding:9px 0;border-top:1px solid var(--rule)}
+.rr:first-of-type{border-top:0}
+.rr i{font:900 17px "Noto Serif KR",serif;font-style:normal;color:var(--ink);padding-top:2px}
+.rr:first-of-type i{color:var(--red)}
+.rr b{font:900 20px "Noto Serif KR",serif;display:block}
+.rr small{display:block;font:13.5px "Noto Sans KR",sans-serif;color:var(--mute);margin:1px 0 3px}
+.rr p{margin:0;font:400 16.5px/1.8 "Noto Sans KR",sans-serif;word-break:keep-all}
+</style>
+<style>
+.ani .rr{border-top:1px solid var(--rule);padding:9px 0}.ani .rr:first-of-type{border-top:0}.ani .rk{padding:10px 0 4px}
+</style>
 <script>
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
@@ -1019,6 +1033,40 @@ const JOBG=[
 {main:'틀이 있는 조직의 길(공무원, 대기업, 법·행정, 군경, 의료 조직)이 맞네.',side:'본업의 자격이나 경력을 살린 강의, 자문, 감수 같은 부업이 맞네.',fame:'직위와 평판으로 이름이 나네. 시험이나 승진 같은 눈에 보이는 길이 잘 열리네.',duty:'책임감이 매우 큰 사주네. 다만 스스로를 몰아붙여 지치기 쉬우니 쉬는 날을 지켜 두게.'},
 {main:'배우고 전문성을 쌓는 길(연구, 교육, 의료·바이오, 자격 전문직, 출판)이 맞네.',side:'내 지식을 글, 강의, 과외, 자료로 파는 부업이 맞네. 자격증이 곧 밑천이 되네.',fame:'학위와 전문성으로 이름이 나네. “그 분야 잘 아는 사람”으로 불리는 길이네.',duty:'맡은 일을 깊이 이해하고 책임지는 편이네. 완벽을 기하다 시작이 늦어지는 것이 흠이네.'}];
 const LOVEX=['친구처럼 시작되는 인연이 많네.','표현이 풍부해 인연이 쉽게 생기네.','이성 인연이 현실적이고 꾸준하네.','한 사람에게 책임을 다하는 인연이네.','연상이거나 보살펴 주는 인연이 많네.'];
+
+const RK_STAR=[
+['유재석','방송인','곧게 서서 사람들을 이끄는 성실한 큰 나무의 이미지네.'],
+['장도연','방송인','유연하게 사람 사이를 잇는 센스가 덩굴 같은 이미지네.'],
+['이효리','가수·방송인','숨김없이 환하게 분위기를 밝히는 해의 이미지네.'],
+['아이유','가수·배우','따뜻하고 섬세하게 가까운 사람을 비추는 촛불의 이미지네.'],
+['김연경','배구 선수','묵직하게 팀을 받치는 큰 산 같은 듬직함의 이미지네.'],
+['김혜자','배우','돌보고 길러 내는 따뜻한 텃밭 같은 이미지네.'],
+['이경규','방송인','한번 정하면 베어 내듯 밀고 가는 결단의 이미지네.'],
+['김연아','피겨 선수','단정하고 섬세하게 날이 선 보석 같은 이미지네.'],
+['신동엽','방송인','넓게 품고 어떤 자리에서도 흔들리지 않는 바다의 이미지네.'],
+['박효신','가수','조용히 스며들어 오래 남는 이슬비 같은 감성의 이미지네.']];
+const RK_ACT=[
+['송강호','한 자리를 묵직하게 지키며 중심을 잡는 연기가 닮았네.'],
+['한지민','부드럽게 사람 사이를 이어 주는 온기가 닮았네.'],
+['박보영','환하게 주변을 밝히는 에너지가 닮았네.'],
+['김고은','섬세한 속마음을 곱게 비추는 결이 닮았네.'],
+['마동석','든든하게 받쳐 주는 믿음직한 존재감이 닮았네.'],
+['라미란','살뜰히 챙기고 키우는 따뜻한 힘이 닮았네.'],
+['이병헌','한 번의 눈빛으로 장면을 베어 내는 힘이 닮았네.'],
+['전지현','단정하고 빛나는 존재감이 닮았네.'],
+['이정재','넓은 그릇으로 큰 무대를 품는 안정감이 닮았네.'],
+['공유','조용히 안으로 깊어지는 분위기가 닮았네.']];
+const RK_SONG=[
+['상록수','양희은','어떤 바람에도 곧게 서는 마음의 노래네.'],
+['봄날','방탄소년단','그리움과 기다림을 부드럽게 이어 주는 노래네.'],
+['Dynamite','방탄소년단','밝게 터져 주변까지 환하게 하는 노래네.'],
+['밤편지','아이유','가까운 사람에게 조용히 마음을 건네는 노래네.'],
+['걱정말아요 그대','전인권','묵직하게 곁을 지켜 주는 노래네.'],
+['엄마가 딸에게','양희은','돌보고 다독이는 마음을 닮은 노래네.'],
+['비상','임재범','한번 마음먹으면 끝까지 솟구치는 노래네.'],
+['벚꽃 엔딩','버스커버스커','단정하고 반짝이는 계절을 닮은 노래네.'],
+['바람이 불어오는 곳','김광석','넓고 깊게 흘러가는 마음을 닮은 노래네.'],
+['눈의 꽃','박효신','조용히 스며들어 오래 남는 노래네.']];
 
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
@@ -1548,8 +1596,17 @@ function renderLove(A){
   $('tl').innerHTML=rows.map(r=>{let c=r.cls,t=r.tag;if(!c&&top.includes(r.y)){c='g';t='잘 풀림';}else if(!c&&low.includes(r.y)){c='c';t='조심';}else if(c==='l'&&top.includes(r.y)){t+=' · 잘 풀림';}
     return `<div class="${c}"><small>${r.y}</small><b>${gzk(r.q)}</b><small>${r.g}</small><em>${t||'평탄'}</em></div>`}).join('');
   $('tlN').textContent=`보탬이 되는 기운(${ELN[A.good]})이 들어오는 해를 잘 풀리는 해로, ${male?'재성':'관성'}이 오거나 배우자 자리와 합하는 해를 인연의 해로, 배우자 자리와 부딪히는 해를 흔들리는 해로 표시했네. 초록은 잘 풀림, 주황은 인연, 붉은색은 조심이네.`;
-  const a=ANI_SELF[R.ds],m=ANI_MATE[A.good],wb=ANI_WEB[R.ds],an=ANIMAL[R.ds];
-  $('ani').innerHTML=`<div><h4>자네와 닮은 캐릭터</h4><b>${esc(a[0])}</b><small>${esc(a[1])}</small><p>${esc(a[2])}</p></div><div><h4>곁에 두면 좋은 캐릭터</h4><b>${esc(m[0])}</b><small>${esc(m[1])}</small><p>${esc(m[2])} 자네에게 모자란 ${ELN[A.good]} 기운을 채워 주네.</p></div><div><h4>닮은 웹툰 캐릭터</h4><b>${esc(wb[0])}</b><small>${esc(wb[1])}</small><p>${esc(wb[2])}</p></div><div><h4>닮은 동물</h4><b>${esc(an[0])}</b><small>일간 ${esc(DM[R.ds].n)}</small><p>${esc(an[1])}</p></div>`;
+  const m=ANI_MATE[A.good],ds=R.ds,par=ds%2,mx=Math.max(...A.el);
+  const topE=A.el.map((v,i)=>v===mx?i:-1).filter(i=>i>=0)[0];
+  const cand=[ds,ds^1,topE*2+par,A.good*2+par,topE*2+(1-par),A.good*2+(1-par)];
+  const pick=[...new Set(cand)].slice(0,3);
+  const why=['타고난 나(일간)와 가장 가깝네','같은 기운에서 결이 다른 쪽이네','내 사주에 가장 많은 기운 쪽이네'];
+  const card=(t,f)=>`<div class="rk"><h4>${t}</h4>${pick.map((k,i)=>{const r=f(k);return `<div class="rr"><i>${i+1}위</i><span><b>${esc(r[0])}</b><small>${esc(r[1])}</small><p>${esc(r[2])}</p></span></div>`}).join('')}</div>`;
+  $('ani').innerHTML=
+   card('닮은 애니 캐릭터',k=>ANI_SELF[k])+card('닮은 웹툰·드라마 캐릭터',k=>ANI_WEB[k])+card('닮은 동물',k=>[ANIMAL[k][0],'기운이 닮은 동물',ANIMAL[k][1]])+
+   card('분위기가 닮은 연예인',k=>[RK_STAR[k][0],RK_STAR[k][1],RK_STAR[k][2]])+card('어울리는 배우',k=>[RK_ACT[k][0],'배우',RK_ACT[k][1]])+card('어울리는 노래',k=>[RK_SONG[k][0],RK_SONG[k][1],RK_SONG[k][2]])+
+   `<div class="rk"><h4>곁에 두면 좋은 캐릭터</h4><div class="rr"><i>추천</i><span><b>${esc(m[0])}</b><small>${esc(m[1])}</small><p>${esc(m[2])} 자네에게 모자란 ${ELN[A.good]} 기운을 채워 주네.</p></span></div></div>`+
+   `<p class="exp rkN" style="grid-column:1/-1">순위는 ① 타고난 나 ② 같은 기운의 다른 결 ③ 내 사주에 많은 기운 순으로 골랐네. 연예인·배우·노래는 생년월일을 비교한 것이 아니라 널리 알려진 이미지와 분위기에 빗댄 놀이풀이이니 가볍게 보게.</p>`;
 }
 function renderHist(A){
   const SEA=['봄','여름','가을','겨울'];
