@@ -356,7 +356,7 @@ button,input,select{font:inherit;color:inherit}
 </section>
 <section class="sec" id="s-love"><h2>인연과 때</h2>
 <p class="lead2">운세와 연애운, 잘 풀리는 해, 곁에 두면 좋은 사람의 결을 모았네.</p>
-<h3 class="sub">올해와 내년 운세</h3><div id="fort"></div>
+<h3 class="sub">올해·내년·2028년 운세</h3><div id="fort"></div>
 <h3 class="sub">연애·배우자운</h3><div class="love" id="lov"></div>
 <h3 class="sub">배우자는 어떤 사람일까</h3><p class="exp" id="mateE"></p><div class="ul" id="mate"></div>
 <h3 class="sub">전생에는 누구였을까</h3><p class="exp" id="pastE"></p><div class="ul" id="past"></div>
@@ -609,6 +609,28 @@ footer strong{color:var(--ink)}
 .rr b{font:900 20px "Noto Serif KR",serif}
 .rr small,.ani small{font:400 13.5px "Noto Sans KR",sans-serif;color:var(--mute)}
 @media(max-width:640px){.ul div{grid-template-columns:minmax(0,1fr);gap:2px}.ul b{margin-bottom:1px}}
+</style>
+<style>
+/* 차트: 일반 막대는 연한 모래색, 핵심 세 가지만 색·글자·모양으로 구분 */
+.bch{height:200px;padding:30px 0 0;border-bottom:1px solid rgba(27,26,24,.28)}
+.bch .bc i{background:#d9cdb4!important;border-radius:4px 4px 0 0}
+.bch .bc em{font:500 13px "Noto Sans KR",sans-serif;color:#7a7366;margin-bottom:3px}
+.bch .bc u{text-decoration:none;font:700 11.5px "Noto Sans KR",sans-serif;color:transparent;margin-bottom:1px;white-space:nowrap}
+.bch .bc.now i{background:#3d3a35!important}
+.bch .bc.top i{background:#2b6f77!important}
+.bch .bc.low i{background:#f1ebdc!important;box-shadow:inset 0 0 0 1.5px #a89f8c;border:0}
+.bch .bc.now em,.bch .bc.top em{font-weight:800;color:var(--ink)}
+.bch .bc.now u{color:#3d3a35}.bch .bc.top u{color:#2b6f77}.bch .bc.low u{color:#8a8171}
+.bchl span.now{color:#3d3a35}
+.bleg b{width:14px;height:14px;border-radius:3px;margin-right:6px;vertical-align:-2px}
+.bleg .k-now{background:#3d3a35}.bleg .k-top{background:#2b6f77}.bleg .k-low{background:#f1ebdc;box-shadow:inset 0 0 0 1.5px #a89f8c}
+#chY,#chD{margin-bottom:6px}
+#s-money .sub{margin-top:26px!important}
+</style>
+<style>
+#fort .rw{grid-template-columns:5.6em minmax(0,1fr)!important;gap:0 10px}
+#fort .rw .k{font-size:20px!important;white-space:nowrap;line-height:1.3}
+@media(max-width:520px){#fort .rw{grid-template-columns:4.9em minmax(0,1fr)!important}#fort .rw .k{font-size:17.5px!important}}
 </style>
 <script>
 /*!
@@ -1627,8 +1649,8 @@ function wealthOf(A,stem,br){
   return Math.max(8,Math.min(95,Math.round(v)));
 }
 function bchart(vals,labs,curI){
-  const mx=Math.max(...vals),mn=Math.min(...vals);
-  return `<div class="bch" role="img" aria-label="재물 흐름 막대그래프">${vals.map((v,i)=>`<div class="bc ${i===curI?'now':v===mx?'top':v===mn?'low':''}"><em>${v}</em><i style="height:${v*0.78}%"></i></div>`).join('')}</div><div class="bchl">${labs.map((l,i)=>`<span class="${i===curI?'now':''}">${l}</span>`).join('')}</div><div class="bleg"><span><b style="background:#c0392b"></b>지금</span><span><b style="background:#2f6f4f"></b>가장 좋은 때</span><span><b style="background:#9a9186"></b>쉬어 갈 때</span></div>`;
+  const mx=Math.max(...vals),mn=Math.min(...vals),tagOf=(i,v)=>i===curI?['now','지금']:v===mx?['top','최고']:v===mn?['low','쉼']:['',''];
+  return `<div class="bch" role="img" aria-label="재물 흐름 막대그래프">${vals.map((v,i)=>{const t=tagOf(i,v);return `<div class="bc ${t[0]}"><u>${t[1]}</u><em>${v}</em><i style="height:${(v/mx*86).toFixed(1)}%"></i></div>`}).join('')}</div><div class="bchl">${labs.map((l,i)=>`<span class="${i===curI?'now':''}">${l}</span>`).join('')}</div><div class="bleg"><span><b class="k-now"></b>지금</span><span><b class="k-top"></b>가장 좋은 때</span><span><b class="k-low"></b>쉬어 갈 때</span></div>`;
 }
 function renderMoney(A){
   const now=new Date(),y0=now.getFullYear(),by=O.y,age0=y0-by+1,male=R.o?R.o.male:$('sexM').checked;
@@ -1723,9 +1745,9 @@ function renderLove(A){
   const male=R.o?R.o.male:$('sexM').checked;
   const star=male?2:3, starN=male?'아내별(재성)':'남편별(관성)';
   const dTG=tenGod(R.ds,JM[R.pil[1]%12]);
-  const f4=(q)=>{const g=tenGod(R.ds,q%10);const t=YR4[g];return `<div class="rw"><div class="k" style="font-size:22px">${q===T.pil[3]?'올해':'내년'}</div><div><p style="margin:0 0 4px"><b>${gzk(q)}년 · ${g}</b></p><p>일 — ${esc(t[0])}</p><p>돈 — ${esc(t[1])}</p><p>사랑 — ${esc(t[2])}</p><p>몸 — ${esc(t[3])}</p></div></div>`};
+  const f4=(q,lb)=>{const g=tenGod(R.ds,q%10);const t=YR4[g];return `<div class="rw"><div class="k" style="font-size:22px">${lb}</div><div><p style="margin:0 0 4px"><b>${gzk(q)}년 · ${g}</b></p><p>일 — ${esc(t[0])}</p><p>돈 — ${esc(t[1])}</p><p>사랑 — ${esc(t[2])}</p><p>몸 — ${esc(t[3])}</p></div></div>`};
   const y0=T.pil[3],y1=md(y0+1,60);
-  $('fort').className='fort';$('fort').innerHTML=f4(y0)+f4(y1);
+  $('fort').className='fort';$('fort').innerHTML=f4(y0,'올해')+f4(y1,'내년')+f4(md(y0+2,60),(now.getFullYear()+2)+'년');
   const n=Math.min(3,A.tg[star]);
   const rel=REL[dTG]||['','',''];
   $('lov').innerHTML=`<p><b>${starN}</b> ${esc(SPOUSE[n])}</p><p><b>배우자 자리(일지 ${J[R.pil[1]%12]})</b> ${esc(rel[0])}. ${esc(rel[1])}</p><p><b>연애에서 챙길 것</b> ${esc(rel[2])}</p><p><b>곁에 두면 좋은 사람</b> ${esc(MATE[A.good])}</p>`;
