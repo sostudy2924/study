@@ -386,6 +386,7 @@ button,input,select{font:inherit;color:inherit}
 </form>
 <p class="warn" id="merr" hidden></p>
 <div class="mres" id="mres"></div>
+<div class="frk" id="frk"><h3 class="sub">친구 다섯 명과 한꺼번에 견주기</h3><p class="exp">친구들의 생일을 적으면 누가 나와 가장 잘 맞는지 순위를 매겨 주네. 두 명만 적어도 되네. 태어난 시는 몰라도 되는 간단한 풀이이고, 재미로 보는 점수일세.</p><form id="frF" class="frF"><div class="frr"><b>1</b><input class="nmI fn" maxlength="6" placeholder="이름" aria-label="친구 1 이름" autocomplete="off"><span class="date"><input class="fy" inputmode="numeric" maxlength="4" placeholder="2000" aria-label="친구 1 태어난 해">년<input class="fm" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 1 태어난 달">월<input class="fd" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 1 태어난 날">일</span><select class="fs" aria-label="친구 1 성별"><option value="m">남</option><option value="f">여</option></select></div><div class="frr"><b>2</b><input class="nmI fn" maxlength="6" placeholder="이름" aria-label="친구 2 이름" autocomplete="off"><span class="date"><input class="fy" inputmode="numeric" maxlength="4" placeholder="2000" aria-label="친구 2 태어난 해">년<input class="fm" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 2 태어난 달">월<input class="fd" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 2 태어난 날">일</span><select class="fs" aria-label="친구 2 성별"><option value="m">남</option><option value="f">여</option></select></div><div class="frr"><b>3</b><input class="nmI fn" maxlength="6" placeholder="이름" aria-label="친구 3 이름" autocomplete="off"><span class="date"><input class="fy" inputmode="numeric" maxlength="4" placeholder="2000" aria-label="친구 3 태어난 해">년<input class="fm" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 3 태어난 달">월<input class="fd" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 3 태어난 날">일</span><select class="fs" aria-label="친구 3 성별"><option value="m">남</option><option value="f">여</option></select></div><div class="frr"><b>4</b><input class="nmI fn" maxlength="6" placeholder="이름" aria-label="친구 4 이름" autocomplete="off"><span class="date"><input class="fy" inputmode="numeric" maxlength="4" placeholder="2000" aria-label="친구 4 태어난 해">년<input class="fm" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 4 태어난 달">월<input class="fd" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 4 태어난 날">일</span><select class="fs" aria-label="친구 4 성별"><option value="m">남</option><option value="f">여</option></select></div><div class="frr"><b>5</b><input class="nmI fn" maxlength="6" placeholder="이름" aria-label="친구 5 이름" autocomplete="off"><span class="date"><input class="fy" inputmode="numeric" maxlength="4" placeholder="2000" aria-label="친구 5 태어난 해">년<input class="fm" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 5 태어난 달">월<input class="fd" inputmode="numeric" maxlength="2" placeholder="1" aria-label="친구 5 태어난 날">일</span><select class="fs" aria-label="친구 5 성별"><option value="m">남</option><option value="f">여</option></select></div><button class="btn" type="submit">순위 매기기</button></form><p class="warn" id="frE" hidden></p><div id="frRes"></div></div>
 </section>
 
 <style>
@@ -737,6 +738,12 @@ footer strong{color:var(--ink)}
 <style>.lf h5{margin:14px 0 4px;font:700 13px "Noto Sans KR",sans-serif;color:var(--red);letter-spacing:.04em}.lf ul{margin:0;padding:0;list-style:none}.lf li{margin:0 0 6px;font-size:16.5px;line-height:1.75;color:#26231f}.lf li b{display:inline-block;margin-right:8px;padding:0 7px;border-radius:4px;background:#f1e8dc;color:#6d4a2e;font:600 12.5px "Noto Sans KR",sans-serif}.lf p{margin:0;font-size:16.5px;line-height:1.75;color:#26231f}</style>
 <style>.ctabs{display:flex;gap:6px;margin:0 0 12px;border-bottom:1.5px solid var(--ink)}.ct{flex:1;max-width:140px;padding:10px 6px;border:0;background:none;font:700 16px "Noto Sans KR",sans-serif;color:var(--mute);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-1.5px;min-height:44px}.ct.on{color:var(--red);border-bottom-color:var(--red)}.cpane{display:none}.cpane.on{display:block}</style>
 <style>.cmcs{display:grid;gap:8px;margin:12px 0;max-width:680px}.cmc{border:1px solid var(--line);border-radius:8px;background:var(--card)}.cmc summary{list-style:none;cursor:pointer;padding:12px 14px;display:grid;gap:2px}.cmc summary::-webkit-details-marker{display:none}.cmc summary b{font:700 17px "Noto Serif KR",serif}.cmc summary span{font:13px "Noto Sans KR",sans-serif;color:var(--mute)}.cmc summary em{font:600 14.5px "Noto Sans KR",sans-serif;color:var(--red);font-style:normal}.cmc>div{padding:2px 14px 12px}.cmc p{margin:6px 0;font-size:16.5px;line-height:1.75}.cmc p b{display:inline-block;margin-right:8px;padding:0 7px;border-radius:4px;background:#f1e8dc;color:#6d4a2e;font:600 12.5px "Noto Sans KR",sans-serif}.cmc ul,.cup ul{margin:2px 0 0;padding-left:1.2em}.cmc li,.cup li{font-size:16.5px;line-height:1.75;margin:2px 0}.cup{margin-top:10px;padding:12px 14px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.cup h5{margin:6px 0 2px;font:700 13.5px "Noto Sans KR",sans-serif;color:var(--red)}</style>
+
+<style>.frk{margin-top:26px;max-width:680px}.frF{display:grid;gap:10px}.frr{display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:6px 8px;align-items:center;padding:10px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line)}.frr b{font:700 15px "Noto Sans KR",sans-serif;color:var(--red);text-align:center}.frr .fn{grid-column:2}.frr .date{grid-column:2;display:flex;gap:4px;align-items:center;flex-wrap:wrap}.frr .date input{width:3.4em;text-align:center}.frr .date input.fy{width:4.6em}.frr .fs{grid-column:2;max-width:6em;min-height:44px}.fro{margin:12px 0 0;padding:0;list-style:none;display:grid;gap:10px}.fro li{padding:12px 14px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line);display:grid;grid-template-columns:2.2em minmax(0,1fr) auto;gap:2px 10px;align-items:center}.fro li:first-child{box-shadow:0 0 0 2px var(--red)}.fro .rk1{font:900 22px "Noto Serif KR",serif;color:var(--red);grid-row:1/span 3}.fro .nm{font:700 17px "Noto Sans KR",sans-serif}.fro .pt{font:900 22px "Noto Serif KR",serif;text-align:right}.fro .pt small{font:12px "Noto Sans KR",sans-serif;color:var(--mute)}.fro .fb{grid-column:2/4;height:7px;border-radius:4px;background:#eee4d6;overflow:hidden}.fro .fb i{display:block;height:100%;background:var(--red)}.fro .why2{grid-column:2/4;margin:2px 0 0;font-size:15.5px;line-height:1.7;color:#3c372f}.frs{margin:12px 0 0;font-size:16px;line-height:1.8}@media(min-width:700px){.frr{grid-template-columns:1.6em 7em auto 6em;}.frr .fn,.frr .date,.frr .fs{grid-column:auto}}</style>
+<style>.frr .date{flex-wrap:nowrap;gap:3px;font-size:14px;white-space:nowrap}.frr .date input{width:2.7em!important;padding-left:2px!important;padding-right:2px!important;font-size:16px}.frr .date input.fy{width:3.8em!important}</style>
+
+<style>.frS{margin:16px 0 0;padding:14px 16px;border-radius:8px;background:var(--card);box-shadow:0 0 0 2px var(--ink)}.frS h4,.frH{font:700 14px "Noto Sans KR",sans-serif;letter-spacing:.08em;color:var(--red);margin:0 0 6px}.frH{margin:22px 0 0}.frS p{margin:6px 0 0;font-size:16px;line-height:1.85;word-break:keep-all}.fro li.frI{grid-template-columns:2.2em minmax(0,1fr) auto}.fro .fm2{grid-column:2/4;font-size:13px;color:var(--mute)}.frD{grid-column:1/4;margin-top:6px;border-top:1px solid var(--rule);padding-top:6px}.frD summary{cursor:pointer;min-height:44px;display:flex;align-items:center;font:700 14px "Noto Sans KR",sans-serif;color:var(--red)}.frD h5{margin:10px 0 2px;font:700 13px "Noto Sans KR",sans-serif;letter-spacing:.08em;color:var(--mute)}.frD ul{margin:0;padding-left:1.1em}.frD li{font-size:15.5px;line-height:1.8;word-break:keep-all;display:list-item;padding:0;background:none;box-shadow:none}.frP{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:8px}.frP li{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 10px;padding:10px 14px;border-radius:8px;background:var(--card);box-shadow:0 0 0 1px var(--line);font-size:16px}.frP b{font:900 19px "Noto Serif KR",serif}.frP .fb{grid-column:1/3;height:6px;border-radius:3px;background:#eee4d6;overflow:hidden}.frP .fb i{display:block;height:100%;background:var(--red)}</style>
+<style>.wk{margin:18px 0;padding:14px 16px;border-left:3px solid var(--red);background:var(--card);border-radius:0 8px 8px 0;max-width:62ch}.wk h4{margin:0 0 6px;font:700 14px "Noto Sans KR",sans-serif;letter-spacing:.08em;color:var(--red)}.wk p{margin:8px 0 0;font-size:16.5px;line-height:1.9;word-break:keep-all}</style>
 <script>
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
@@ -2433,6 +2440,16 @@ ANI_WEB2[2].push(['장근원','이태원 클라쓰','화려하게 앞에 서고 
 const pickV=(base,more,k,salt)=>{const arr=[base[k]].concat(more[k]||[]);const h=R.pil[1]*17+R.pil[2]*7+R.pil[3]*3+R.ds*13+(R.pil[0]!=null?R.pil[0]*5:11);return arr[(h+salt+k*3)%arr.length];};
 const G_EP=['고요히 눈뜬','눈부신','오래 깨어 있는','새벽을 연','맹세를 지킨','웃음을 아끼지 않는','한 번도 지지 않은','밤을 건너온','첫 숨을 불어넣은','마지막까지 곁에 선','은빛으로 빛나는','말없이 품어 주는','천 년을 기다린','변함없는','거침없는','깊은 곳에서 깨어난','하늘 끝을 아는','소리 없이 다스리는','약속의 땅을 지키는','다정하고 엄한','한 줄기 빛이 된','높은 곳에서 굽어보는','물러서지 않는','이름을 얻은','세월을 이겨 낸','처음부터 곁에 있던','바람의 길을 아는','깊이 사랑받는','어둠을 밝힌','끝없이 자비로운'];
 const S_EP=['별빛을 이은','밤하늘을 지킨','오래 지켜본','말없이 곁에 선','이야기를 아끼는','먼 곳에서 빛나는','한자리를 지킨','다정한 눈을 가진','누구보다 조용한','수천 밤을 새운','가장 높은 자리의','웃음 많은','고요한 은빛의','이름이 널리 불린','가만히 응원하는','길을 비추는','새벽까지 깨어 있는','약속을 기억하는','잠들지 않는','고운 마음을 가진','깊은 사연을 아는','한결같이 빛나는','천천히 떠오른','가장 먼저 뜬','말보다 눈빛이 깊은','외로움을 아는','소원을 들어 주는','바람을 타고 온','오래된 별자리의','마지막 별을 지킨'];
+ANI_WEB2[8].push(['나비에','재혼 황후','품위를 지키며 깊이 읽고 끝내 스스로 길을 여는 큰 강 같네.']);
+ANI_WEB2[2].push(['소비에슈','재혼 황후','화려하게 앞에 서지만 마음이 쉽게 흔들리는 해 같네.']);
+ANI_WEB2[1].push(['라스타','재혼 황후','사람 사이를 파고들어 위로 오르려는 덩굴 같네.']);
+ANI_WEB2[6].push(['성진우','나 혼자만 레벨업','홀로 갈고닦아 길을 베어 나가는 칼 같네.']);
+ANI_WEB2[7].push(['임주경','여신강림','겉을 가꾸면서도 속은 단단하게 빛나는 보석 같네.']);
+ANI_WEB2[2].push(['구준표','꽃보다 남자','거침없이 앞에 서서 한 사람에게만 약해지는 해 같네.']);
+ANI_WEB2[1].push(['금잔디','꽃보다 남자','밟혀도 다시 일어나 꿋꿋이 뻗는 덩굴 같네.']);
+ANI_WEB2[3].push(['김탄','상속자들','다정한 마음으로 한 사람 곁을 오래 밝히는 촛불 같네.']);
+ANI_WEB2[9].push(['해수','달의 연인 보보경심 려','낯선 곳에서도 사람 곁을 조용히 적시는 이슬비 같네.']);
+ANI_WEB2[0].push(['홍라온','구르미 그린 달빛','어떤 자리에서도 굴하지 않고 곧게 서는 나무 같네.']);
 
 /* 남과 비교: 기운별 평범한 모습, 많을 때·적을 때, 키우는 법 */
 const CMP_INFO=[
@@ -2442,6 +2459,14 @@ const CMP_INFO=[
 {n:'관성',m:'직장과 책임 · 규칙과 사회의 틀',avg:'규칙과 책임을 지키며 사회에 맞추는 정도',hi:['책임감이 강하고 맡은 일을 반듯하게 해내네.','규칙과 체면을 중요하게 여겨 신뢰를 얻네.','스스로를 몰아붙이거나 눈치를 많이 보기 쉽네.'],lo:['틀에 매이기를 싫어하고 자유롭게 움직이는 편이네.','조직의 규칙이나 평가 앞에서 답답함을 느끼기 쉽네.','자기 방식을 믿는 힘은 크나 약속과 마감을 놓치지 않게 챙겨야 하네.'],up:['하루 일과표를 만들어 하나씩 지우며 책임감을 쌓게.','마감 하루 전을 내 마감으로 정해 두고 지키게.','믿을 만한 선배나 어른 한 분에게 조언을 구하는 습관을 들이게.','작은 약속부터 반드시 지키는 기록을 한 달간 이어 보게.'],dn:['스스로에게 너무 엄할 때는 오늘 한 일 세 가지를 칭찬해 주게.','남의 시선이 부담될 때는 내가 정한 기준을 적어 두고 그에 따르게.','책임이 몰릴 때는 나눌 수 있는 일을 한 가지 골라 부탁하게.']},
 {n:'인성',m:'공부와 도움 · 배움과 보살핌',avg:'배우고 도움을 받으며 마음을 채우는 정도',hi:['배움과 사색을 즐기고 어른이나 스승의 도움을 잘 받네.','생각이 깊고 마음이 넉넉해 남을 돌보는 편이네.','생각이 많아 행동이 늦거나 기대는 마음이 커질 수 있네.'],lo:['배우기보다 직접 부딪치며 익히는 편이네.','도움을 청하는 데 서툴러 혼자 끙끙 앓기 쉽네.','공부와 쉼의 시간을 따로 정해 두면 힘이 나네.'],up:['하루 15분 책이나 강의를 정해진 시간에 보는 습관을 들이게.','배운 것을 한 줄로 요약해 적어 두게.','도움을 받을 수 있는 사람 세 명을 적어 두고 한 번씩 연락해 보게.','잠과 쉬는 시간을 먼저 지켜 마음의 바닥을 단단히 채우게.'],dn:['생각만 길어질 때는 오늘 할 일 하나를 정해 바로 움직이게.','기대는 마음이 커질 때는 작은 결정 하나를 혼자 내려 보게.','배운 것은 쓰임을 정해 한 가지씩 실천하게.']}];
 const CH_UP=[['말과 재치','대화를 시작할 때 질문 하나를 미리 준비해 두게.','상대의 말을 끝까지 듣고 한마디 되받는 연습을 하게.','재미있었던 일을 30초 이야기로 정리해 두게.'],['다정함','안부 인사를 먼저 건네는 날을 일주일에 두 번 정하게.','상대가 한 말을 기억해 두었다가 다음에 꺼내 보게.','고마운 일은 그날 안에 말로 전하게.'],['듬직함','한 번 한 약속은 작은 것이라도 지키는 기록을 남기게.','급할수록 말 속도를 늦추고 짧게 말하게.','어려운 일일수록 먼저 정리해서 보고하는 습관을 들이게.'],['카리스마','목소리는 낮고 천천히, 시선은 상대에게 오래 두게.','하고 싶은 말을 세 문장 안에 요약해 전달하게.','결정할 때는 이유 한 가지를 분명하게 말하게.'],['신비로움','모든 이야기를 한꺼번에 드러내지 말고 한 가지는 남겨 두게.','취미나 관심사를 꾸준히 깊게 파서 한 분야의 이야깃거리를 만들게.','옷이나 소품에서 일관된 취향을 한 가지 보여 주게.'],['인기·사교','새로운 모임에 한 달에 한 번 참석하게.','사람들 이름을 외워 두었다가 먼저 불러 주게.','웃는 표정과 짧은 리액션을 일부러 늘려 보게.']];
+
+const WKS=[
+ [['모둠 과제나 모임에서 하고 싶은 말을 삼키고 남의 뜻을 따랐다가 집에 와서 혼자 아쉬워한','속마음이 쌓여 어느 날 갑자기 지치기 쉽네.'],['부탁을 거절하지 못해 내 일정이 뒤로 밀린','남 챙기다 내 몫이 줄어드는 일이 잦아지기 쉽네.'],['경쟁하는 자리에서 한 발 물러서고 괜히 마음이 무거웠던','이길 수 있는 자리에서도 스스로 물러서기 쉽네.']],
+ [['하고 싶은 말이 머릿속에 가득한데 막상 입에서는 짧게 나오고, 헤어진 뒤에야 할 말이 떠오른','마음은 깊은데 상대에게는 덤덤한 사람으로 보이기 쉽네.'],['내 생각을 글로 정리해 놓고도 보여 주기가 망설여져 덮어 둔','좋은 생각이 혼자만의 것으로 남기 쉽네.'],['칭찬을 받으면 어쩔 줄 몰라 얼버무린','노력이 인정받을 기회를 놓치기 쉽네.']],
+ [['돈을 쓰거나 모을 때 기준이 흔들려 나중에 후회한','작은 지출이 쌓여도 알아채지 못하기 쉽네.'],['해야 할 일은 알면서 결과를 챙기는 일은 뒤로 미룬','노력에 비해 손에 쥐는 것이 적게 느껴지기 쉽네.'],['내 몫을 말해야 하는 자리에서 말끝을 흐린','내 몫을 덜 받고도 괜찮다고 넘기기 쉽네.']],
+ [['정해진 규칙이나 마감 앞에서 마음이 답답해 미룬','시작은 자유로운데 마무리에서 힘이 빠지기 쉽네.'],['어른이나 윗사람 앞에서 내 뜻을 어떻게 말할지 몰라 굳은','실력보다 낮은 평가가 남기 쉽네.'],['스스로 정한 약속을 어기고 자책한','스스로를 다그치다 지치기 쉽네.']],
+ [['일을 배울 때 방법을 물어볼 사람이 마땅치 않아 혼자 끙끙댄','돌아가느라 시간이 오래 걸리기 쉽네.'],['힘들 때 기댈 곳이 없다고 느껴 속으로 삼킨','마음의 쉼터를 따로 만들지 않으면 쉽게 지치네.'],['배운 것을 정리하지 않아 시험이나 발표 직전에 허둥댄','아는 것이 쌓여도 내 것으로 굳지 않기 쉽네.']]
+];
 
 
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
@@ -2565,7 +2590,7 @@ function render(o){
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
   renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);renderLook(A);renderCharm(A);renderGuard(A);renderRein(A);renderCrown(A);renderAuthor(A);renderFaith(A);renderStream(A);renderFamily(A);plainify();
-  $('mres').innerHTML='';
+  $('mres').innerHTML='';if($('frRes'))$('frRes').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
   $('seal2').style.transform=`rotate(${(Math.random()*6-3).toFixed(1)}deg)`;
@@ -2635,7 +2660,10 @@ function renderCmp(A,o){
     const why=dir==='hi'?I.hi[h0]:dir==='lo'?I.lo[h0]:'크게 모나지 않아 상황에 따라 쓰임이 고르네.';
     const tips=(dir==='hi'?I.dn:I.up).slice(0,3);
     return `<details class="cmc"${dir!=='mid'&&pct>=70?' open':''}><summary><b>${I.n}</b><span>${I.m}</span><em>${esc(head)}</em></summary><div><p><b>평범한 모습</b>보통 사람은 ${md}개쯤이고, ${I.avg}이네.</p><p><b>자네는</b>${r.v}개이네. ${esc(why)}</p><p><b>${dir==='hi'?'잘 다루려면':'키우려면'}</b></p><ul>${tips.map(x=>`<li>${esc(x)}</li>`).join('')}</ul></div></details>`;}).join('');
-  $('cmpN').innerHTML=`<p>${t.length?esc(t.join('. ')+'.'):'어느 한 가지가 유난히 앞서지 않고 고르게 걸쳐 있다네.'} 일간 힘이 ${sn} 사람은 100명 중 ${sp}명쯤이지.</p><div class="cmcs">${cards}</div><p style="font-size:14px;color:var(--mute)">1970~2009년 사이 날짜를 고르게 뽑아 같은 방식으로 센 값일세. 많다고 나은 건 아니고, 힘이 어디에 실렸는지 보는 용도라네.</p>`;
+  const wkr=[...rows].sort((x,y)=>y.hi-x.hi||x.v-y.v)[0],wkI=CMP_INFO[wkr.i],wh=(R.pil[1]+wkr.i*3+R.ds)%3,wS=WKS[wkr.i],jn=(w)=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'';};
+  const wkTip=wkI.up[wh%wkI.up.length];
+  const wk=`<div class="wk"><h4>약점, 자네 이야기</h4><p>자네에게 가장 적게 나온 쪽은 <b>${esc(wkI.n)}</b>이네. ${wkr.v?`${wkr.v}개뿐이네`:'하나도 없네'}. ${wkr.hi?`100명 중 ${wkr.hi}명이 자네보다 많이 가졌네.`:'다른 쪽보다 눈에 띄게 얇은 편이네.'}</p><p>혹시 ${esc(wS[wh][0])} 적이 있지 않았나? 아니면 ${esc(wS[(wh+1)%3][0])} 적은 어떤가? 이 기운이 얇은 사람에게 흔한 모습이라네.</p><p>${esc(wS[wh][1])} ${esc(wkI.lo[wh])}</p><p>이건 자네가 모자라서가 아니라 타고난 결일세. 알고 나면 다룰 수 있네. 오늘부터 하나만 해 보게. ${esc(wkTip)}</p></div>`;
+  $('cmpN').innerHTML=`<p>${t.length?esc(t.join('. ')+'.'):'어느 한 가지가 유난히 앞서지 않고 고르게 걸쳐 있다네.'} 일간 힘이 ${sn} 사람은 100명 중 ${sp}명쯤이지.</p>${wk}<div class="cmcs">${cards}</div><p style="font-size:14px;color:var(--mute)">1970~2009년 사이 날짜를 고르게 뽑아 같은 방식으로 센 값일세. 많다고 나은 건 아니고, 힘이 어디에 실렸는지 보는 용도라네.</p>`;
 }
 const STUDY=[
 ['명식은 무엇인가','태어난 해·달·날·시를 각각 두 글자(하늘 글자+땅 글자)로 바꿔 네 기둥을 세운 표일세. 옛 책에서는 이 여덟 글자를 사주팔자라고 불렀네. 위쪽 줄이 천간, 아래쪽 줄이 지지이고, 오른쪽부터 연·월·일·시 순으로 놓았네.',R=>`자네는 연주 ${gz(R.pil[3])}, 월주 ${gz(R.pil[2])}, 일주 ${gz(R.pil[1])}${R.pil[0]!=null?', 시주 '+gz(R.pil[0]):''}일세.`],
@@ -3440,7 +3468,7 @@ async function capturePages(onStep){
   const book=document.querySelector('.book');
   try{await document.fonts.ready;}catch(e){}
   const W=760,SC=1.5;
-  const css=`.book{width:${W}px!important;max-width:none!important;box-shadow:none!important;animation:none!important;clip-path:none!important;margin:0!important}#result{padding:0!important;background:#fbf8f0!important}.cols{column-count:1!important;column-rule:none!important}.toc,.whoB,details.extra,.glos,#f2,#s-match>p{display:none!important}#s-match:has(#mres:empty){display:none!important}.studyL summary::after{content:none!important}*{animation:none!important;transition:none!important}.ch b{opacity:1!important;transform:none!important}.fimg{mix-blend-mode:normal!important;opacity:1!important}.sec{break-inside:auto!important}`;
+  const css=`.book{width:${W}px!important;max-width:none!important;box-shadow:none!important;animation:none!important;clip-path:none!important;margin:0!important}#result{padding:0!important;background:#fbf8f0!important}.cols{column-count:1!important;column-rule:none!important}.toc,.whoB,details.extra,.glos,#f2,#frk,#s-match>p{display:none!important}#s-match:has(#mres:empty){display:none!important}.studyL summary::after{content:none!important}*{animation:none!important;transition:none!important}.ch b{opacity:1!important;transform:none!important}.fimg{mix-blend-mode:normal!important;opacity:1!important}.sec{break-inside:auto!important}`;
   const secs=[...book.querySelectorAll('.sec,.hp,.rw,.studyL details,.sc2')];let cuts0=[];
   const st=document.createElement('style');st.textContent=css;document.head.appendChild(st);
   const ds=[...book.querySelectorAll('.studyL details')],was=ds.map(d=>d.open);ds.forEach(d=>d.open=true);
@@ -3573,6 +3601,64 @@ function renderFamily(A){
   ];
   $('family').innerHTML=`<div class="rn"><h4>가족과의 관계</h4>${items.map(x=>`<p><b>${x[0]}</b>${esc(x[1])}</p>`).join('')}</div>`;
 }
+
+/* 친구 다섯 명 순위 */
+const jo2=w=>{const c=w.charCodeAt(w.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?w+'은':w+'는';};
+function renderFriends(){
+  const e=$('frE'),out=$('frRes');if(!R){return;}
+  const rows=[...document.querySelectorAll('#frF .frr')].map((r,i)=>({i,n:r.querySelector('.fn').value.trim()||('친구 '+(i+1)),y:+r.querySelector('.fy').value,m:+r.querySelector('.fm').value,d:+r.querySelector('.fd').value,s:r.querySelector('.fs').value})).filter(x=>x.y||x.m||x.d);
+  const bad=x=>{e.textContent=x;e.hidden=false;out.innerHTML='';};
+  if(rows.length<2)return bad('두 명 이상의 생일을 적어 주게.');
+  for(const r of rows){if(!(r.y>=1900&&r.y<=2099&&r.m>=1&&r.m<=12&&r.d>=1&&r.d<=31))return bad(`${r.n}의 생일을 연·월·일 모두 맞게 적어 주게.`);const t=new Date(Date.UTC(r.y,r.m-1,r.d));if(t.getUTCMonth()!==r.m-1)return bad(`${r.n}의 날짜가 달력에 없네.`);}
+  e.hidden=true;
+  const a=analyze(R),P=matchPop(true);
+  const res=rows.map(r=>{const B=calc({y:r.y,m:r.m,d:r.d,h:12,mi:0,noTime:true,lon:null,ziMode:'whole',male:r.s==='m'});const why=[];const sc=mScore(B,a,why);const pts=toPts(sc);const top=Math.max(1,Math.round(P.filter(x=>x>pts).length/P.length*100));return {...r,pts,top,why,B};}).sort((x,y)=>y.pts-x.pts||x.i-y.i);
+  const tier=p=>p>=78?'아주 잘 맞음':p>=62?'꽤 잘 맞음':p>=46?'맞춰 가면 좋음':p>=32?'결이 달라 손이 감':'다른 점이 많음';
+  const REM=[['식물 한 화분 키우기','숲길이나 공원 걷기','초록색 소품 곁에 두기'],['햇볕 매일 십오 분 쬐기','따뜻한 색 조명 쓰기','땀 날 만큼 몸 움직이기'],['끼니를 거르지 않고 정해진 때에 먹기','맨땅이나 잔디 밟는 산책','도자기나 텃밭처럼 손으로 만지는 취미'],['책상과 가방 정리하기','할 일을 적어 두고 하나씩 지우기','맑은 소리의 음악 듣기'],['물을 자주 마시기','잠을 넉넉히 자기','읽고 쓰며 조용히 쉬는 시간 갖기']];
+  const TOG=['숲길이나 식물 카페에 같이 가 보게.','볕 좋은 날 같이 산책하거나 운동해 보게.','같이 도자기 공방이나 텃밭 체험을 해 보게.','같이 방을 정리하거나 서점과 전시를 다녀 보게.','같이 물가를 걷거나 조용히 책 읽는 시간을 가져 보게.'],wa=n=>{const c=n.charCodeAt(n.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'과':'와';};
+  const HP=[1,0,11,10,9,8,7,6,5,4,3,2];
+  const detail=(A0,Ar,Bc,Bn,nm)=>{
+    const da=A0.ds,db=Bc.ds,ba=A0.pil[1]%12,bb=Bc.pil[1]%12,ga=analyze(A0),gb=analyze(Bc);
+    const good=[],lack=[],fix=[];
+    if(md(da-db,10)===5)good.push('일간끼리 합이 들어 서로 끌리는 힘이 크네.');
+    else{const r=md(GE[db]-GE[da],5);
+      if(r===0){good.push('기운이 같아 편하고 말이 잘 통하네.');lack.push('둘 다 고집이 비슷해 한번 부딪치면 오래 가네.');fix.push('역할을 미리 나누고, 의견이 갈리면 번갈아 양보하는 순서를 정해 두게.');}
+      else if(r===4){good.push(`${nm}의 기운이 나를 살려 주네. 곁에 있으면 힘이 나네.`);lack.push('내가 받기만 하는 사이로 굳을 수 있네.');fix.push('받은 만큼 작은 호의를 먼저 돌려주게.');}
+      else if(r===1){good.push('내 기운이 상대를 살려 주네. 상대가 나를 믿고 기대네.');lack.push('내가 챙기는 쪽으로 지치기 쉽네.');fix.push('힘들 땐 지친다고 한마디 먼저 하게. 말하지 않으면 상대는 모르네.');}
+      else if(r===2){lack.push('내가 상대를 누르는 사이라 상대가 속마음을 숨기기 쉽네.');fix.push('결정하기 전에 상대 의견을 먼저 한 번 묻게.');}
+      else{lack.push('상대 기운이 나를 누르는 사이라 내 말이 줄어들기 쉽네.');fix.push('중요한 말은 미리 한 줄로 적어 두었다가 전하게.');}}
+    if(HP[ba]===bb)good.push('일지가 육합이라 생활 리듬이 잘 맞네.');
+    else if(md(ba-bb,12)===6){lack.push('일지가 충이라 생활 습관에서 자주 부딪치네.');fix.push('다툼이 나면 그 자리에서 결론내지 말고 하루 뒤에 다시 이야기하게.');}
+    const cnt=gb.el[ga.good];
+    if(cnt>=2)good.push(`내게 필요한 ${ELN[ga.good]} 기운이 상대에게 넉넉하네.`);
+    else if(cnt===1)good.push(`내게 필요한 ${ELN[ga.good]} 기운이 상대에게 조금 있네.`);
+    else{lack.push(`내게 필요한 ${ELN[ga.good]} 기운이 상대에게 없어서 채워 주기는 어렵네.`);fix.push(`${ELN[ga.good]} 기운은 직접 챙기게. 예를 들면 ${REM[ga.good][0]}, ${REM[ga.good][1]}.`);}
+    const zb=gb.el.map((v,k)=>v?-1:k).filter(k=>k>=0),zm=ga.el.map((v,k)=>v?-1:k).filter(k=>k>=0);
+    const both=zm.filter(k=>zb.includes(k));
+    if(both.length){lack.push(`둘 다 ${both.map(k=>ELN[k]).join('·')} 기운이 비어 있어 같이 있어도 채워지지 않네.`);fix.push(`둘이 함께 ${TOG[both[0]]} 같이 채우면 사이도 깊어지네.`);}
+    if(!good.length)good.push('끌리거나 부딪치는 점이 크지 않은 무난한 사이네.');
+    if(!lack.length)lack.push('크게 부족한 점은 보이지 않네.');
+    if(!fix.length)fix.push('지금처럼 서로 속도를 맞추면 되네.');
+    return {good,lack,fix};
+  };
+  const people=[{n:'나',B:R}].concat(res.map(r=>({n:r.n,B:r.B})));
+  const pair=(x,y)=>{const ax=analyze(x.B),ay=analyze(y.B);return toPts((mScore(y.B,ax)+mScore(x.B,ay))/2);};
+  const li=res.map((r,i)=>{const d=detail(R,R,r.B,r.n,r.n);const ul=x=>x.map(s=>`<li>${esc(s)}</li>`).join('');
+    return `<li class="frI"><span class="rk1">${i+1}</span><span class="nm">${esc(r.n)} <small style="font-weight:400;color:var(--mute)">${tier(r.pts)}</small></span><span class="pt">${r.pts}<small>%</small></span><span class="fb"><i style="width:${r.pts}%"></i></span><span class="fm2">같은 방식으로 견준 100명 중 상위 ${r.top}%</span><details class="frD"${i===0?' open':''}><summary>자세히 보기</summary><h5>잘 맞는 점</h5><ul>${ul(d.good)}</ul><h5>부족한 점</h5><ul>${ul(d.lack)}</ul><h5>해결 방법</h5><ul>${ul(d.fix)}</ul></details></li>`;}).join('');
+  const prs=[];for(let a1=1;a1<people.length;a1++)for(let b1=a1+1;b1<people.length;b1++){const p=pair(people[a1],people[b1]);prs.push({a:people[a1].n,b:people[b1].n,p});}
+  prs.sort((x,y)=>y.p-x.p);
+  const prLi=prs.map(x=>`<li><span>${esc(x.a)} · ${esc(x.b)}</span><b>${x.p}%</b><span class="fb"><i style="width:${x.p}%"></i></span></li>`).join('');
+  const best=res[0],worst=res[res.length-1];
+  const bd=detail(R,R,best.B,best.n,best.n),wd=detail(R,R,worst.B,worst.n,worst.n);
+  const mg=analyze(R).good;
+  const filler=[...res].sort((x,y)=>analyze(y.B).el[mg]-analyze(x.B).el[mg]||y.pts-x.pts)[0];
+  const sum=[`나와 가장 잘 맞는 친구는 ${esc(best.n)}${(()=>{const c=best.n.charCodeAt(best.n.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'';})()}네. 궁합은 ${best.pts}%이고, ${bd.good[0]}`,
+   res.length>2?`가장 결이 다른 친구는 ${worst.n}${(()=>{const c=worst.n.charCodeAt(worst.n.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'';})()}네. 궁합은 ${worst.pts}%이고, ${wd.lack[0]} ${wd.fix[0]}`:'',
+   analyze(filler.B).el[mg]>0?`내게 필요한 ${ELN[mg]} 기운을 가장 많이 가진 친구는 ${filler.n}${(()=>{const c=filler.n.charCodeAt(filler.n.length-1);return (c>=0xAC00&&c<=0xD7A3&&(c-0xAC00)%28)?'이':'';})()}네. 힘들 때 이 친구와 시간을 보내면 좋네.`:`내게 필요한 ${ELN[mg]} 기운을 가진 친구가 없네. ${REM[mg][0]}, ${REM[mg][1]} 같은 생활로 직접 채우게.`,
+   prs.length?`친구들끼리는 ${prs[0].a}${wa(prs[0].a)} ${prs[0].b}${jo2(prs[0].b).slice(-1)==='은'?'이':'가'} ${prs[0].p}%로 가장 잘 맞고${prs.length>1?`, ${prs[prs.length-1].a}${wa(prs[prs.length-1].a)} ${jo2(prs[prs.length-1].b)} ${prs[prs.length-1].p}%로 가장 거리가 있네`:''}. 모임에서 자리를 정할 때 참고하게.`:''].filter(Boolean);
+  out.innerHTML=`<div class="frS"><h4>한눈에 정리</h4>${sum.map(s=>`<p>${esc(s)}</p>`).join('')}</div><h4 class="frH">나와 친구들 순위</h4><ol class="fro">${li}</ol>${prs.length?`<h4 class="frH">친구끼리의 궁합</h4><ul class="frP">${prLi}</ul>`:''}<p class="frs">점수는 일간과 일지, 오행의 어울림만 본 간단한 풀이라 실제 사이와는 다를 수 있네. 재미로 보고, 해결 방법은 생활 속 작은 습관으로 가볍게 해 보게.</p>`;
+}
+document.addEventListener('submit',ev=>{if(ev.target&&ev.target.id==='frF'){ev.preventDefault();renderFriends();}});
 
 }
 </script>
