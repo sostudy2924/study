@@ -252,12 +252,15 @@ button,input,select{font:inherit;color:inherit}
 <section class="sec" id="s-deep"><h2>깊이 보기</h2>
 <p class="lead2">다른 사주 풀이에서 흔히 보는 것들을 모았네. 어려우면 건너뛰어도 되네.</p>
 <p class="exp"><b>십성이란?</b> 나(일간)와 다른 글자의 관계에 붙인 이름이네. 비견·겁재는 친구와 경쟁, 식신·상관은 재주와 표현, 편재·정재는 돈과 인연, 편관·정관은 책임과 직장, 편인·정인은 공부와 도움으로 읽으면 되네.</p>
+<h3 class="sub">네 기둥 한눈에</h3><p class="exp">연주·월주·일주·시주는 각각 태어난 해·달·날·시를 가리키네. 아래 표에서 먼저 훑고, 뜻이 궁금한 칸만 아래 “자세한 풀이”에서 읽게.</p><div class="tw"><table class="dt" id="dtab"></table></div>
 <h3 class="sub">음양의 조화</h3><p class="exp">세상을 움직이고 밝은 쪽을 양, 가라앉고 안으로 향하는 쪽을 음이라 하네. 여덟 글자가 어느 쪽에 많은지 세어 보았네.</p><div id="yy"></div>
+<details class="dd"><summary>기둥별 자세한 풀이 보기</summary>
 <h3 class="sub">네 기둥의 12운성</h3><p class="exp">사람이 태어나 자라고 힘이 세졌다가 쉬는 한살이에 빗대어, 내 일간이 각 기둥에서 어느 단계에 있는지 보는 걸세.</p><div class="ul" id="uns"></div>
 <h3 class="sub">초년에서 말년까지</h3><p class="exp">연주는 어린 시절, 월주는 청년기, 일주는 중년, 시주는 말년으로 읽는 옛 방식이네. 일주는 배우자 자리인 일지로 보았네.</p><div class="ul" id="lifeL"></div>
 <h3 class="sub">지장간과 공망</h3><p class="exp">지장간은 땅의 글자 속에 숨어 있는 하늘의 글자들이고, 공망은 일주 기준으로 비어 있다고 보는 두 글자네. 너무 깊게 걱정하지 않아도 되네.</p><div class="ul" id="hidL"></div>
 <h3 class="sub">12신살</h3><p class="exp">연지를 기준으로 네 기둥의 땅 글자에 붙이는 열두 가지 이름이네. 이름이 무서워도 ‘조심하라’는 신호지 나쁜 일이 생긴다는 뜻은 아니네.</p><div class="ul" id="s12"></div>
 <h3 class="sub">납음오행</h3><p class="exp">60개의 간지를 자연의 모습에 빗대 서른 가지 이름으로 부른 것이네. 같은 오행이어도 ‘어떤 모습의’ 오행인지 알려 주네.</p><div class="ul" id="nap"></div>
+</details>
 <h3 class="sub">귀인과 센 글자</h3><p class="exp">도와주는 글자(귀인)와 힘이 센 글자(양인)가 내 네 기둥에 있는지 찾아보았네.</p><div class="ul" id="gui"></div>
 <h3 class="sub" id="momT">올해 달마다</h3><p class="exp">토정비결처럼 한 해를 달별로 풀었네. 옛 책의 괘 풀이를 옮긴 것이 아니라 내 사주로 계산한 걸세. 달 중순 기준이라 절기가 바뀌는 초순에는 앞 달의 기운이 남아 있네.</p><div class="monY" id="monY"><button type="button">올해</button><button type="button">내년</button></div><div class="tl tl12" id="mon"></div>
 </section>
@@ -331,6 +334,7 @@ button,input,select{font:inherit;color:inherit}
 <h3 class="sub">올해와 내년 운세</h3><div id="fort"></div>
 <h3 class="sub">연애·배우자운</h3><div class="love" id="lov"></div>
 <h3 class="sub">배우자는 어떤 사람일까</h3><p class="exp" id="mateE"></p><div class="ul" id="mate"></div>
+<h3 class="sub">전생에는 누구였을까</h3><p class="exp" id="pastE"></p><div class="ul" id="past"></div>
 <h3 class="sub">앞으로 열 해</h3><p class="note2" id="tlN"></p><div class="tl" id="tl"></div>
 <h3 class="sub">이름 풀이와 닮은 꽃</h3><form class="nmF" id="nmF"><input class="nmI" id="nm2" maxlength="6" placeholder="이름을 적어 보게" aria-label="이름"><button class="btn" type="submit">풀어 보기</button></form><div class="love" id="nmR"></div>
 <h3 class="sub">닮은 캐릭터와 동물</h3><div class="ani" id="ani"></div>
@@ -463,6 +467,22 @@ footer strong{color:var(--ink)}
 .monY button{min-height:40px;padding:0 16px;border:1.5px solid var(--ink);background:transparent;font:600 15px "Noto Sans KR",sans-serif}
 .monY button[aria-pressed=true]{background:var(--red);border-color:var(--red);color:#fff}
 @media(max-width:640px){.ul p,.love p,.fort p,.mc p,.ani p,.hb p,.hb li,.yrs p,.cmpN p,.rw p{font-size:17px}}
+</style>
+
+<style>
+.pos{display:grid;gap:1px;padding:7px 0 6px}.pos b{font:700 16px "Noto Sans KR",sans-serif;color:var(--ink)}.pos em{font:400 12.5px "Noto Sans KR",sans-serif;font-style:normal;color:var(--mute)}
+.tw{overflow-x:auto;margin:8px 0 18px}
+.dt{width:100%;border-collapse:collapse;border:1.5px solid var(--ink);table-layout:fixed;font-family:"Noto Sans KR",sans-serif}
+.dt th,.dt td{border:1px solid var(--rule);padding:11px 4px;text-align:center;font-size:16.5px;line-height:1.45;word-break:keep-all}
+.dt thead th{font:700 16px "Noto Sans KR",sans-serif;background:rgba(27,26,24,.04)}
+.dt thead small,.dt tbody th small{display:block;font:400 12.5px "Noto Sans KR",sans-serif;color:var(--mute);margin-top:2px}
+.dt tbody th{width:22%;text-align:left;padding-left:8px;font:700 15.5px "Noto Sans KR",sans-serif}
+.dt tbody tr:nth-child(even){background:rgba(27,26,24,.025)}
+.dt td{font-weight:500}
+.dt thead th:nth-child(3),.dt tbody td:nth-child(3){background:rgba(168,36,26,.07)}
+.dd{margin:6px 0 10px;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule)}
+.dd summary{cursor:pointer;min-height:48px;display:flex;align-items:center;font:700 17px "Noto Sans KR",sans-serif}
+@media(max-width:420px){.dt th,.dt td{font-size:15.5px;padding:10px 2px}.dt tbody th{font-size:14.5px;padding-left:6px}.pos em{font-size:11.5px}}
 </style>
 <script>
 /*!
@@ -878,6 +898,31 @@ const MATEL=[
  ['눈이 깊고 부드러운 인상이네. 이목구비가 둥글고 피부가 촉촉하네.','평균이거나 조금 작은 편','부드럽고 유연한 체격','말이 부드럽고 생각을 돌려 말하며 잘 들어 주는 말투','강·바다·호수 같은 물가, 여행지, 조용한 카페, 온라인 모임','밤 9시~12시']
 ];
 
+const PAST_D=[
+['깊은 산중 절의 큰 스님','곧은 마음으로 사람들의 고민을 들어 주고 길을 일러 주었네.'],
+['궁궐 안의 서책을 맡은 학자','붓 한 자루로 나라의 일을 기록하고 후학을 가르쳤네.'],
+['마을을 이끈 이름난 대장장이','뜨거운 불 앞에서 쇠를 다뤄 마을의 연장과 칼을 만들었네.'],
+['장터를 오가던 약재 상인','약초와 소식을 나르며 이 고을 저 고을을 이어 주었네.'],
+['큰 배를 부리던 사공','강과 바다를 건너며 사람과 짐을 안전하게 날랐네.'],
+['한양의 약방을 지킨 의녀 또는 의원','사람의 몸을 살피고 아픈 이를 돌보는 일로 이름을 얻었네.'],
+['고을의 소리꾼이자 이야기꾼','잔치마다 불려 다니며 사람들을 웃기고 울렸네.'],
+['변방을 지키던 군관','성문 앞에서 밤을 새우며 백성의 잠을 지켰네.'],
+['궁중의 화원','나무와 꽃, 사람의 얼굴을 그려 한 시대의 모습을 남겼네.'],
+['서당을 연 훈장님','어린아이들에게 글과 도리를 가르치며 한 마을을 키웠네.']
+];
+const PAST_P=[
+ '봄바람이 부는 남쪽 마을','뜨거운 여름 들판 가까운 고을','큰 강이 흐르는 나루터 마을','산골짜기 외딴 마을'
+];
+const PAST_E=['아주 먼 옛날, 이름 없는 마을에서','고려 시대 개경 근처에서','조선 전기에','조선 후기에','대한제국 무렵에','일제강점기 무렵에'];
+const PAST_S={강:'기운이 센 사람이라 앞장서 이끌다 외로울 때도 많았네.',중:'균형이 좋은 사람이라 주변의 신뢰를 받았네.',약:'조심스럽고 섬세한 사람이라 주변의 도움 속에서 자랐네.'};
+const PAST_H=[
+'이번 생의 숙제는 혼자 다 안고 가지 않고 사람에게 기대는 일이네.',
+'이번 생의 숙제는 완벽하지 않아도 먼저 시작해 보는 일이네.',
+'이번 생의 숙제는 자기 몫의 쉼을 지키는 일이네.',
+'이번 생의 숙제는 남의 눈보다 내 마음이 시키는 쪽을 믿는 일이네.',
+'이번 생의 숙제는 받은 만큼 자신에게도 다정해지는 일이네.'
+];
+
 const ELH='木火土金水',ELS=['목','화','토','금','수'],ELN=['나무','불','흙','쇠','물'];
 const COL=['var(--e0)','var(--e1)','var(--e2)','var(--e3)','var(--e4)'];
 const $=i=>document.getElementById(i);
@@ -936,11 +981,11 @@ function readForm(){
 }
 
 function renderBoard(){
-  const lab=['시주','일주','월주','연주'];
+  const lab=['시주','일주','월주','연주'],lab2=['태어난 시간','태어난 날','태어난 달','태어난 해'];
   $('board').innerHTML=R.pil.map((p,i)=>{
-    if(p==null)return `<div class="col"><span class="pos">${lab[i]}</span><span class="ch"><b style="color:var(--rule)">空</b><small>시 모름</small></span><span class="ch"><b style="color:var(--rule)">空</b></span><span class="rd">&nbsp;</span></div>`;
+    if(p==null)return `<div class="col"><span class="pos"><b>${lab[i]}</b><em>${lab2[i]}</em></span><span class="ch"><b style="color:var(--rule)">空</b><small>시 모름</small></span><span class="ch"><b style="color:var(--rule)">空</b></span><span class="rd">&nbsp;</span></div>`;
     const s=p%10,b=p%12;
-    return `<div class="col"><span class="pos">${lab[i]}</span><span class="ch"><b style="color:${COL[GE[s]]}">${G[s]}</b><small>${i===1?'나':tenGod(R.ds,s)}</small></span><span class="ch"><b style="color:${COL[GE[JM[b]]]}">${J[b]}</b><small>${tenGod(R.ds,JM[b])}</small></span><span class="rd">${gzk(p)}</span></div>`;
+    return `<div class="col"><span class="pos"><b>${lab[i]}</b><em>${lab2[i]}</em></span><span class="ch"><b style="color:${COL[GE[s]]}">${G[s]}</b><small>${i===1?'나':tenGod(R.ds,s)}</small></span><span class="ch"><b style="color:${COL[GE[JM[b]]]}">${J[b]}</b><small>${tenGod(R.ds,JM[b])}</small></span><span class="rd">${gzk(p)}</span></div>`;
   }).join('');
   const slow=!matchMedia('(prefers-reduced-motion:reduce)').matches;
   [...document.querySelectorAll('#board .col')].forEach((c,k)=>setTimeout(()=>c.classList.add('on'),slow?250+k*420:0));
@@ -998,7 +1043,7 @@ function render(o){
   $('tdL').textContent=`오늘은 ${gzk(td)}일, 자네 일간에는 ${tg}의 날이네.`;
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
-  renderHist(A);renderLove(A);renderMate(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);
+  renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);
   $('mres').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
@@ -1199,6 +1244,20 @@ function renderDeep(A){
   const yin=n-y,dy=R.ds%2===0;
   const t=Math.abs(y-yin)<=1?'음과 양이 고르게 섞였네. 움직일 때와 쉴 때를 나누는 힘이 좋은 편이지.':y>yin?'양이 많네. 밖으로 나서고 움직이는 기운이 크니, 쉬는 법을 익히면 오래 가네.':'음이 많네. 안으로 살피고 모으는 기운이 크니, 가끔 밖으로 한 걸음 내딛는 연습이 좋네.';
   $('yy').innerHTML=`<p style="font:400 16.5px/1.85 'Noto Sans KR',sans-serif;max-width:62ch">양 ${y} · 음 ${yin} (여덟 글자 가운데). ${t} 일간 ${G[R.ds]}은 ${dy?'양':'음'}의 글자라 ${dy?'곧고 앞서는':'부드럽고 안으로 살피는'} 결이 바탕에 있네.</p><div class="yyB" role="img" aria-label="양 ${y} 음 ${yin}"><i style="width:${y/n*100}%"></i></div><div class="yyL"><span>양 ${y}</span><span>음 ${yin}</span></div>`.replace('여덟 글자 가운데',n===8?'여덟 글자 가운데':`${n}글자 가운데`);
+
+  // 한눈에 표
+  (function(){const cs=[...pl].reverse();
+    const row=(h,sub,f)=>`<tr><th scope="row">${h}<small>${sub}</small></th>${cs.map(x=>`<td>${f(x)}</td>`).join('')}</tr>`;
+    const gm={3:'태어난 해',2:'태어난 달',1:'태어난 날',0:'태어난 시간'};
+    const yb2=R.pil[3]%12,st1=[8,5,2,11][yb2%4];
+    $('dtab').innerHTML=`<thead><tr><th></th>${cs.map(x=>`<th scope="col">${x[1]}주<small>${gm[x[0]]}</small></th>`).join('')}</tr></thead><tbody>`+
+     row('시기','인생의 때',x=>x[2].split('·')[0])+
+     row('글자','간지',x=>gzk(idx(x)))+
+     row('십성','나와의 관계',x=>x[0]===1?'나':tenGod(R.ds,idx(x)%10))+
+     row('12운성','기운의 단계',x=>uns(R.ds,idx(x)%12))+
+     row('12신살','땅 글자의 이름',x=>S12[md(idx(x)%12-st1,12)])+
+     row('납음','자연의 모습',x=>NAP[Math.floor(idx(x)/2)])+'</tbody>';
+  })();
   // 12운성
   $('uns').innerHTML=pl.map(x=>{const q=idx(x),u=uns(R.ds,q%12);return `<div><b>${x[1]}주<small>${gzk(q)}</small></b><p><strong>${u}</strong> · ${esc(x[2])}에서 ${esc(UNSM[u])}</p></div>`}).join('');
   // 초중말
@@ -1254,6 +1313,22 @@ function renderMate(A){
    ['만나기 좋은 시간',`${L[5]}에 마음이 편하게 열리네.`]
   ];
   $('mate').innerHTML=rows.map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
+}
+
+function renderPast(A){
+  const ds=R.ds,yb=R.pil[3]%12,mb=R.pil[2]%12,db=R.pil[1]%12;
+  const P=PAST_D[ds],ep=PAST_E[(ds+yb)%PAST_E.length],pl=PAST_P[A.season%4];
+  const el=GE[JM[db]],gift=ELN[A.good];
+  $('pastE').textContent='명리학에 전생을 보는 정식 방법은 없네. 일간·계절·일지의 기운을 옛 직업의 이미지로 옮긴 놀이풀이이니 웃으며 읽게.';
+  const rows=[
+   ['시대와 곳',`${ep}, ${pl}에서 살았을 듯하네.`],
+   ['전생의 모습',`${P[0]}.`],
+   ['그때 한 일',P[1]],
+   ['그때의 성격',PAST_S[A.str]],
+   ['지금까지 이어진 것',`${gift} 기운에 마음이 쏠리는 것은 그때 익힌 습관일지도 모르네.`],
+   ['이번 생의 숙제',PAST_H[(ds+mb)%5].replace('이번 생의 숙제는 ','')]
+  ];
+  $('past').innerHTML=rows.map(r=>`<div><b>${r[0]}</b><p>${esc(r[1])}</p></div>`).join('');
 }
 function renderLove(A){
   const now=new Date();
