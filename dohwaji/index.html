@@ -16,21 +16,30 @@ button,input,select,textarea{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid var(--hi);outline-offset:2px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-#app{display:grid;grid-template-rows:52px minmax(0,1fr);grid-template-columns:56px minmax(0,1fr) 296px;height:100vh;height:100dvh}
+#app{display:grid;grid-template-rows:46px 44px minmax(0,1fr);grid-template-columns:52px minmax(0,1fr) 520px;height:100vh;height:100dvh}
 </style>
 </head>
 <body>
 <div id="app">
 
 <style>
-header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;border-bottom:1px solid var(--ln)}
-.brand{display:flex;align-items:center;gap:8px;font-family:"Black Han Sans",sans-serif;font-size:22px;white-space:nowrap;flex:none}
-.brand svg{width:26px;height:26px}
-#status{color:var(--mu);font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+header{grid-column:1/-1;display:flex;align-items:center;gap:4px;padding:0 10px;border-bottom:1px solid var(--ln)}
+.brand{display:flex;align-items:center;gap:7px;font-family:"Black Han Sans",sans-serif;font-size:20px;white-space:nowrap;flex:none;margin-right:10px}
+.brand svg{width:24px;height:24px}
+.menu{position:relative}
+.menu>button{height:32px;padding:0 10px;border-radius:6px;font-size:14px}
+.menu>button:hover,.menu.open>button{background:var(--pn2)}
+.drop{position:absolute;left:0;top:36px;min-width:220px;background:#fff;border:1px solid var(--ln);border-radius:10px;box-shadow:0 10px 30px rgba(0,0,0,.12);padding:5px;display:none;z-index:20}
+.menu.open .drop{display:block}
+.drop button{display:flex;justify-content:space-between;gap:16px;width:100%;text-align:left;padding:8px 10px;border-radius:6px;font-size:14px}
+.drop button:hover{background:var(--pn2)}
+.drop kbd{font:12px "IBM Plex Sans KR",sans-serif;color:var(--mu)}
+.drop hr{border:0;border-top:1px solid var(--ln);margin:4px 2px}
+#status{color:var(--mu);font-size:13px;display:flex;align-items:center;gap:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-left:8px}
 #status i{width:8px;height:8px;border-radius:50%;background:#c9c6c0;flex:none}
 #status.on i{background:#2fae5f}
 .sp{flex:1}
-.hb{height:36px;padding:0 12px;border-radius:8px;background:var(--pn2);border:1px solid var(--ln);white-space:nowrap}
+.hb{height:34px;padding:0 12px;border-radius:8px;background:var(--pn2);border:1px solid var(--ln);white-space:nowrap}
 .hb:hover{border-color:#bdb9b2}
 .hb.hot{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
 #roomChip{display:flex;align-items:center;gap:6px}
@@ -39,37 +48,68 @@ header{grid-column:1/-1;display:flex;align-items:center;gap:10px;padding:0 12px;
 #panelBtn{display:none}
 </style>
 <header>
-  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M10 20c3-6 6 2 12-6" fill="none" stroke="#e8553a" stroke-width="2.2" stroke-linecap="round"/></svg>도화지</div>
+  <div class="brand"><svg viewBox="0 0 32 32" aria-hidden="true"><rect x="5" y="6" width="22" height="20" rx="2" fill="#fff" stroke="#1d1d1f" stroke-width="2"/><path d="M10 20c3-6 6 2 12-6" fill="none" stroke="#e8553a" stroke-width="2.2" stroke-linecap="round"/></svg><span>도화지</span></div>
+  <div class="menu"><button>파일</button><div class="drop">
+    <button data-m="save">저장하기…<kbd>Ctrl+S</kbd></button><button data-m="png">PNG로 바로 저장</button><button data-m="psd">PSD로 저장 (레이어 유지)</button><hr>
+    <button data-m="open">작업 파일 열기</button><button data-m="img">이미지 넣기</button><hr><button data-m="newroom">새 방 만들기</button></div></div>
+  <div class="menu"><button>편집</button><div class="drop">
+    <button data-m="undo">되돌리기<kbd>Ctrl+Z</kbd></button><button data-m="redo">다시 하기<kbd>Ctrl+Shift+Z</kbd></button><hr>
+    <button data-m="selall">전체 선택<kbd>Ctrl+A</kbd></button><button data-m="selnone">선택 해제<kbd>Esc</kbd></button><button data-m="swap">주 색 ↔ 보조 색<kbd>X</kbd></button><hr>
+    <button data-m="clrlayer">이 레이어 비우기</button><button data-m="clrall">전체 비우기</button></div></div>
+  <div class="menu"><button>보기</button><div class="drop">
+    <button data-m="zin">확대<kbd>휠 ↑</kbd></button><button data-m="zout">축소<kbd>휠 ↓</kbd></button><button data-m="fit">화면에 맞추기<kbd>0</kbd></button><button data-m="z100">실제 크기 100%</button><hr>
+    <button data-m="flip">좌우 반전 보기<kbd>F</kbd></button><button data-m="grid">격자 보기</button></div></div>
+  <div class="menu"><button>레이어</button><div class="drop">
+    <button data-m="ladd">새 레이어</button><button data-m="ldup">레이어 복제</button><button data-m="lmerge">아래로 합치기</button><button data-m="ldel">레이어 삭제</button></div></div>
   <div id="status"><i></i><span id="stxt">준비 중</span></div>
   <div class="sp"></div>
-  <div id="roomChip" hidden><button class="hb" id="copyBtn" title="이 방 링크 복사">방 <span id="roomCode"></span><span class="wide"> · 링크 복사</span></button><button class="hb" id="newRoomBtn">새 방</button></div>
-  <button class="hb" id="imgBtn">이미지 넣기</button>
-  <input type="file" id="imgIn" accept="image/*" hidden>
+  <div id="roomChip" hidden><button class="hb" id="copyBtn" title="이 방 링크 복사">방 <span id="roomCode"></span><span class="wide"> · 링크 복사</span></button></div>
   <button class="hb hot" id="saveBtn">저장</button>
   <input type="file" id="workIn" accept=".dohwaji,.json,application/json" hidden>
-  <button class="hb" id="panelBtn" aria-label="패널 열기">설정</button>
+  <input type="file" id="imgIn" accept="image/*" hidden>
+  <button class="hb" id="panelBtn" aria-label="패널 열기">패널</button>
 </header>
 
 <style>
-nav{grid-row:2;border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 0;overflow-y:auto}
-nav button{width:44px;height:44px;flex:none;border-radius:10px;display:grid;place-items:center;color:#55524d}
+#ctx{grid-column:2/-1;display:flex;align-items:center;gap:14px;padding:0 12px;border-bottom:1px solid var(--ln);background:var(--pn2);overflow-x:auto;white-space:nowrap}
+#ctx h2{font-size:13px;font-weight:600;margin:0;flex:none}
+#opts{display:flex;align-items:center;gap:16px}
+#opts{flex:none}
+#opts>*{flex:none}
+#opts .rng{display:flex;align-items:center;gap:6px;margin:0;font-size:13px}
+#opts .rng input{width:110px;flex:none}
+#opts .rng label{flex:none}
+#opts .rng output{min-width:26px;color:var(--mu);font-size:12px}
+#opts .chk{margin:0}
+#opts .seg{margin:0;flex-wrap:nowrap}
+#opts .note{margin:0;font-size:12px;color:var(--mu)}
+#ctxCorner{grid-column:1;grid-row:2;border-bottom:1px solid var(--ln);border-right:1px solid var(--ln);background:var(--pn2);display:grid;place-items:center}
+#ctxCorner .pair{transform:scale(.8)}
+</style>
+<div id="ctxCorner"><div class="pair"><button id="c1" aria-label="주 색"></button><button id="c2" aria-label="보조 색 (X로 바꾸기)"></button></div></div>
+<div id="ctx"><h2 id="optTitle">브러시</h2><div id="opts"></div></div>
+
+<style>
+nav{grid-row:3;border-right:1px solid var(--ln);display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 0;overflow-y:auto}
+nav button{width:42px;height:42px;flex:none;border-radius:9px;display:grid;place-items:center;color:#55524d}
 nav button:hover{background:var(--pn2);color:var(--ink)}
 nav button.on{background:var(--acc);color:#fff}
-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-nav hr{width:28px;border:0;border-top:1px solid var(--ln);margin:5px 0;flex:none}
+nav svg{width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+nav hr{width:26px;border:0;border-top:1px solid var(--ln);margin:4px 0;flex:none}
 </style>
 <nav id="tools" aria-label="도구"></nav>
 
 <style>
-#stage{grid-row:2;position:relative;overflow:hidden;background:#efeeeb;touch-action:none}
-#view{position:absolute;inset:0;width:100%;height:100%;cursor:crosshair;display:block}
+#stage{grid-row:3;position:relative;overflow:hidden;background:#e9e8e5;touch-action:none}
+#view{position:absolute;inset:0;width:100%;height:calc(100% - 26px);cursor:crosshair;display:block}
 #view.pan{cursor:grab}
 #view.mv{cursor:move}
-#cursors{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+#cursors{position:absolute;inset:0 0 26px;pointer-events:none;overflow:hidden}
 .cur{position:absolute;left:0;top:0;display:flex;align-items:flex-start;gap:2px}
 .cur svg{width:16px;height:16px}
 .cur b{font-weight:600;font-size:12px;padding:1px 6px;border-radius:6px;color:#1d1d1f;margin-top:10px;white-space:nowrap}
-#zoomTag{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border:1px solid var(--ln);border-radius:8px;padding:4px 10px;font-size:13px;color:var(--mu)}
+#sbar{position:absolute;left:0;right:0;bottom:0;height:26px;display:flex;align-items:center;gap:14px;padding:0 10px;background:#fff;border-top:1px solid var(--ln);font-size:12px;color:var(--mu);white-space:nowrap;overflow:hidden}
+#sbar b{color:var(--ink);font-weight:600}
 #toast{position:absolute;left:50%;top:14px;transform:translateX(-50%);background:#fff;border:1px solid var(--ln);box-shadow:0 6px 20px rgba(0,0,0,.08);padding:8px 14px;border-radius:10px;font-size:13px;max-width:90%;opacity:0;transition:opacity .2s;pointer-events:none;z-index:3}
 #toast.show{opacity:1}
 #txtBox{position:absolute;display:none;min-width:120px;min-height:1.3em;background:rgba(255,255,255,.6);border:1px dashed #888;padding:0;margin:0;outline:none;resize:none;overflow:hidden;white-space:pre;line-height:1.2;z-index:2}
@@ -78,90 +118,108 @@ nav hr{width:28px;border:0;border-top:1px solid var(--ln);margin:5px 0;flex:none
   <canvas id="view"></canvas>
   <div id="cursors"></div>
   <textarea id="txtBox" rows="1" aria-label="글자 입력"></textarea>
-  <div id="zoomTag">100%</div>
+  <div id="sbar"><span><b id="zoomTag">100%</b></span><span>2400 × 1600</span><span id="posTag">–</span><span id="layTag"></span></div>
   <div id="toast" role="status"></div>
 </main>
 
 <style>
-aside{grid-row:2;border-left:1px solid var(--ln);overflow-y:auto;padding:12px 14px 28px;display:flex;flex-direction:column;gap:18px;background:#fff}
+aside{grid-row:3;border-left:1px solid var(--ln);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:#fff;min-height:0}
+.col{overflow-y:auto;padding:12px 12px 28px;display:flex;flex-direction:column;gap:16px;min-height:0}
+.col+.col{border-left:1px solid var(--ln)}
 aside h2{font-size:13px;font-weight:600;color:var(--mu);margin:0 0 8px}
-#sv{width:100%;height:140px;border-radius:8px;display:block;touch-action:none;cursor:crosshair}
-#hue{width:100%;height:16px;border-radius:8px;margin-top:8px;display:block;touch-action:none;cursor:pointer}
+#wheel{width:100%;max-width:236px;aspect-ratio:1;display:block;margin:0 auto;touch-action:none;cursor:crosshair}
 .crow{display:flex;gap:8px;align-items:center;margin-top:8px}
 .pair{position:relative;width:46px;height:40px;flex:none}
 .pair button{position:absolute;width:30px;height:30px;border-radius:7px;border:2px solid #fff;box-shadow:0 0 0 1px var(--ln)}
 #c1{left:0;top:0;z-index:1}#c2{right:0;bottom:0}
-#hex{flex:1;height:36px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
-.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:5px;margin-top:8px}
-.sw button{aspect-ratio:1;border-radius:6px;border:1px solid rgba(0,0,0,.12)}
-.presets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
-.presets button{height:34px;border-radius:8px;background:var(--pn2);border:1px solid var(--ln);font-size:13px}
-.presets button.on{border-color:var(--acc);font-weight:600;background:#fff}
-.rng{display:grid;grid-template-columns:76px minmax(0,1fr) 36px;align-items:center;gap:8px;margin-top:6px;font-size:13px}
+#hex{flex:1;height:34px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
+.sw{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:4px;margin-top:8px}
+.sw button{aspect-ratio:1;border-radius:5px;border:1px solid rgba(0,0,0,.12)}
+#brushes{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+#brushes button{border:1px solid var(--ln);border-radius:8px;background:var(--pn2);padding:4px 4px 3px;display:flex;flex-direction:column;align-items:center;gap:1px;font-size:12px}
+#brushes button.on{border-color:var(--acc);background:#fff;box-shadow:0 0 0 1px var(--acc)}
+#brushes canvas{width:100%;height:30px;display:block}
+.rng{display:grid;grid-template-columns:64px minmax(0,1fr) 34px;align-items:center;gap:6px;margin-top:6px;font-size:13px}
 .rng output{text-align:right;color:var(--mu)}
 input[type=range]{width:100%;accent-color:var(--acc);height:24px}
-.chk{display:flex;align-items:center;gap:8px;margin-top:8px;font-size:13px}
+.chk{display:flex;align-items:center;gap:6px;margin-top:8px;font-size:13px}
 .chk input{accent-color:var(--acc);width:18px;height:18px}
 .seg{display:flex;gap:4px;margin-top:8px;flex-wrap:wrap}
-.seg button{height:32px;padding:0 10px;border-radius:8px;background:var(--pn2);border:1px solid var(--ln);font-size:12px}
+.seg button{height:30px;padding:0 9px;border-radius:7px;background:var(--pn2);border:1px solid var(--ln);font-size:12px}
 .seg button.on{background:var(--acc);color:#fff;border-color:var(--acc)}
-.lbl{font-size:12px;color:var(--mu);margin-top:10px}
-#layers{display:flex;flex-direction:column;gap:4px}
+#layers{display:flex;flex-direction:column;gap:3px}
 .ly{display:flex;align-items:center;gap:2px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:2px}
 .ly.on{border-color:var(--acc);background:#fff}
-.ly .ib{width:34px;height:34px;display:grid;place-items:center;color:var(--mu);flex:none}
+.ly .ib{width:30px;height:34px;display:grid;place-items:center;color:var(--mu);flex:none}
 .ly .ib.off{opacity:.3}
-.ly .ib svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
-.ly .nm{flex:1;text-align:left;height:34px;font-size:13px;padding-left:4px}
-.ly canvas{width:40px;height:27px;border:1px solid var(--ln);border-radius:4px;background:#fff;flex:none}
-.small{height:32px;padding:0 10px;border-radius:8px;background:var(--pn2);border:1px solid var(--ln);font-size:12px;margin-top:6px}
-#me{width:100%;height:38px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
+.ly .ib svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round}
+.ly .nm{flex:1;text-align:left;height:34px;font-size:13px;padding-left:4px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ly canvas{width:42px;height:28px;border:1px solid var(--ln);border-radius:4px;background:#fff;flex:none}
+.lyb{display:flex;gap:3px;margin-top:6px}
+.lyb button{flex:1;height:30px;border-radius:7px;background:var(--pn2);border:1px solid var(--ln);display:grid;place-items:center}
+.lyb svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+select{height:30px;border:1px solid var(--ln);border-radius:7px;background:var(--pn2);padding:0 6px;font-size:14px;width:100%}
+#me{width:100%;height:36px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
 #people{list-style:none;margin:8px 0 0;padding:0;display:flex;flex-direction:column;gap:4px;font-size:13px}
 #people li{display:flex;align-items:center;gap:8px}
 #people li i{width:10px;height:10px;border-radius:50%;flex:none}
 #people li span{color:var(--mu)}
-#chat{height:130px;overflow-y:auto;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:4px}
+#chat{height:120px;overflow-y:auto;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:8px;font-size:13px;display:flex;flex-direction:column;gap:4px}
 #chat p{margin:0;overflow-wrap:anywhere}
 #chat p b{font-weight:600;margin-right:6px}
 #chatF{display:flex;gap:6px;margin-top:6px}
-#chatIn{flex:1;height:38px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
+#chatIn{flex:1;height:36px;background:var(--pn2);border:1px solid var(--ln);border-radius:8px;padding:0 10px;font-size:16px}
+#chatF .hb{padding:0 10px}
 .note{font-size:12px;color:var(--mu);margin:6px 0 0}
+@media (max-width:1180px){
+ #app{grid-template-columns:52px minmax(0,1fr) 280px}
+ aside{grid-template-columns:minmax(0,1fr);grid-auto-rows:max-content;align-content:start;overflow-y:auto}
+ .col{overflow:visible}.col+.col{border-left:0;border-top:1px solid var(--ln)}
+}
 @media (max-width:860px){
  #app{grid-template-columns:52px minmax(0,1fr)}
- aside{position:fixed;right:0;top:52px;bottom:0;width:min(310px,88vw);z-index:5;transform:translateX(100%);transition:transform .2s}
+ aside{position:fixed;right:0;top:90px;bottom:0;width:min(300px,88vw);z-index:5;transform:translateX(100%);transition:transform .2s}
  aside.open{transform:none;box-shadow:-10px 0 30px rgba(0,0,0,.12)}
- .wide{display:none}
- header{gap:6px;padding:0 8px}
+ .wide,#status,.menu:nth-of-type(5){display:none}
  #panelBtn{display:block}
- #imgBtn,#newRoomBtn,#status{display:none}
- nav button{width:42px;height:42px}
+ header{gap:2px;padding:0 6px}.brand{margin-right:2px}.brand span{display:none}
+ .menu>button{padding:0 7px}
 }
 </style>
 <aside id="panel">
+ <div class="col">
   <section>
     <h2>색</h2>
-    <canvas id="sv" width="268" height="140"></canvas>
-    <canvas id="hue" width="268" height="16"></canvas>
-    <div class="crow"><div class="pair"><button id="c1" aria-label="주 색"></button><button id="c2" aria-label="보조 색 (X로 바꾸기)"></button></div><input id="hex" maxlength="7" spellcheck="false" aria-label="색 코드"></div>
+    <canvas id="wheel" width="472" height="472"></canvas>
+    <div class="crow"><input id="hex" maxlength="7" spellcheck="false" aria-label="색 코드"></div>
     <div class="sw" id="sw"></div>
     <div class="sw" id="recent"></div>
   </section>
   <section>
-    <h2 id="optTitle">브러시</h2>
-    <div id="opts"></div>
+    <h2>브러시</h2>
+    <div id="brushes"></div>
   </section>
   <section>
     <h2>대칭 그리기</h2>
     <div class="seg" id="symSeg"></div>
   </section>
+ </div>
+ <div class="col">
   <section>
     <h2>레이어</h2>
+    <div class="rng" style="margin:0 0 4px"><label for="lbm">합성</label><select id="lbm"></select><span></span></div>
+    <div class="rng" style="margin:0 0 8px"><label for="lop">투명도</label><input type="range" id="lop" min="0" max="100" value="100"><output id="lopO">100</output></div>
     <div id="layers"></div>
-    <div class="seg" id="lyAct"><button data-a="add">+ 새 레이어</button><button data-a="dup">복제</button><button data-a="up" aria-label="위로">▲</button><button data-a="down" aria-label="아래로">▼</button><button data-a="merge">아래로 합치기</button><button data-a="del">삭제</button></div>
-    <div class="rng"><label for="lop">투명도</label><input type="range" id="lop" min="0" max="100" value="100"><output id="lopO">100</output></div>
-    <div class="rng"><label for="lbm">합성</label><select id="lbm" style="height:34px;border:1px solid var(--ln);border-radius:8px;background:var(--pn2);padding:0 6px;font-size:14px"></select><span></span></div>
-    <button class="small" id="layerClr">이 레이어 비우기</button> <button class="small" id="allClr">전체 비우기</button>
-    <p class="note">레이어 순서, 이름, 투명도, 합성 방식은 같이 그리는 사람 모두에게 똑같이 바뀌어요. 눈과 자물쇠는 내 화면에만 적용돼요. 선택된 레이어 이름을 한 번 더 누르면 이름을 바꿀 수 있어요.</p>
+    <div class="lyb" id="lyAct">
+      <button data-a="add" title="새 레이어"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg></button>
+      <button data-a="dup" title="레이어 복제"><svg viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M16 8V5a1 1 0 0 0-1-1H5a1 1 0 0 0-1 1v10a1 1 0 0 0 1 1h3"/></svg></button>
+      <button data-a="up" title="위로"><svg viewBox="0 0 24 24"><path d="M12 19V5M6 11l6-6 6 6"/></svg></button>
+      <button data-a="down" title="아래로"><svg viewBox="0 0 24 24"><path d="M12 5v14M6 13l6 6 6-6"/></svg></button>
+      <button data-a="merge" title="아래로 합치기"><svg viewBox="0 0 24 24"><path d="M7 4l5 5 5-5M12 9v11M5 20h14"/></svg></button>
+      <button data-a="del" title="레이어 삭제"><svg viewBox="0 0 24 24"><path d="M5 7h14M10 7V4h4v3M7 7l1 13h8l1-13"/></svg></button>
+    </div>
+    <p class="note">순서, 이름, 투명도, 합성은 모두에게 똑같이 바뀌어요. 눈과 자물쇠는 내 화면에만 적용돼요. 선택된 레이어 이름을 한 번 더 누르면 이름을 바꿀 수 있어요.</p>
+    <button class="hb" id="layerClr" hidden></button><button class="hb" id="allClr" hidden></button>
   </section>
   <section>
     <h2>같이 그리는 사람</h2>
@@ -173,10 +231,7 @@ input[type=range]{width:100%;accent-color:var(--acc);height:24px}
     <div id="chat" aria-live="polite"><p class="note" style="margin:0">채팅은 저장되지 않고, 지금 들어와 있는 사람끼리만 보여요.</p></div>
     <form id="chatF"><input id="chatIn" maxlength="200" placeholder="한마디" autocomplete="off"><button class="hb" type="submit">보내기</button></form>
   </section>
-  <section>
-    <h2>단축키</h2>
-    <p class="note" style="margin:0;line-height:1.7">B 브러시 · E 지우개 · G 채우기 · D 그라데이션 · I 스포이드(Alt+클릭) · L 직선 · R 사각형 · O 원 · T 글자 · M 선택 이동 · H 손(스페이스) · X 색 바꾸기 · [ ] 크기 · F 좌우 반전 보기 · 0 화면 맞춤 · Ctrl+Z 되돌리기 · Ctrl+A 전체 선택 · Esc 선택 해제</p>
-  </section>
+ </div>
 </aside>
 
 <style>
@@ -395,7 +450,7 @@ function render(){
     vg.strokeStyle='rgba(255,255,255,.9)';vg.beginPath();vg.arc(hover[0],hover[1],r+1,0,Math.PI*2);vg.stroke();
     vg.strokeStyle='rgba(0,0,0,.7)';vg.beginPath();vg.arc(hover[0],hover[1],r,0,Math.PI*2);vg.stroke();
   }
-  $('zoomTag').textContent=Math.round(z*100)+'%'+(flip?' · 반전':'');
+  $('zoomTag').textContent=Math.round(z*100)+'%'+(flip?' · 좌우 반전':'');$('layTag').textContent='레이어: '+(LY.get(cur)||{name:''}).name;
   placeCursors();
 }
 
@@ -435,7 +490,7 @@ function toggleFlip(){const c=stage.clientWidth/2,x=(c-ox)/z;flip=!flip;ox=c-z*(
 let prevTool='brush';
 function setTool(t){
   commitText();if(t==='pick'&&tool!=='pick')prevTool=tool;if(t!=='move'){sel=null;selecting=null}
-  tool=t;markTools();cv.classList.toggle('pan',t==='hand');cv.classList.toggle('mv',t==='move');drawOpts();dirty();
+  tool=t;markTools();cv.classList.toggle('pan',t==='hand');cv.classList.toggle('mv',t==='move');drawOpts();drawBrushes();dirty();
 }
 
 /* ===== 도구 옵션 ===== */
@@ -448,7 +503,7 @@ let preI=0;
 const R=(id,lab,min,max,v)=>`<div class="rng"><label for="${id}">${lab}</label><input type="range" id="${id}" min="${min}" max="${max}" value="${v}"><output id="${id}O">${v}</output></div>`;
 function drawOpts(){
   const o=$('opts');let h='',t='브러시';
-  if(tool==='brush'){h=`<div class="presets" id="presets">${PRE.map((p,i)=>`<button data-p="${i}" class="${i===preI?'on':''}">${p.n}</button>`).join('')}</div>`+R('size','크기',1,300,B.size)+R('op','불투명도',1,100,B.op)+R('hard','경도',0,100,B.hard)+R('min','최소 크기',0,100,B.min)+R('stab','손떨림 보정',0,100,B.stab)+`<label class="chk"><input type="checkbox" id="press" ${B.press?'checked':''}>펜 필압 쓰기</label>`}
+  if(tool==='brush'){t='브러시 · '+PRE[preI].n;h=R('size','크기',1,300,B.size)+R('op','불투명도',1,100,B.op)+R('hard','경도',0,100,B.hard)+R('min','최소 크기',0,100,B.min)+R('stab','손떨림 보정',0,100,B.stab)+`<label class="chk"><input type="checkbox" id="press" ${B.press?'checked':''}>펜 필압 쓰기</label>`}
   else if(tool==='eraser'){t='지우개';h=R('size','크기',1,300,B.size)+R('hard','경도',0,100,B.hard)+R('min','최소 크기',0,100,B.min)+R('stab','손떨림 보정',0,100,B.stab)}
   else if(tool==='fill'){t='채우기';h=R('tol','허용 범위',0,100,T.tol)+R('op','불투명도',1,100,B.op)+'<p class="note">지금 레이어의 선을 기준으로 채워요. 선과 색을 같은 레이어에 두세요.</p>'}
   else if(tool==='grad'){t='그라데이션';h=R('op','불투명도',1,100,B.op)+`<label class="chk"><input type="checkbox" id="gradT" ${T.gradT?'checked':''}>주 색에서 투명으로</label><p class="note">끌어서 방향을 정해요. 꺼져 있으면 주 색에서 보조 색으로 이어져요.</p>`}
@@ -463,11 +518,19 @@ $('opts').addEventListener('input',e=>{const id=e.target.id,v=+e.target.value;
   if(id==='press'){B.press=e.target.checked;return}if(id==='gradT'){T.gradT=e.target.checked;return}if(id==='fillShape'){T.fillShape=e.target.checked;return}
   if(id in B)B[id]=v;else if(id in T)T[id]=v;const out=$(id+'O');if(out)out.textContent=v;dirty()});
 $('opts').addEventListener('click',e=>{
-  const p=e.target.closest('[data-p]');if(p){preI=+p.dataset.p;const q=PRE[preI];Object.assign(B,{size:q.size,op:q.op,hard:q.hard,min:q.min,st:q.st,bl:q.bl});drawOpts();dirty();return}
   const f=e.target.closest('[data-f]');if(f){T.font=+f.dataset.f;drawOpts();return}
   if(e.target.id==='selAll'){sel={x:0,y:0,w:W,h:H};dirty()}if(e.target.id==='selNone'){sel=null;dirty()}
 });
 function setSize(v){v=Math.max(1,Math.min(300,v));if(tool==='text')T.fsize=Math.max(12,v);else if(['line','rect','ellipse'].includes(tool))T.lineW=Math.min(120,v);else B.size=v;drawOpts();dirty()}
+function drawBrushes(){
+  const box=$('brushes');box.textContent='';
+  PRE.forEach((q,i)=>{const b=document.createElement('button');b.dataset.p=i;if(i===preI&&tool==='brush')b.className='on';
+    const c=mk(240,60);const s={k:'b',c:'#1d1d1f',s:Math.min(q.size,26)*(q.st==='c'?1:1.1),o:q.op/100,h:q.hard/100,m:q.min/100,st:q.st,bl:q.bl,sym:0,p:[]};
+    for(let k=0;k<=40;k++){const t=k/40;s.p.push(18+t*204,30+Math.sin(t*Math.PI*2)*12,Math.round(20+80*Math.sin(t*Math.PI)))}
+    const tmp=mk(240,60);new Ren(s,tmp).run();const g=c.getContext('2d');g.globalAlpha=s.o;g.drawImage(tmp,0,0);
+    b.append(c,q.n);box.append(b)});
+}
+$('brushes').addEventListener('click',e=>{const p=e.target.closest('[data-p]');if(!p)return;preI=+p.dataset.p;const q=PRE[preI];Object.assign(B,{size:q.size,op:q.op,hard:q.hard,min:q.min,st:q.st,bl:q.bl});if(tool!=='brush')setTool('brush');else{drawOpts();drawBrushes()}dirty()});
 const SYM=['없음','좌우','상하','네 방향'];
 function drawSym(){$('symSeg').innerHTML=SYM.map((n,i)=>`<button data-s="${i}" class="${i===sym?'on':''}">${n}</button>`).join('')}
 $('symSeg').addEventListener('click',e=>{const b=e.target.closest('[data-s]');if(b){sym=+b.dataset.s;drawSym();dirty()}});drawSym();
@@ -477,23 +540,30 @@ function rgbHsv(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min
   if(d){h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;if(h<0)h+=360}return[h,mx?d/mx:0,mx]}
 function hsvHex(h,s,v){const f=n=>{const k=(n+h/60)%6;return Math.round((v-v*s*Math.max(0,Math.min(k,4-k,1)))*255)};return rgbHex(f(5),f(3),f(1))}
 let hsv=[0,0,.11];
-const sv=$('sv'),svx=sv.getContext('2d'),hue=$('hue'),hx=hue.getContext('2d');
+const wh=$('wheel'),wx=wh.getContext('2d'),WR=wh.width/2,RO=WR-4,RI=WR-34,SQ=RI*1.38;
+const ring=(()=>{const c=mk(wh.width,wh.height),g=c.getContext('2d');for(let a=0;a<360;a+=.5){g.strokeStyle=`hsl(${a},100%,50%)`;g.lineWidth=RO-RI;g.beginPath();g.arc(WR,WR,(RO+RI)/2,(a-90.6)*Math.PI/180,(a-89.4)*Math.PI/180);g.stroke()}return c})();
 function drawPicker(){
-  const w=sv.width,h=sv.height;svx.fillStyle=hsvHex(hsv[0],1,1);svx.fillRect(0,0,w,h);
-  let g=svx.createLinearGradient(0,0,w,0);g.addColorStop(0,'#fff');g.addColorStop(1,'rgba(255,255,255,0)');svx.fillStyle=g;svx.fillRect(0,0,w,h);
-  g=svx.createLinearGradient(0,0,0,h);g.addColorStop(0,'rgba(0,0,0,0)');g.addColorStop(1,'#000');svx.fillStyle=g;svx.fillRect(0,0,w,h);
-  const x=hsv[1]*w,y=(1-hsv[2])*h;svx.lineWidth=2;svx.strokeStyle='#000';svx.beginPath();svx.arc(x,y,7,0,7);svx.stroke();svx.strokeStyle='#fff';svx.beginPath();svx.arc(x,y,5.5,0,7);svx.stroke();
-  const hw=hue.width,hh=hue.height,hg=hx.createLinearGradient(0,0,hw,0);for(let i=0;i<=6;i++)hg.addColorStop(i/6,`hsl(${i*60},100%,50%)`);hx.fillStyle=hg;hx.fillRect(0,0,hw,hh);
-  const hp=hsv[0]/360*hw;hx.strokeStyle='#fff';hx.lineWidth=3;hx.strokeRect(hp-3,1,6,hh-2);
+  const g=wx;g.clearRect(0,0,wh.width,wh.height);g.drawImage(ring,0,0);
+  const x0=WR-SQ/2,y0=WR-SQ/2;g.fillStyle=hsvHex(hsv[0],1,1);g.fillRect(x0,y0,SQ,SQ);
+  let gr=g.createLinearGradient(x0,0,x0+SQ,0);gr.addColorStop(0,'#fff');gr.addColorStop(1,'rgba(255,255,255,0)');g.fillStyle=gr;g.fillRect(x0,y0,SQ,SQ);
+  gr=g.createLinearGradient(0,y0,0,y0+SQ);gr.addColorStop(0,'rgba(0,0,0,0)');gr.addColorStop(1,'#000');g.fillStyle=gr;g.fillRect(x0,y0,SQ,SQ);
+  const a=(hsv[0]-90)*Math.PI/180,hr=(RO+RI)/2;g.lineWidth=4;g.strokeStyle='#fff';g.beginPath();g.arc(WR+Math.cos(a)*hr,WR+Math.sin(a)*hr,13,0,7);g.stroke();g.lineWidth=1.5;g.strokeStyle='#000';g.beginPath();g.arc(WR+Math.cos(a)*hr,WR+Math.sin(a)*hr,15.5,0,7);g.stroke();
+  const px=x0+hsv[1]*SQ,py=y0+(1-hsv[2])*SQ;g.lineWidth=4;g.strokeStyle='#fff';g.beginPath();g.arc(px,py,10,0,7);g.stroke();g.lineWidth=1.5;g.strokeStyle='#000';g.beginPath();g.arc(px,py,12.5,0,7);g.stroke();
 }
+let wMode=null;
+function wheelAt(e,start){const r=wh.getBoundingClientRect(),k=wh.width/r.width,x=(e.clientX-r.left)*k,y=(e.clientY-r.top)*k,dx=x-WR,dy=y-WR,d=Math.hypot(dx,dy);
+  if(start)wMode=d>=RI-6?'h':(Math.abs(dx)<=SQ/2+8&&Math.abs(dy)<=SQ/2+8?'s':null);
+  if(wMode==='h'){hsv[0]=(Math.atan2(dy,dx)*180/Math.PI+90+360)%360}
+  else if(wMode==='s'){hsv[1]=Math.min(1,Math.max(0,(dx+SQ/2)/SQ));hsv[2]=1-Math.min(1,Math.max(0,(dy+SQ/2)/SQ))}else return;
+  setColor(hsvHex(...hsv),true)}
+wh.addEventListener('pointerdown',e=>{wh.setPointerCapture(e.pointerId);wheelAt(e,true)});
+wh.addEventListener('pointermove',e=>{if(wh.hasPointerCapture(e.pointerId))wheelAt(e,false)});
 function setColor(h,fromPick){
   c1=h.toLowerCase();$('c1').style.background=c1;$('c2').style.background=c2;if(document.activeElement!==$('hex'))$('hex').value=c1;
   if(!fromPick){const v=rgbHsv(...hexRgb(c1));hsv=v[1]>0?v:[hsv[0],0,v[2]]}drawPicker();
 }
 function swapC(){const t=c1;c1=c2;c2=t;setColor(c1)}
 function drag(el,fn){el.addEventListener('pointerdown',e=>{el.setPointerCapture(e.pointerId);fn(e);const mv=ev=>fn(ev),up=()=>{el.removeEventListener('pointermove',mv);el.removeEventListener('pointerup',up)};el.addEventListener('pointermove',mv);el.addEventListener('pointerup',up)})}
-drag(sv,e=>{const r=sv.getBoundingClientRect();hsv[1]=Math.min(1,Math.max(0,(e.clientX-r.left)/r.width));hsv[2]=1-Math.min(1,Math.max(0,(e.clientY-r.top)/r.height));setColor(hsvHex(...hsv),true)});
-drag(hue,e=>{const r=hue.getBoundingClientRect();hsv[0]=Math.min(359.9,Math.max(0,(e.clientX-r.left)/r.width*360));setColor(hsvHex(...hsv),true)});
 $('hex').addEventListener('input',e=>{let v=e.target.value.trim();if(v[0]!=='#')v='#'+v;if(HEX.test(v))setColor(v)});
 $('c2').onclick=swapC;$('c1').onclick=()=>$('hex').focus();
 const SW=['#1d1d1f','#ffffff','#8a8580','#4a3a32','#7a1f12','#d64532','#ff7a3d','#ffb347','#ffd86b','#f2a7c3','#9b6dff','#2f6fed','#4cc3e0','#2e9e5b','#a7d46f','#e8d5b5'];
@@ -530,7 +600,8 @@ $('lop').addEventListener('change',e=>{const id=cur,v=e.target.value/100;changeM
 $('lbm').innerHTML=BLENDS.map(b=>`<option value="${b[0]}">${b[1]}</option>`).join('');
 $('lbm').addEventListener('change',e=>{const id=cur,v=e.target.value;changeMeta(l=>{const x=l.find(x=>x.id===id);if(x)x.bm=v})});
 function copyOps(from,to,tBase){const a=[...ops.values()].filter(s=>s.L===from).sort(cmp);a.forEach((s,i)=>{const n={...s,id:rid(),L:to,t:tBase==null?s.t:tBase+i};if(addOp(n))net.put(n)});return a}
-$('lyAct').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=LORD.indexOf(cur);
+$('lyAct').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(b)lyAct(b.dataset.a)});
+function lyAct(a){const i=LORD.indexOf(cur);
   if(a==='add'){if(LORD.length>=MAXL)return toast('레이어는 '+MAXL+'장까지예요');const id=rid().slice(-12);changeMeta(l=>l.splice(i+1,0,{id,n:'레이어 '+(l.length+1),op:1,bm:'normal'}));cur=id;drawLayers()}
   else if(a==='dup'){if(LORD.length>=MAXL)return toast('레이어는 '+MAXL+'장까지예요');const id=rid().slice(-12),src=cur,L=LYR(cur);changeMeta(l=>l.splice(i+1,0,{id,n:L.name+' 복사',op:L.op,bm:L.bm}));copyOps(src,id,null);cur=id;drawLayers()}
   else if(a==='up'||a==='down'){const j=a==='up'?i+1:i-1;if(j<0||j>=LORD.length)return;changeMeta(l=>{const t=l[i];l[i]=l[j];l[j]=t})}
@@ -538,7 +609,7 @@ $('lyAct').addEventListener('click',e=>{const b=e.target.closest('[data-a]');if(
     ask(`'${U.name}'를 '${D.name}'에 합칠까요?`,'위 레이어의 그림이 아래 레이어로 옮겨져요. 위 레이어의 투명도와 합성 방식은 사라져요.',()=>{const old=copyOps(up,dn,Date.now());wipeIds(old.map(s=>s.id));changeMeta(l=>{const k=l.findIndex(x=>x.id===up);if(k>=0)l.splice(k,1)});cur=dn;drawLayers()},'합치기')}
   else if(a==='del'){if(LORD.length<=1)return toast('레이어가 하나는 있어야 해요');const id=cur,L=LYR(id);
     ask(`'${L.name}'를 지울까요?`,'이 레이어와 그 안의 그림이 같이 그리는 사람 모두에게서 지워져요.',()=>{wipe(s=>s.L===id);changeMeta(l=>{const k=l.findIndex(x=>x.id===id);if(k>=0)l.splice(k,1)});drawLayers()},'지우기')}
-});
+}
 drawLayers();
 
 /* ===== 알림, 확인 ===== */
@@ -615,7 +686,7 @@ cv.addEventListener('pointermove',e=>{
   if(pinch&&ptrs.size===2){const [a,b]=[...ptrs.values()];const dd=Math.hypot(a[0]-b[0],a[1]-b[1]),c=[(a[0]+b[0])/2,(a[1]+b[1])/2];
     const nz=Math.min(16,Math.max(.05,pinch.z*dd/pinch.d));ox=c[0]-(pinch.c[0]-pinch.ox)/pinch.z*nz;oy=c[1]-(pinch.c[1]-pinch.oy)/pinch.z*nz;z=nz;dirty();return}
   if(e.pointerType!=='touch'){hover=lp;dirty()}
-  const [x,y]=toDoc(lp[0],lp[1]);net.cursor(Math.round(x),Math.round(y));
+  const [x,y]=toDoc(lp[0],lp[1]);net.cursor(Math.round(x),Math.round(y));$('posTag').textContent=(x>=0&&y>=0&&x<W&&y<H)?`${Math.round(x)}, ${Math.round(y)}`:'–';
   if(panning){ox=panning.ox+e.clientX-panning.x;oy=panning.oy+e.clientY-panning.y;dirty();return}
   if(shapeStart){const s=shapeOp(shapeStart,[x,y],e.shiftKey);wg.clearRect(0,0,W,H);wg.save();s.k==='g'?drawGrad(wg,s):drawShape(wg,s);wg.restore();shapeWet={s,cv:wetC};dirty();return}
   if(selecting){selecting.x=Math.max(0,Math.min(selecting.x0,x));selecting.y=Math.max(0,Math.min(selecting.y0,y));selecting.w=Math.min(W,Math.max(selecting.x0,x))-selecting.x;selecting.h=Math.min(H,Math.max(selecting.y0,y))-selecting.y;dirty();return}
@@ -666,7 +737,7 @@ async function commitText(){
 document.fonts&&document.fonts.ready.then(()=>{for(const i of LY.keys())if([...ops.values()].some(s=>s.L===i&&s.k==='x'))rebuildQ(i)});
 
 /* ===== 이미지 넣기 ===== */
-$('imgBtn').onclick=()=>{if(!locked())$('imgIn').click()};
+const pickImage=()=>{if(!locked())$('imgIn').click()};
 $('imgIn').addEventListener('change',async e=>{
   const f=e.target.files[0];e.target.value='';if(!f)return;
   const url=URL.createObjectURL(f),im=new Image();
@@ -725,12 +796,25 @@ $('workIn').addEventListener('change',async e=>{const f=e.target.files[0];e.targ
 });
 $('imgClose').onclick=()=>$('imgDlg').close();
 
+/* ===== 메뉴 ===== */
+const MENU={save:()=>$('saveDlg').showModal(),png:()=>SAVE.png(),psd:()=>SAVE.psd(),open:()=>SAVE.open(),img:()=>pickImage(),
+  newroom:()=>{if(ART){toast('여기서는 방이 하나예요. 깃허브 주소에서 새 방을 만들 수 있어요.');return}location.hash=Math.random().toString(36).slice(2,8)},
+  undo:()=>undo(),redo:()=>redoF(),selall:()=>{setTool('move');sel={x:0,y:0,w:W,h:H};dirty()},selnone:()=>{sel=null;dirty()},swap:()=>swapC(),
+  clrlayer:()=>$('layerClr').click(),clrall:()=>$('allClr').click(),
+  zin:()=>ACT['@zin'](),zout:()=>ACT['@zout'](),fit:()=>fit(),z100:()=>zoomAt(1/z,stage.clientWidth/2,stage.clientHeight/2),flip:()=>toggleFlip(),grid:()=>ACT['@grid'](),
+  ladd:()=>lyAct('add'),ldup:()=>lyAct('dup'),lmerge:()=>lyAct('merge'),ldel:()=>lyAct('del')};
+document.querySelectorAll('.menu').forEach(m=>{const b=m.firstElementChild;
+  b.addEventListener('click',e=>{e.stopPropagation();const o=m.classList.contains('open');document.querySelectorAll('.menu.open').forEach(x=>x.classList.remove('open'));if(!o)m.classList.add('open')});
+  b.addEventListener('pointerenter',()=>{if(document.querySelector('.menu.open')&&!m.classList.contains('open')){document.querySelectorAll('.menu.open').forEach(x=>x.classList.remove('open'));m.classList.add('open')}})});
+document.addEventListener('click',e=>{const it=e.target.closest('.drop [data-m]');document.querySelectorAll('.menu.open').forEach(x=>x.classList.remove('open'));if(it&&MENU[it.dataset.m])MENU[it.dataset.m]()});
+
 /* ===== 키보드 ===== */
 addEventListener('keydown',e=>{
   if(e.target.closest('input,textarea'))return;
   const k=e.key.toLowerCase(),mod=e.ctrlKey||e.metaKey;
   if(mod&&k==='z'){e.preventDefault();e.shiftKey?redoF():undo();return}
   if(mod&&k==='y'){e.preventDefault();redoF();return}
+  if(mod&&k==='s'){e.preventDefault();$('saveDlg').showModal();return}
   if(mod&&k==='a'){e.preventDefault();setTool('move');sel={x:0,y:0,w:W,h:H};dirty();return}
   if(mod)return;
   if(e.code==='Space'){if(!spaceDown){spaceDown=true;cv.classList.add('pan')}e.preventDefault();return}
@@ -851,7 +935,6 @@ function p2pNet(){
   if(code.length<4){code=Math.random().toString(36).slice(2,8);history.replaceState(null,'','#'+code)}
   $('roomChip').hidden=false;$('roomCode').textContent=code;
   $('copyBtn').onclick=async()=>{try{await navigator.clipboard.writeText(location.href);toast('링크를 복사했어요. 친구에게 보내 주세요.')}catch(e){toast('주소창의 링크를 복사해서 보내 주세요')}};
-  $('newRoomBtn').onclick=()=>{location.hash=Math.random().toString(36).slice(2,8);location.reload()};
   addEventListener('hashchange',()=>location.reload());
   const HOST='dohwaji-v1-'+code,KEY='room:'+code;
   let peer=null,isHost=false,hostConn=null,myId='',retry=0,alive=true;
@@ -937,7 +1020,7 @@ function p2pNet(){
 }
 
 const net=ART?artNet():p2pNet();
-setColor(c1);drawOpts();markTools();drawPeople();
+setColor(c1);drawOpts();drawBrushes();markTools();drawPeople();
 }
 </script>
 </body>
