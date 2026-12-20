@@ -771,6 +771,7 @@ footer strong{color:var(--ink)}
 <style>.gp{margin:10px 0;border-top:1px solid var(--rule)}.gp>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:52px;padding:8px 2px;font:700 19px/1.4 "Noto Serif KR",serif}.gp>summary::-webkit-details-marker{display:none}.gp>summary::after{content:"+";font:400 24px "Noto Sans KR",sans-serif;color:var(--red);flex:none}.gp[open]>summary::after{content:"\2212"}.gp>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}.gpb{padding:4px 0 16px}.gth{margin:26px 0 0}.th{font:700 14px "Noto Sans KR",sans-serif!important;letter-spacing:.12em;color:var(--red);margin:0 0 2px!important;padding-bottom:6px;border-bottom:2px solid var(--ink)}.gpWrap{max-width:980px}</style>
 <style>.stampBox{display:flex;gap:18px;align-items:center;margin:6px 0 22px;padding:16px;border:1px solid var(--rule);border-radius:10px}.stI{flex:none;line-height:0}.stI svg{display:block}.stT h3{font:700 19px "Noto Serif KR",serif;margin:0 0 6px}.stT p{margin:3px 0;font-size:15px;line-height:1.7}.stT small{display:block;margin-top:6px;color:var(--mute);font-size:13px;line-height:1.6}@media(max-width:560px){.stampBox{flex-direction:column;text-align:left;align-items:flex-start}.stI svg{width:120px;height:120px}}.eband{max-width:420px;margin:30px auto 6px;opacity:.9}.eband svg{display:block}@media(prefers-reduced-motion:no-preference){.eband{animation:none}}</style>
 <style>.plBox{max-width:760px}.plBox small{font-weight:400;color:#6b6258;font-size:.8em;margin-left:6px}.plHd{display:flex;gap:12px;align-items:center;margin:4px 0 10px}.plHd p{margin:0}.plCmp{width:46px;height:46px;flex:none}.plSvg{display:block;width:100%;max-width:640px;height:auto;margin:6px auto;font-family:inherit}.plLg{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:.85rem;margin:6px 0 10px;color:#3d372f}.plLg span::before{content:"";display:inline-block;width:14px;height:10px;margin-right:6px;vertical-align:-1px}.lg1::before{border:1.5px dashed #b5402c}.lg2::before{background:#fbefc2;border:1px solid #3d372f}.lg3::before{height:3px!important;background:#7fa7c0;vertical-align:3px!important}.pl3{margin:8px 0;padding-left:1.1em}.pl3 li{margin:6px 0;line-height:1.7}</style>
+<style>.rxd>summary,.hpd>summary{cursor:pointer;list-style:none;display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:48px;font:900 19px/1.4 "Noto Serif KR",serif;color:var(--red)}.hpd>summary{font:700 16px/1.4 "Noto Sans KR",sans-serif;color:var(--ink);min-height:44px;border-top:1px solid var(--rule);margin-top:6px}.rxd>summary::-webkit-details-marker,.hpd>summary::-webkit-details-marker{display:none}.rxd>summary::after,.hpd>summary::after{content:"+";font:400 24px/1 sans-serif;color:var(--red)}.rxd[open]>summary::after,.hpd[open]>summary::after{content:"\2212"}.rxd>summary:focus-visible,.hpd>summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}.rx{padding-top:4px}</style>
 <script>
 /*!
  * html2canvas 1.4.1 <https://html2canvas.hertzen.com>
@@ -3286,6 +3287,7 @@ function render(o){
 
   renderSum(A,tt);renderEasy(A);renderCmp(A,o);renderStudy(A);
   renderHist(A);renderLove(A);renderMate(A);renderPast(A);renderDeep(A);$('nm2').value=$('nm').value;renderName(A);renderReal(A);renderMoney(A);renderStamp(A);renderBands(A);renderLook(A);renderSong(A);renderHome(A);renderLoveX(A);$('fr2').innerHTML=frHTML(A);renderCharm(A);renderGuard(A);renderRein(A);renderCrown(A);renderAuthor(A);renderFaith(A);renderStream(A);renderFamily(A);plainify();
+  compactAll();
   $('mres').innerHTML='';if($('frRes'))$('frRes').innerHTML='';
   const T2=calc({y:now.getFullYear(),m:now.getMonth()+1,d:now.getDate(),noTime:true,lon:null,ziMode:'whole',male:true});
   $('signD').textContent=`${GK[T2.pil[3]%10]}${JK[T2.pil[3]%12]}년 ${now.getMonth()+1}월 ${now.getDate()}일, 단자를 받아 읽고 적네`;
@@ -4420,6 +4422,15 @@ function groupBlocks(secId,themes,openN){
   if(themes){themes.forEach(th=>{const bs=blocks.filter(b=>th.k.some(p=>b.h.textContent.trim().startsWith(p)));if(!bs.length)return;const g=document.createElement('div');g.className='gth';const h=document.createElement('h3');h.className='th';h.textContent=th.t;g.appendChild(h);bs.forEach((b,i)=>{used.add(b);g.appendChild(mk(b,i===0));});anchor.appendChild(g);});
     blocks.filter(b=>!used.has(b)).forEach(b=>anchor.appendChild(mk(b,false)));}
   else blocks.forEach((b,i)=>anchor.appendChild(mk(b,i<(openN||2))));
+}
+
+function compactAll(){
+  /* 길어서 보기 힘든 칸을 접어 두고 첫 칸만 펼침 */
+  document.querySelectorAll('#real .rx').forEach((rx,i)=>{if(rx.dataset.c)return;rx.dataset.c='1';const h=rx.querySelector('h4'),dl=rx.querySelector('dl');if(!h||!dl)return;const d=document.createElement('details');d.className='rxd';if(i<2)d.open=true;const s=document.createElement('summary');s.textContent=h.textContent;d.appendChild(s);d.appendChild(dl);h.remove();rx.appendChild(d);});
+  document.querySelectorAll('#hist .hp:not(.hv)').forEach((hp,i)=>{if(hp.dataset.c)return;hp.dataset.c='1';const hb=hp.querySelector('.hb');if(!hb)return;const d=document.createElement('details');d.className='hpd';if(i<1)d.open=true;const s=document.createElement('summary');s.textContent='이 사람과 견줘 보기';d.appendChild(s);hb.parentNode.insertBefore(d,hb);d.appendChild(hb);});
+  document.querySelectorAll('#s-love details.gp').forEach((d,i)=>{d.open=i===0;});
+  ['s-money','s-deep','s-look','s-song'].forEach(id=>document.querySelectorAll('#'+id+' details.gp').forEach((d,i)=>{d.open=i===0;}));
+  const cn=document.getElementById('cmpN');if(cn&&!cn.dataset.w){cn.dataset.w='1';const d=document.createElement('details');d.className='hpd';const s=document.createElement('summary');s.textContent='약점과 100명 견주기 더 보기';d.appendChild(s);cn.parentNode.insertBefore(d,cn);d.appendChild(cn);}
 }
 function groupAll(){
   groupBlocks('s-love',[{t:'운세와 때',k:['올해','앞으로 열 해']},{t:'사랑과 사람',k:['매력','연애·배우자운','배우자는','가족과 나']},{t:'나를 지켜 주는 것',k:['나를 지키는','잘 맞는 종교','이름 풀이']},{t:'다른 세계의 나',k:['전생에는','닮은 캐릭터','다른 세계에서','왕이었다면','이야기를 쓴다면','인터넷 방송']}]);
