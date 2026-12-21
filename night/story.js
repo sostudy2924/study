@@ -10,7 +10,7 @@ const STORY = {
     unread: '여덟 명인데\n왜 아무도 안 읽지?',
     midnight: '12월 24일 0:00',
     from: '성아',
-    link: '네가 말한 대로 만들어놨어.\n얼른 와!',
+    link: '서희야 이거 눌러봐!!',
   },
   // [그림, 글]  그림: door box note stones prints snow
   intro: [
