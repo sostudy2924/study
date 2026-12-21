@@ -51,7 +51,7 @@ button:active{background:#ffe08a}button:focus-visible{outline:3px solid #ffe08a;
 <section id="end" hidden><div><h1></h1><p></p><ul id="wl"></ul><button id="re">처음부터 다시</button></div></section>
 <section id="cover"><div id="talk"></div><canvas id="pic" width="96" height="60" hidden></canvas><p id="ct" hidden></p><button hidden>다음</button><button id="prev" hidden>이전</button></section>
 </main>
-<script src="story.js?v=2"></script>
+<script src="story.js?v=3"></script>
 <script>
 {
 const A={"pcalm0":[0,0,128,150],"pcalm1":[129,0,128,150],"pblink0":[258,0,128,150],"pblink1":[387,0,128,150],"psmile0":[516,0,128,150],"psmile1":[645,0,128,150],"pjoy0":[774,0,128,150],"pjoy1":[0,151,128,150],"pwow0":[129,151,128,150],"pwow1":[258,151,128,150],"pworry0":[387,151,128,150],"pworry1":[516,151,128,150],"tree":[645,151,112,140],"pine":[758,151,44,58],"tart":[803,151,44,46],"f지우":[848,151,28,40],"b지우":[877,151,28,40],"f은빈":[906,151,28,40],"b은빈":[935,151,28,40],"f도원":[964,151,28,40],"b도원":[993,151,28,40],"f하은":[0,302,28,40],"b하은":[29,302,28,40],"f예진":[58,302,28,40],"b예진":[87,302,28,40],"f민서":[116,302,28,40],"b민서":[145,302,28,40],"f유진":[174,302,28,40],"b유진":[203,302,28,40],"f성아":[232,302,28,40],"b성아":[261,302,28,40],"bracelet":[290,302,46,40],"snowman":[337,302,28,34],"lamp":[366,302,14,34],"hd0":[381,302,24,32],"hd1":[406,302,24,32],"hd2":[431,302,24,32],"hd3":[456,302,24,32],"hr0":[481,302,24,32],"hr1":[506,302,24,32],"hr2":[531,302,24,32],"hr3":[556,302,24,32],"hu0":[581,302,24,32],"hu1":[606,302,24,32],"hu2":[631,302,24,32],"hu3":[656,302,24,32],"hb":[681,302,24,32],"box":[706,302,32,30],"boxo":[739,302,32,30],"ice0":[772,302,26,30],"ice1":[799,302,26,30],"shk":[826,302,28,24],"sign":[855,302,20,22],"boxs":[876,302,20,18],"lan":[897,302,11,17],"star":[909,302,17,17],"s0":[927,302,9,13],"s1":[937,302,9,13],"s2":[947,302,9,13]};
@@ -214,7 +214,7 @@ function pic(n){const p=$('#pic').getContext('2d'),r=(c,x,y,w,h)=>{p.fillStyle=c
   if(n==='note'||n==='stones'){r('#403543',0,0,96,60);r('#2a222d',16,8,68,46);r('#f6efe2',14,5,68,46);
     if(n==='note'){[[22,13,40],[22,21,30],[22,33,46],[22,41,24]].forEach(a=>r('#6d5f63',a[0],a[1],a[2],2));}
     else{const a=A.bracelet;p.drawImage(S,...a,25,8,a[2],a[3]);for(let i=0;i<6;i++){r('#2f9fbe',24+i*8,44,5,5);r('#8fe0ec',25+i*8,45,2,2)}}}
-  if(n==='snow'){night();feet(17);fl(46);s('pine',-12,-6);s('pine',66,-10)}}
+  if(n==='snow'){night();feet(17);fl(46);s('pine',-12,-6);s('pine',66,-10);s('hd0',36,25)}}
 let ci=-1;
 // 인트로 한 장 보여주기. -1이면 카톡 화면
 const page=()=>{const c=ci<0;$('#talk').hidden=!c;$('#ct').hidden=$('#pic').hidden=$('#prev').hidden=c;if(c){cb.textContent='눌러보기';return}$('#ct').textContent=STORY.intro[ci][1];pic(STORY.intro[ci][0]);cb.textContent=ci<STORY.intro.length-1?'다음':'올라가 본다'};
