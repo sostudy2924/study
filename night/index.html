@@ -51,7 +51,7 @@ button:active{background:#ffe08a}button:focus-visible{outline:3px solid #ffe08a;
 <section id="end" hidden><div><h1></h1><p></p><img id="ph" alt="트리 앞에서 아홉 명이 같이 찍은 사진"><ul id="wl"></ul><button id="re">처음부터 다시</button></div></section>
 <section id="cover"><div id="talk"></div><canvas id="pic" width="96" height="60" hidden></canvas><p id="ct" hidden></p><button hidden>다음</button><button id="prev" hidden>이전</button></section>
 </main>
-<script src="story.js?v=4"></script>
+<script src="story.js?v=5"></script>
 <script>
 {
 const A={"pcalm0":[0,0,128,150],"pcalm1":[129,0,128,150],"pblink0":[258,0,128,150],"pblink1":[387,0,128,150],"psmile0":[516,0,128,150],"psmile1":[645,0,128,150],"pjoy0":[774,0,128,150],"pjoy1":[0,151,128,150],"pwow0":[129,151,128,150],"pwow1":[258,151,128,150],"pworry0":[387,151,128,150],"pworry1":[516,151,128,150],"photo":[645,151,164,142],"tree":[810,151,112,140],"pine":[923,151,44,58],"tart":[968,151,44,46],"f지우":[0,302,28,40],"b지우":[29,302,28,40],"f은빈":[58,302,28,40],"b은빈":[87,302,28,40],"f도원":[116,302,28,40],"b도원":[145,302,28,40],"f하은":[174,302,28,40],"b하은":[203,302,28,40],"f예진":[232,302,28,40],"b예진":[261,302,28,40],"f민서":[290,302,28,40],"b민서":[319,302,28,40],"f유진":[348,302,28,40],"b유진":[377,302,28,40],"f성아":[406,302,28,40],"b성아":[435,302,28,40],"bracelet":[464,302,46,40],"snowman":[511,302,28,34],"lamp":[540,302,14,34],"hd0":[555,302,24,32],"hd1":[580,302,24,32],"hd2":[605,302,24,32],"hd3":[630,302,24,32],"hr0":[655,302,24,32],"hr1":[680,302,24,32],"hr2":[705,302,24,32],"hr3":[730,302,24,32],"hu0":[755,302,24,32],"hu1":[780,302,24,32],"hu2":[805,302,24,32],"hu3":[830,302,24,32],"hb":[855,302,24,32],"box":[880,302,32,30],"boxo":[913,302,32,30],"ice0":[946,302,26,30],"ice1":[973,302,26,30],"camera":[0,343,34,28],"shk":[35,343,28,24],"sign":[64,343,20,22],"boxs":[85,343,20,18],"lan":[106,343,11,17],"star":[118,343,17,17],"s0":[136,343,9,13],"s1":[146,343,9,13],"s2":[156,343,9,13]};
@@ -64,9 +64,9 @@ addEventListener('resize',size);size();
 // 소리
 let ac,mute=false;
 const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=',vo=new Audio();let unlocked=false,speaking=false,big='',bigT=0;
-// 입바람 소리와 생일 축하 노래. 악기 음원: FluidR3 GM (CC BY 3.0)
+// 입바람 소리와 생일 축하 노래. 악기 음원: FluidR3 GM (CC BY 3.0), 숨소리 원본: freesound UncleSigmund (CC0)
 const SND={};let sndOn=false,songS=null,songG=null;
-const loadSnd=()=>{if(sndOn||!ac)return;sndOn=true;for(const n of['blow1','blow2','blow3','song'])fetch(n+'.mp3').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>SND[n]=b).catch(()=>{})};
+const loadSnd=()=>{if(sndOn||!ac)return;sndOn=true;for(const n of['blow1','blow2','blow3','song'])fetch(n+'.mp3?v=5').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>SND[n]=b).catch(()=>{})};
 const songVol=()=>{if(songG)songG.gain.setTargetAtTime(mute?0:speaking?.16:.5,ac.currentTime,.15)};
 function blowSnd(n){if(mute||!SND[n])return;const o=ac.createBufferSource(),a=ac.createGain();o.buffer=SND[n];a.gain.value=.9;o.connect(a);a.connect(ac.destination);o.start()}
 function song(on){if(!on){if(songS)songS.loop=false;return}if(songS||!SND.song)return;songS=ac.createBufferSource();songG=ac.createGain();songS.buffer=SND.song;songS.loop=true;songS.loopStart=27.808;songS.loopEnd=55.5;songG.gain.value=0;songS.connect(songG);songG.connect(ac.destination);songS.start();songVol()}
