@@ -8,7 +8,7 @@
 <meta property="og:description" content="눌러봐!!">
 <meta property="og:image" content="https://sostudy2924.github.io/study/night/og2.png">
 <title>서희에게</title>
-<meta name="claude:search" content="휴대폰으로 하는 도트 그래픽 생일 선물 게임의 짧은 이야기. 눈보라 속에서 얼음을 깨며 발자국을 따라가고, 눈 덮인 제주 언덕에서 친구 여섯 명을 만나면 상자의 팔찌 매듭이 풀리고 트리에 불이 켜진다.">
+<meta name="claude:search" content="휴대폰으로 하는 도트 그래픽 생일 선물 게임의 짧은 이야기. 눈보라 속에서 얼음을 깨며 발자국을 따라가고, 눈 덮인 제주 언덕에서 친구 여섯 명을 만나 전구를 나눠주면 트리에 불이 켜진다.">
 <style>
 @font-face{font-family:G;src:url(Galmuri11.woff2);font-weight:400}
 @font-face{font-family:G;src:url(Galmuri11-Bold.woff2);font-weight:700}
@@ -21,7 +21,7 @@ canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelate
 button{font:inherit;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:4px;min-height:48px;padding:8px 18px;cursor:pointer}
 button:active{background:#ffe08a}button:focus-visible{outline:3px solid #ffe08a;outline-offset:2px}
 [hidden]{display:none!important}
-#box{position:absolute;left:12px;right:12px;bottom:16px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:4px;padding:14px 16px 12px;min-height:118px;cursor:pointer}
+#box{position:absolute;left:12px;right:12px;bottom:16px;color:var(--ink);background:var(--paper);border:3px solid var(--ink);border-radius:4px;padding:14px 16px 12px;min-height:118px;max-height:calc(100% - 32px);overflow:auto;cursor:pointer}
 #box b{display:block;color:var(--red)}#box p{white-space:pre-line;margin:2px 0 0;min-height:3.2em}
 #pick{position:absolute;left:12px;right:12px;bottom:16px;display:grid;gap:8px}
 #pick p{margin:0;padding:10px 14px;background:#0f1a2ce6;border-radius:4px}
@@ -118,7 +118,7 @@ function step(dt){
   if(mode==='walk'){let b=null,bd=25;for(const n of NAMES)if(can(n)){const d=Math.hypot(P[n][0]-he.x,(P[n][1]-he.y)*1.1);if(d<bd){bd=d;b=n}}
     if(again&&Math.hypot(120-he.x,340-he.y)<Math.min(26,bd))b='상자';
     if(want&&b===want){want=goal=null;b==='상자'?boxAsk():talk(b);return}
-    if(b!==near){near=b;$('#act').hidden=!b;if(b)$('#act').textContent=b==='상자'?'상자 보기':b+'에게 말 걸기'}}
+    if(b!==near){near=b;$('#act').hidden=!b;if(b)$('#tip').hidden=true;if(b)$('#act').textContent=b==='상자'?'상자 보기':b+'에게 말 걸기'}}
 }
 const T=x=>Math.round(x);
 // 서희가 내려가려고 하면 친구마다 다르게 놀란다
@@ -192,7 +192,7 @@ const BP=[[3,16],[6,17],[10,18],[13,18],[17,18],[20,18],[24,17],[27,16]];
 const beads=(c,x,y,n)=>{if(!n)return;c.fillStyle='#35564a';for(let q=3;q<29;q++)c.fillRect(x+q,y+15+Math.round(2*(1-((q-15.5)/13)**2)),1,1);
   for(let i=0;i<n;i++){const[a,b]=BP[i];c.fillStyle=Object.values(COL)[i];c.fillRect(x+a,y+b,2,3);c.fillStyle='#fffbe8';c.fillRect(x+a,y+b,1,1)}};
 function parcel(x,y){foot(box,x,y);if(box==='box')beads(g,x-16,y-30,8-undone.size)}
-function held(x,y){foot('boxs',x,y);for(let i=0,k=undone.size>7?0:10-undone.size;i<k;i++){g.fillStyle=Object.values(COL)[i];g.fillRect(x-7+i*2-(i>6?1:0),y-8+(i%2),1,2)}}
+function held(x,y){foot('boxs',x,y);for(let i=0,k=8-undone.size;i<k;i++){g.fillStyle=Object.values(COL)[i];g.fillRect(x-7+i*2-(i>6?1:0),y-8+(i%2),1,2)}}
 // 대사
 let next=null,typing=null,fly=false;
 function say([who,text,fc]){return new Promise(r=>{face=who==='서희'?(fc||'calm'):'';$('#box').hidden=false;$('#box b').textContent=who;const p=$('#box p');let i=0;p.textContent='';clearInterval(typing);const done=()=>{clearInterval(typing);typing=null;p.textContent=text};typing=setInterval(()=>{i++;p.textContent=text.slice(0,i);if(i%2)tone(who==='서희'?430:300+NAMES.indexOf(who)*38,.03,.012);if(i>=text.length)done()},32);next=()=>{if(typing){done();return}next=null;r()}})}
