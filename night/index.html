@@ -65,11 +65,11 @@ let ac,mute=false;
 const SIL='data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YQAAAAA=',vo=new Audio();let unlocked=false,speaking=false,big='',bigT=0;
 // 촛불 꺼지는 소리와 생일 축하 노래. 악기 음원: FluidR3 GM (CC BY 3.0)
 const SND={};let sndOn=false,songS=null,songG=null;
-const loadSnd=()=>{if(sndOn||!ac)return;sndOn=true;for(const n of['blow1','blow2','blow3','bgm','dance','song'])fetch(n+'.mp3?v=8').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{SND[n]=b;if(n==='bgm')bgVol()}).catch(()=>{})};
+const loadSnd=()=>{if(sndOn||!ac)return;sndOn=true;for(const n of['blow1','blow2','blow3','bgm','dance','song'])fetch(n+'.mp3?v=9').then(r=>r.arrayBuffer()).then(b=>ac.decodeAudioData(b)).then(b=>{SND[n]=b;if(n==='bgm')bgVol()}).catch(()=>{})};
 const songVol=()=>{if(songG)songG.gain.setTargetAtTime(mute?0:speaking?.16:.5,ac.currentTime,.15)};
 function blowSnd(n){if(mute||!SND[n])return;const o=ac.createBufferSource(),a=ac.createGain();o.buffer=SND[n];a.gain.value=.9;o.connect(a);a.connect(ac.destination);o.start()}
 function song(on){if(!on){if(songS)songS.loop=false;return}if(songS||!SND.song)return;songS=ac.createBufferSource();songG=ac.createGain();songS.buffer=SND.song;songS.loop=true;songS.loopStart=27.808;songS.loopEnd=55.5;songG.gain.value=0;songS.connect(songG);songG.connect(ac.destination);songS.start();songVol()}
-// 배경음악(고요한 밤): 눈보라부터 촛불을 끌 때까지. 춤출 때만 잠시 춤곡(Skip to My Lou)으로 바뀐다. 둘 다 저작권이 끝난 옛 노래
+// 배경음악(고요한 밤): 눈보라부터 촛불을 끌 때까지. 춤출 때만 잠시 구전동요 Baby Shark(직접 연주)로 바뀐다
 const BGL=95.03997;let bgS=null,bgG=null,bgOn=false,dnS=null,dnG=null;
 const bgVol=()=>{if(bgOn&&!bgS&&SND.bgm){bgS=ac.createBufferSource();bgG=ac.createGain();bgS.buffer=SND.bgm;bgS.loop=true;bgS.loopStart=.5;bgS.loopEnd=.5+BGL;bgG.gain.value=0;bgS.connect(bgG);bgG.connect(ac.destination);bgS.start()}
   if(bgG)bgG.gain.setTargetAtTime(mute||!bgOn||dnS?0:.34,ac.currentTime,mute||dnS?.12:bgOn?1:.5);if(dnG)dnG.gain.setTargetAtTime(mute?0:.5,ac.currentTime,.02)};
@@ -129,7 +129,8 @@ function shouts(){const u=t-yell;if(!yell||u>2.5)return;g.font='700 12px G';g.te
 async function turnBack(){goal=want=stick=null;he.m=0;near=null;mode='show';$('#act').hidden=$('#tip').hidden=true;yell=t;tone(880,.12,.06);tone(1175,.2,.06,'square',.1);try{navigator.vibrate&&navigator.vibrate(40)}catch(e){}
   await wait(.7);he.d='u';const L=STORY.leave[leaveN++%STORY.leave.length];if(L[0][0]==='하은')slip=1.8;await wait(1.9);yell=0;await run(L);mode='show';await move(he.y,372,.8);mode='walk'}
 // 상어 춤: 셋이 모여 같은 박자로 움직이고 제자리로 돌아간다
-const DP={은빈:[82,396],도원:[120,402],성아:[158,396]};let dancing=0;
+const DP={은빈:[82,396],도원:[120,402],성아:[158,396]};let dancing=0,danced=false; // 춤을 한 번 보면 '더 논다' 칸은 사라진다
+
 const SLV={은빈:'#7d4a63',도원:'#6fa3bf',성아:'#f4f6f8'};
 // 한 동작에 세 박자: 0 아기(손가락) 1 엄마(두 손) 2 아빠(팔 전체) 3 할머니(주먹) 4 사냥(머리에 지느러미) 5 도망 6 끝
 function dancer(n,x,y,b){const q=Math.max(0,(t-dancing)/.42),k=Math.floor(q),u=q-k,m=Math.min(6,Math.floor(k/3)),o=(1+Math.cos(u*TAU))/2,sd=k%2?1:-1;
@@ -142,7 +143,7 @@ function dancer(n,x,y,b){const q=Math.max(0,(t-dancing)/.42),k=Math.floor(q),u=q
   limb([L0,H[0]]);limb([R0,H[1]]);
   g.restore()}
 const glide=(to,s)=>{const from=Object.fromEntries(Object.keys(to).map(n=>[n,[...P[n]]])),t0=performance.now();return new Promise(r=>{const f=()=>{const u=Math.min(1,(performance.now()-t0)/s/1000),e=1-(1-u)**3;for(const n in to){P[n][0]=from[n][0]+(to[n][0]-from[n][0])*e;P[n][1]=from[n][1]+(to[n][1]-from[n][1])*e}u<1?requestAnimationFrame(f):r()};f()})};
-async function dance(){const home=Object.fromEntries(Object.keys(DP).map(n=>[n,[...P[n]]]));he.d='d';await glide(DP,.9);dancing=t;const live=danceSong();for(let i=0;i<21;i++){if(!live)tone(i%2?210:120,.09,.12,'triangle');if(!live&&i%4===3)tone(660,.07,.03);if(!live&&i%3===0)tone(500+i*12,.14,.05,'triangle');await wait(.42)}dancing=0;chime(4);await glide(home,.9)}
+async function dance(){const home=Object.fromEntries(Object.keys(DP).map(n=>[n,[...P[n]]]));he.d='d';await glide(DP,.9);dancing=t;const live=danceSong();for(let i=0;i<21;i++){if(!live)tone(i%2?210:120,.09,.12,'triangle');if(!live&&i%4===3)tone(660,.07,.03);if(!live&&i%3===0)tone(500+i*12,.14,.05,'triangle');await wait(.42)}dancing=0;danced=true;chime(4);await glide(home,.9)}
 function boom(x,y,c,n){for(let i=0;i<n;i++){const a=Math.random()*TAU,v=40+Math.random()*110;bits.push({x,y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-60,l:.4+Math.random()*.5,c,s:1+Math.floor(Math.random()*4)})}}
 function hit(b,ch=0){if(b.hp<=0)return;b.hp--;b.q=1;shake=calm?0:Math.max(shake,b.hp?2:5);try{navigator.vibrate&&navigator.vibrate(b.hp?12:28)}catch(e){}
   if(b.hp){tone(900,.05,.05);tone(1400,.08,.03,'triangle');boom(b.x,b.y-14,'#e2f3f6',6);return}
@@ -203,11 +204,11 @@ $('#box').onclick=adv;
 async function talk(n){goal=want=stick=null;he.m=0;const [x]=P[n];he.d=Math.abs(x-he.x)>12?(x>he.x?'r':'l'):(P[n][1]<he.y?'u':'d');if(again){await run(STORY.again[n]);met.add(n);mode='walk';return}await run(STORY.friends[n].map(l=>l[1]==='REST'?[l[0],STORY.seen[rested]]:l));undone.add(n);lit.add(n);if(undone.size===8)NAMES.forEach(q=>lit.add(q));chime(undone.size);mode='show';await wait(1.1);
   if(undone.size===8)finale();else{mode='walk';tip(undone.size===7?'이제 성아만 남았어요':`남은 전구 ${8-undone.size}개`)}}
 let tipT;function tip(s,keep){clearTimeout(tipT);$('#tip').textContent=s;$('#tip').hidden=false;if(!keep)tipT=setTimeout(()=>$('#tip').hidden=true,2600)}
-const ask=q=>new Promise(r=>{mode='pick';const [p]=$('#pick').getElementsByTagName('p'),[a,b]=$('#pick').getElementsByTagName('button');p.textContent=q.text;a.textContent=q.a;b.textContent=q.b;$('#pick').hidden=false;a.onclick=()=>{$('#pick').hidden=true;r(0)};b.onclick=()=>{$('#pick').hidden=true;r(1)}});
+const ask=q=>new Promise(r=>{mode='pick';const [p]=$('#pick').getElementsByTagName('p'),[a,b]=$('#pick').getElementsByTagName('button');p.textContent=q.text;a.textContent=q.a;b.textContent=q.b||'';b.hidden=!q.b;$('#pick').hidden=false;a.onclick=()=>{$('#pick').hidden=true;r(0)};b.onclick=()=>{$('#pick').hidden=true;r(1)}});
 async function finale(){$('#tip').hidden=true;carry=false;he.x=120;he.y=368;he.d='u';boxAsk()}
 // 상자를 열지, 더 있을지. 더 있으면 친구들과 새 대화를 할 수 있다
 async function boxAsk(){goal=want=stick=null;he.m=0;near=null;$('#act').hidden=true;$('#tip').hidden=true;
-  if(await ask(STORY.ask)){if(!again){again=true;await run(STORY.stay)}mode='walk';tip('친구들에게 또 말을 걸 수 있어요. 다 됐으면 상자를 눌러요');return}
+  if(await ask(danced?{...STORY.ask,b:''}:STORY.ask)){if(!again){again=true;await run(STORY.stay)}mode='walk';tip('친구들에게 또 말을 걸 수 있어요. 다 됐으면 상자를 눌러요');return}
   again=false;he.x=120;he.y=368;he.d='u';openBox()}
 async function openBox(){
   mode='show';box='boxo';chime(3);await wait(.7);await run(STORY.star);mode='show';
