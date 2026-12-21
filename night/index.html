@@ -7,7 +7,6 @@
 <meta property="og:title" content="서희에게">
 <meta property="og:description" content="눌러봐!!">
 <meta property="og:image" content="https://sostudy2924.github.io/study/night/og2.png">
-<meta property="og:url" content="https://sostudy2924.github.io/study/night/">
 <title>서희에게</title>
 <meta name="claude:search" content="휴대폰으로 하는 도트 그래픽 생일 선물 게임의 짧은 이야기. 눈보라 속에서 얼음을 깨며 발자국을 따라가고, 눈 덮인 제주 언덕에서 친구 여섯 명을 만나면 상자의 팔찌 매듭이 풀리고 트리에 불이 켜진다.">
 <style>
@@ -51,7 +50,7 @@ button:active{background:#ffe08a}button:focus-visible{outline:3px solid #ffe08a;
 <section id="end" hidden><div><h1></h1><div id="al" tabindex="0" aria-label="사진첩"></div><div id="an"><button id="ap" aria-label="이전 사진">◀</button><span></span><button id="ax" aria-label="다음 사진">▶</button></div><a id="sv" download="2026-12-24.png">사진 저장</a><small id="svt">저장이 안 되면 사진을 길게 눌러주세요</small><ul id="wl"></ul><small id="nt"></small><button id="re">처음부터 다시</button></div></section>
 <section id="cover"><div id="talk"></div><canvas id="pic" width="96" height="60" hidden></canvas><p id="ct" hidden></p><button hidden>다음</button><button id="prev" hidden>이전</button></section>
 </main>
-<script src="story.js?v=12"></script>
+<script src="story.js?v=13"></script>
 <script>
 {
 const A={"photo":[0,0,164,226],"pcalm0":[165,0,128,150],"pcalm1":[294,0,128,150],"pblink0":[423,0,128,150],"pblink1":[552,0,128,150],"psmile0":[681,0,128,150],"psmile1":[810,0,128,150],"pjoy0":[0,227,128,150],"pjoy1":[129,227,128,150],"pwow0":[258,227,128,150],"pwow1":[387,227,128,150],"pworry0":[516,227,128,150],"pworry1":[645,227,128,150],"tree":[774,227,112,140],"treeD":[887,227,112,140],"treeL":[0,378,112,140],"pine":[113,378,44,58],"tart":[158,378,44,46],"f지우":[203,378,28,40],"b지우":[232,378,28,40],"f은빈":[261,378,28,40],"b은빈":[290,378,28,40],"f도원":[319,378,28,40],"b도원":[348,378,28,40],"f하은":[377,378,28,40],"b하은":[406,378,28,40],"f예진":[435,378,28,40],"b예진":[464,378,28,40],"f민서":[493,378,28,40],"b민서":[522,378,28,40],"f유진":[551,378,28,40],"b유진":[580,378,28,40],"f성아":[609,378,28,40],"b성아":[638,378,28,40],"bracelet":[667,378,46,40],"snowman":[714,378,28,34],"lamp":[743,378,14,34],"hd0":[758,378,24,32],"hd1":[783,378,24,32],"hd2":[808,378,24,32],"hd3":[833,378,24,32],"hr0":[858,378,24,32],"hr1":[883,378,24,32],"hr2":[908,378,24,32],"hr3":[933,378,24,32],"hu0":[958,378,24,32],"hu1":[983,378,24,32],"hu2":[0,519,24,32],"hu3":[25,519,24,32],"hb":[50,519,24,32],"box":[75,519,32,30],"boxo":[108,519,32,30],"ice0":[141,519,26,30],"ice1":[168,519,26,30],"camera":[195,519,34,28],"shk":[230,519,28,24],"sign":[259,519,20,22],"boxs":[280,519,20,18],"lan":[301,519,11,17],"star":[313,519,17,17],"s0":[331,519,9,13],"s1":[341,519,9,13],"s2":[351,519,9,13]};
@@ -264,7 +263,7 @@ $('#sv').onclick=e=>{const ios=/iP(hone|ad|od)/.test(navigator.userAgent)||(navi
 $('#re').onclick=()=>location.reload();chat();
 let last=0;const loop=n=>{const dt=Math.min(.04,(n-last)/1000||.016);last=n;step(dt);draw();requestAnimationFrame(loop)};
 document.fonts.load('700 12px G','가').catch(()=>{});
-Promise.all(['sprites.png?v=8','night.png','dawn.png','storm.png'].map(load)).then(r=>{[S,night,dawn,stormI]=r;requestAnimationFrame(loop)}).catch(()=>{$('#talk').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.'});
+Promise.all(['sprites.png?v=9','night.png','dawn.png','storm.png'].map(load)).then(r=>{[S,night,dawn,stormI]=r;requestAnimationFrame(loop)}).catch(()=>{$('#talk').textContent='그림을 불러오지 못했어요. 새로고침해 주세요.'});
 window.nav=()=>[again,met.size,big,dancing];window.snd=()=>[Object.keys(SND).sort().join(),!!songS,songS&&songS.loop,songG&&+songG.gain.value.toFixed(2),bgG&&+bgG.gain.value.toFixed(2),!!dnS];window.hp=()=>[he.x,he.y];window.gs=()=>({shine,star,mode,scene,ice:ICE.filter(b=>b.hp>0).length,n:undone.size,near});
 }
 </script>
