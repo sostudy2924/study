@@ -186,7 +186,7 @@ const STORY = {
   ],
   last: ['도원', '오늘 하루 행복하게 보내기이!!'],
   // 마지막 사진첩: 첫 장은 단체 사진, 그다음은 친구들이 보낸 캡처. 파일 이름만 더하면 늘어난다
-  album: ['photo.png?v=1', 'album1.png?v=1'],
+  album: ['photo.png?v=1', { src: 'album1.png?v=1', name: '착한 괭이(도예진)' }],
   endTitle: '12월 24일, 서희의 아침',
   letter: '(성아가 쓰는 편지 자리)',
 };
